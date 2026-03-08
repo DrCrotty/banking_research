@@ -1,0 +1,29 @@
+Bank Branch Clustering Analysis Summary
+=====================================
+
+Analysis: large_bank_JPMorgan_Chase_Bank,_National_Association
+Catchment Method: points_in_polygons
+Generated: 2025-06-09 13:36:34
+
+K-Selection Results:
+------------------
+Optimal k (Silhouette): 3
+Optimal k (Elbow): 8
+Best Silhouette Score: 0.1815
+Recommended k: 3
+
+Cluster Summary:
+---------------
+Number of Clusters: 3
+Total Branches: 539
+
+Cluster 0:
+  - Branches: 202 (37.5%)
+Cluster 1:
+  - Branches: 259 (48.1%)
+Cluster 2:
+  - Branches: 78 (14.5%)
+
+Detailed cluster characteristics saved in cluster_summary.csv
+Interactive map available in cluster_map.html
+K-selection plots available in k_selection_plots.png

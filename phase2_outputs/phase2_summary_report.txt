@@ -1,0 +1,75 @@
+====================================================================================================
+TEXAS FINANCIAL ACCESSIBILITY - PHASE 2 SUMMARY REPORT
+====================================================================================================
+Analysis Date: 2025-06-03 15:55:49
+
+OVERALL STATISTICS BY MSA
+--------------------------------------------------
+
+AUSTIN MSA
+------------------------------
+
+BANKS - 529 census tracts:
+  banks_2sfca_method5: Mean=1.74, Max=6
+  banks_count_method1: Mean=0.74, Max=10
+  banks_count_method2: Mean=2.04, Max=24
+  banks_count_method3: Mean=32.83, Max=125
+  banks_count_method4: Mean=192.60, Max=352
+
+AFS - 529 census tracts:
+  afs_2sfca_method5: Mean=0.29, Max=3
+  afs_count_method1: Mean=0.12, Max=4
+  afs_count_method2: Mean=0.31, Max=5
+  afs_count_method3: Mean=4.43, Max=14
+  afs_count_method4: Mean=23.99, Max=43
+
+DFW MSA
+------------------------------
+
+BANKS - 1748 census tracts:
+  banks_2sfca_method5: Mean=2.15, Max=4
+  banks_count_method1: Mean=0.91, Max=24
+  banks_count_method2: Mean=2.56, Max=39
+  banks_count_method3: Mean=43.47, Max=182
+  banks_count_method4: Mean=394.57, Max=787
+
+AFS - 1748 census tracts:
+  afs_2sfca_method5: Mean=0.42, Max=5
+  afs_count_method1: Mean=0.18, Max=4
+  afs_count_method2: Mean=0.51, Max=5
+  afs_count_method3: Mean=7.34, Max=23
+  afs_count_method4: Mean=68.22, Max=127
+
+HOUSTON MSA
+------------------------------
+
+BANKS - 1652 census tracts:
+  banks_2sfca_method5: Mean=1.92, Max=4
+  banks_count_method1: Mean=0.79, Max=30
+  banks_count_method2: Mean=2.38, Max=44
+  banks_count_method3: Mean=47.89, Max=230
+  banks_count_method4: Mean=391.22, Max=749
+
+AFS - 1652 census tracts:
+  afs_2sfca_method5: Mean=0.44, Max=4
+  afs_count_method1: Mean=0.18, Max=4
+  afs_count_method2: Mean=0.53, Max=6
+  afs_count_method3: Mean=8.78, Max=30
+  afs_count_method4: Mean=77.79, Max=156
+
+SAN ANTONIO MSA
+------------------------------
+
+BANKS - 535 census tracts:
+  banks_2sfca_method5: Mean=1.24, Max=10
+  banks_count_method1: Mean=0.57, Max=21
+  banks_count_method2: Mean=1.42, Max=24
+  banks_count_method3: Mean=24.53, Max=104
+  banks_count_method4: Mean=161.61, Max=264
+
+AFS - 535 census tracts:
+  afs_2sfca_method5: Mean=0.54, Max=3
+  afs_count_method1: Mean=0.25, Max=6
+  afs_count_method2: Mean=0.62, Max=7
+  afs_count_method3: Mean=10.18, Max=38
+  afs_count_method4: Mean=66.06, Max=111

@@ -1,0 +1,27 @@
+name: banks_analysis
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - geopandas
+  - pandas
+  - numpy
+  - shapely
+  - matplotlib
+  - seaborn
+  - contextily
+  - statsmodels
+  - scikit-learn
+  - folium
+  - esda
+  - libpysal
+  - jupyterlab
+  - requests
+  - pysal
+  - spreg
+  - census
+  - us
+  - geopy
+  - tqdm
+  - pip 

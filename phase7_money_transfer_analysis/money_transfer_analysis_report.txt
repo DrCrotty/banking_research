@@ -1,0 +1,84 @@
+====================================================================================================
+MONEY TRANSFER SERVICES & REMITTANCES ANALYSIS
+====================================================================================================
+Analysis Date: 2025-06-04 12:04:08
+
+HYPOTHESIS: Money transfer services explain lower bank deposits
+THEORY: Residents send money abroad (remittances) rather than depositing locally
+PREDICTION: High money transfer accessibility → Lower bank deposits
+
+RESULTS BY MSA
+==================================================
+
+AUSTIN
+------------------------------
+Top 10 Demographic Correlations with Money Transfer Services:
+  1. pct_black_alone: r = 0.236
+  2. median_household_income: r = -0.195
+  3. pct_white_alone: r = -0.179
+  4. white_alone: r = -0.169
+  5. black_alone: r = 0.167
+  6. irish: r = 0.139
+  7. chinese: r = 0.117
+  8. other_asian: r = 0.112
+  9. asian_alone: r = 0.110
+  10. two_or_more_races: r = -0.108
+
+DALLAS-FORT WORTH
+------------------------------
+Top 10 Demographic Correlations with Money Transfer Services:
+  1. white_alone: r = -0.333
+  2. pct_white_alone: r = -0.245
+  3. pct_hispanic_any_race: r = 0.243
+  4. pct_other_race_alone: r = 0.197
+  5. subsaharan_african: r = -0.197
+  6. median_household_income: r = -0.163
+  7. other_race_alone: r = 0.151
+  8. pct_two_or_more_races: r = 0.151
+  9. hispanic_any_race: r = 0.144
+  10. pct_black_alone: r = 0.130
+
+HOUSTON
+------------------------------
+Top 10 Demographic Correlations with Money Transfer Services:
+  1. white_alone: r = -0.395
+  2. pct_other_race_alone: r = 0.337
+  3. pct_white_alone: r = -0.332
+  4. pct_hispanic_any_race: r = 0.275
+  5. subsaharan_african: r = -0.261
+  6. english: r = -0.213
+  7. other_race_alone: r = 0.180
+  8. italian: r = 0.172
+  9. median_household_income: r = -0.159
+  10. pct_two_or_more_races: r = 0.114
+
+SAN ANTONIO
+------------------------------
+Top 10 Demographic Correlations with Money Transfer Services:
+  1. pct_hispanic_any_race: r = 0.478
+  2. pct_white_alone: r = -0.477
+  3. pct_two_or_more_races: r = 0.388
+  4. median_household_income: r = -0.319
+  5. white_alone: r = -0.247
+  6. hispanic_any_race: r = 0.224
+  7. pct_black_alone: r = 0.217
+  8. per_capita_income: r = -0.192
+  9. pct_other_race_alone: r = 0.191
+  10. median_home_value: r = -0.186
+
+
+OVERALL CONCLUSIONS
+==================================================
+
+Key Demographic Patterns:
+Strongest Demographic Predictors (avg correlation across MSAs):
+  pct_white_alone: r = -0.308
+  white_alone: r = -0.286
+  pct_hispanic_any_race: r = 0.263
+  median_household_income: r = -0.209
+  pct_other_race_alone: r = 0.189
+  pct_black_alone: r = 0.171
+  subsaharan_african: r = -0.150
+  pct_two_or_more_races: r = 0.149
+  other_race_alone: r = 0.106
+  irish: r = 0.099

@@ -1,0 +1,29 @@
+Bank Branch Clustering Analysis Summary
+=====================================
+
+Analysis: large_bank_Washington_Mutual_Bank,_FA
+Catchment Method: points_in_polygons
+Generated: 2025-06-09 13:52:16
+
+K-Selection Results:
+------------------
+Optimal k (Silhouette): 3
+Optimal k (Elbow): 7
+Best Silhouette Score: 0.2112
+Recommended k: 3
+
+Cluster Summary:
+---------------
+Number of Clusters: 3
+Total Branches: 134
+
+Cluster 0:
+  - Branches: 16 (11.9%)
+Cluster 1:
+  - Branches: 52 (38.8%)
+Cluster 2:
+  - Branches: 66 (49.3%)
+
+Detailed cluster characteristics saved in cluster_summary.csv
+Interactive map available in cluster_map.html
+K-selection plots available in k_selection_plots.png

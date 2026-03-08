@@ -1,0 +1,117 @@
+================================================================================
+TEXAS FINANCIAL ACCESSIBILITY DATA SUMMARY
+================================================================================
+
+Total datasets loaded: 9
+
+TRADITIONAL BANKS
+----------------------------------------
+Features: 4,394
+CRS: EPSG:3857
+Null geometries: 0
+Invalid geometries: 0
+Duplicate rows: 0
+Numeric columns: 13
+Null values by column:
+  geocoded_lat: 32
+  geocoded_lon: 32
+  mapbox_relevance: 32
+  distance_meters: 32
+Bounds: [-11863747.381795663, 2986840.986060235, -10435811.530456712, 4309269.992951054]
+
+AFS LOCATIONS
+----------------------------------------
+Features: 1,476
+CRS: EPSG:3857
+Null geometries: 0
+Invalid geometries: 0
+Duplicate rows: 0
+Numeric columns: 5
+Bounds: [-11865566.230999991, 2987198.1338000107, -10435847.931900002, 4355690.761200014]
+
+CENSUS TRACTS
+----------------------------------------
+Features: 6,896
+CRS: EPSG:3857
+Null geometries: 0
+Invalid geometries: 0
+Duplicate rows: 0
+Numeric columns: 98
+Null values by column:
+  median_age: 47
+  median_household_income: 100
+  mean_household_income: 71
+  per_capita_income: 48
+  median_home_value: 388
+  median_rent: 503
+  units_no_mortgage: 457
+Bounds: [-11871739.025861032, 2978926.5791136757, -10409267.36530412, 4369737.539054863]
+
+CENSUS BLOCKGROUPS
+----------------------------------------
+Features: 18,638
+CRS: EPSG:3857
+Null geometries: 0
+Invalid geometries: 0
+Duplicate rows: 0
+Numeric columns: 73
+Null values by column:
+  median_age: 142
+  median_household_income: 1,616
+  mean_household_income: 225
+  per_capita_income: 146
+  median_home_value: 2,528
+  median_rent: 5,751
+  units_no_mortgage: 4,444
+Bounds: [-11871739.019170664, 2978926.5791136757, -10409267.358496381, 4369737.539054863]
+
+AUSTIN MSA
+----------------------------------------
+Features: 1
+CRS: EPSG:3857
+Null geometries: 0
+Invalid geometries: 0
+Duplicate rows: 0
+Numeric columns: 2
+Bounds: [-10942439.30073007, 3456169.488382337, -10800714.042830417, 3620341.3884479115]
+
+DFW MSA
+----------------------------------------
+Features: 1
+CRS: EPSG:3857
+Null geometries: 0
+Invalid geometries: 0
+Duplicate rows: 0
+Numeric columns: 2
+Bounds: [-10916750.740384424, 3770149.5074502495, -10670935.891814075, 3953060.3349534734]
+
+HOUSTON MSA
+----------------------------------------
+Features: 1
+CRS: EPSG:3857
+Null geometries: 0
+Invalid geometries: 0
+Duplicate rows: 0
+Numeric columns: 2
+Bounds: [-10755910.067904463, 3345748.6867928216, -10503371.183936337, 3620640.3488372783]
+
+SAN ANTONIO MSA
+----------------------------------------
+Features: 1
+CRS: EPSG:3857
+Null geometries: 0
+Invalid geometries: 0
+Duplicate rows: 0
+Numeric columns: 2
+Bounds: [-11087791.623757223, 3326437.679376292, -10868231.916913, 3521423.284746215]
+
+TX BOUNDARY
+----------------------------------------
+Features: 1
+CRS: EPSG:3857
+Null geometries: 0
+Invalid geometries: 0
+Duplicate rows: 0
+Numeric columns: 1
+Bounds: [-11871803.99562701, 2978934.406063444, -10409241.413856465, 4369693.977443743]
+

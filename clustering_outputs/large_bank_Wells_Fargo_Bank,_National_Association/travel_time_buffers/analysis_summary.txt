@@ -1,0 +1,27 @@
+Bank Branch Clustering Analysis Summary
+=====================================
+
+Analysis: large_bank_Wells_Fargo_Bank,_National_Association
+Catchment Method: travel_time_buffers
+Generated: 2025-06-09 13:30:08
+
+K-Selection Results:
+------------------
+Optimal k (Silhouette): 2
+Optimal k (Elbow): 8
+Best Silhouette Score: 0.1671
+Recommended k: 2
+
+Cluster Summary:
+---------------
+Number of Clusters: 2
+Total Branches: 874
+
+Cluster 0:
+  - Branches: 364 (41.6%)
+Cluster 1:
+  - Branches: 510 (58.4%)
+
+Detailed cluster characteristics saved in cluster_summary.csv
+Interactive map available in cluster_map.html
+K-selection plots available in k_selection_plots.png

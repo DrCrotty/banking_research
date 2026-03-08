@@ -1,0 +1,1525 @@
+2025-06-09 16:17:04,439 - bank_analysis_core - INFO - BankClusteringAnalysis initialized
+2025-06-09 16:17:04,439 - bank_analysis_core - INFO - Loading data files...
+2025-06-09 16:17:04,439 - bank_analysis_core - INFO - Loading traditional banks from C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\inputs\traditional_banks_2022_clean.geojson
+2025-06-09 16:17:04,746 - bank_analysis_core - INFO - Loaded 4394 traditional bank branches
+2025-06-09 16:17:04,746 - bank_analysis_core - INFO - Loading census data from C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\inputs\tx_acs_tracts_2022.geojson
+2025-06-09 16:17:48,977 - bank_analysis_core - INFO - Loaded 6896 census tracts
+2025-06-09 16:17:48,977 - bank_analysis_core - INFO - Cleaning census data...
+2025-06-09 16:17:49,627 - bank_analysis_core - INFO - Census data cleaning completed
+2025-06-09 16:17:49,627 - bank_analysis_core - WARNING - MSA boundary file not found: C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\inputs\msa_boundaries\austin_boundary.geojson
+2025-06-09 16:17:49,627 - bank_analysis_core - WARNING - MSA boundary file not found: C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\inputs\msa_boundaries\dfw_boundary.geojson
+2025-06-09 16:17:49,627 - bank_analysis_core - WARNING - MSA boundary file not found: C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\inputs\msa_boundaries\houston_boundary.geojson
+2025-06-09 16:17:49,627 - bank_analysis_core - WARNING - MSA boundary file not found: C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\inputs\msa_boundaries\san_antonio_boundary.geojson
+2025-06-09 16:17:49,627 - bank_analysis_core - INFO - Converting traditional banks from EPSG:4326 to EPSG:3857
+2025-06-09 16:17:49,643 - bank_analysis_core - INFO - Converting census data from EPSG:4326 to EPSG:3857
+2025-06-09 16:17:50,743 - bank_analysis_core - INFO - Starting comprehensive bank clustering analysis
+2025-06-09 16:17:50,743 - bank_analysis_core - INFO - ============================================================
+2025-06-09 16:17:50,743 - bank_analysis_core - INFO - ANALYSIS 1: Full Texas Dataset
+2025-06-09 16:17:50,743 - bank_analysis_core - INFO - ============================================================
+2025-06-09 16:17:50,743 - bank_analysis_core - INFO - Starting analysis for texas_all_banks
+2025-06-09 16:17:50,743 - bank_analysis_core - INFO - Dataset size: 4394 branches
+2025-06-09 16:17:50,743 - bank_analysis_core - INFO - Description: All traditional bank branches in Texas
+2025-06-09 16:17:50,743 - bank_analysis_core - INFO - Processing catchment method: points_in_polygons
+2025-06-09 16:17:50,743 - bank_analysis_core - INFO - Calculating demographics using points_in_polygons
+2025-06-09 16:18:09,327 - bank_analysis_core - ERROR - Error processing points_in_polygons for texas_all_banks: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 16:18:09,343 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 125, in calculate_catchment_demographics
+    return self._points_in_polygons(banks_subset, census_clean, var_defs)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 219, in _points_in_polygons
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 16:18:09,376 - bank_analysis_core - INFO - Processing catchment method: polygon_buffers
+2025-06-09 16:18:09,377 - bank_analysis_core - INFO - Calculating demographics using polygon_buffers
+2025-06-09 16:28:39,091 - bank_analysis_core - ERROR - Error processing polygon_buffers for texas_all_banks: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 16:28:39,091 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 16:28:39,124 - bank_analysis_core - INFO - Processing catchment method: centroid_buffers
+2025-06-09 16:28:39,124 - bank_analysis_core - INFO - Calculating demographics using centroid_buffers
+2025-06-09 16:39:14,721 - bank_analysis_core - ERROR - Error processing centroid_buffers for texas_all_banks: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 16:39:14,721 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 16:39:14,755 - bank_analysis_core - INFO - Processing catchment method: travel_time_buffers
+2025-06-09 16:39:14,755 - bank_analysis_core - INFO - Calculating demographics using travel_time_buffers
+2025-06-09 16:49:54,319 - bank_analysis_core - ERROR - Error processing travel_time_buffers for texas_all_banks: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 16:49:54,319 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 16:49:54,353 - bank_analysis_core - INFO - Processing catchment method: two_step_fca
+2025-06-09 16:49:54,353 - bank_analysis_core - INFO - Calculating demographics using two_step_fca
+2025-06-09 17:09:44,881 - bank_analysis_core - ERROR - Error processing two_step_fca for texas_all_banks: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:09:44,881 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 129, in calculate_catchment_demographics
+    return self._two_step_fca(banks_subset, census_clean, var_defs)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 477, in _two_step_fca
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:09:44,923 - bank_analysis_core - INFO - Analysis completed for texas_all_banks
+2025-06-09 17:09:44,924 - bank_analysis_core - INFO - ============================================================
+2025-06-09 17:09:44,924 - bank_analysis_core - INFO - ANALYSIS 2: MSA-Level Analysis
+2025-06-09 17:09:44,925 - bank_analysis_core - INFO - ============================================================
+2025-06-09 17:09:44,925 - bank_analysis_core - INFO - ============================================================
+2025-06-09 17:09:44,926 - bank_analysis_core - INFO - ANALYSIS 3: Large Banks Analysis
+2025-06-09 17:09:44,927 - bank_analysis_core - INFO - ============================================================
+2025-06-09 17:09:44,927 - bank_analysis_core - INFO - Identifying banks with 5+ branches...
+2025-06-09 17:09:44,931 - bank_analysis_core - INFO - Found 35 banks with 5+ branches
+2025-06-09 17:09:44,932 - bank_analysis_core - INFO - Largest banks: {'Wells Fargo Bank, National Association': 874, 'Bank of America, National Association': 678, 'JPMorgan Chase Bank, National Association': 539, 'NationsBank, National Association': 467, 'Nationsbank of Texas, National Association': 245, 'PNC Bank, National Association': 218, 'Bank One, National Association': 211, 'Wachovia Bank, National Association': 181, 'The Chase Manhattan Bank': 142, 'Washington Mutual Bank, FA': 134}
+2025-06-09 17:09:44,937 - bank_analysis_core - INFO - Starting analysis for large_bank_Wells_Fargo_Bank,_National_Association
+2025-06-09 17:09:44,939 - bank_analysis_core - INFO - Dataset size: 874 branches
+2025-06-09 17:09:44,939 - bank_analysis_core - INFO - Description: Wells Fargo Bank, National Association branches (874 total)
+2025-06-09 17:09:44,940 - bank_analysis_core - INFO - Processing catchment method: points_in_polygons
+2025-06-09 17:09:44,940 - bank_analysis_core - INFO - Calculating demographics using points_in_polygons
+2025-06-09 17:09:48,914 - bank_analysis_core - ERROR - Error processing points_in_polygons for large_bank_Wells_Fargo_Bank,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:09:48,914 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 125, in calculate_catchment_demographics
+    return self._points_in_polygons(banks_subset, census_clean, var_defs)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 219, in _points_in_polygons
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:09:48,931 - bank_analysis_core - INFO - Processing catchment method: polygon_buffers
+2025-06-09 17:09:48,931 - bank_analysis_core - INFO - Calculating demographics using polygon_buffers
+2025-06-09 17:11:54,312 - bank_analysis_core - ERROR - Error processing polygon_buffers for large_bank_Wells_Fargo_Bank,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:11:54,312 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:11:54,312 - bank_analysis_core - INFO - Processing catchment method: centroid_buffers
+2025-06-09 17:11:54,312 - bank_analysis_core - INFO - Calculating demographics using centroid_buffers
+2025-06-09 17:13:55,929 - bank_analysis_core - ERROR - Error processing centroid_buffers for large_bank_Wells_Fargo_Bank,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:13:55,929 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:13:55,929 - bank_analysis_core - INFO - Processing catchment method: travel_time_buffers
+2025-06-09 17:13:55,929 - bank_analysis_core - INFO - Calculating demographics using travel_time_buffers
+2025-06-09 17:16:01,374 - bank_analysis_core - ERROR - Error processing travel_time_buffers for large_bank_Wells_Fargo_Bank,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:16:01,374 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:16:01,374 - bank_analysis_core - INFO - Processing catchment method: two_step_fca
+2025-06-09 17:16:01,374 - bank_analysis_core - INFO - Calculating demographics using two_step_fca
+2025-06-09 17:19:46,182 - bank_analysis_core - ERROR - Error processing two_step_fca for large_bank_Wells_Fargo_Bank,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:19:46,182 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 129, in calculate_catchment_demographics
+    return self._two_step_fca(banks_subset, census_clean, var_defs)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 477, in _two_step_fca
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:19:46,182 - bank_analysis_core - INFO - Analysis completed for large_bank_Wells_Fargo_Bank,_National_Association
+2025-06-09 17:19:46,182 - bank_analysis_core - INFO - Starting analysis for large_bank_Bank_of_America,_National_Association
+2025-06-09 17:19:46,182 - bank_analysis_core - INFO - Dataset size: 678 branches
+2025-06-09 17:19:46,182 - bank_analysis_core - INFO - Description: Bank of America, National Association branches (678 total)
+2025-06-09 17:19:46,197 - bank_analysis_core - INFO - Processing catchment method: points_in_polygons
+2025-06-09 17:19:46,197 - bank_analysis_core - INFO - Calculating demographics using points_in_polygons
+2025-06-09 17:19:49,156 - bank_analysis_core - ERROR - Error processing points_in_polygons for large_bank_Bank_of_America,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:19:49,158 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 125, in calculate_catchment_demographics
+    return self._points_in_polygons(banks_subset, census_clean, var_defs)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 219, in _points_in_polygons
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:19:49,165 - bank_analysis_core - INFO - Processing catchment method: polygon_buffers
+2025-06-09 17:19:49,166 - bank_analysis_core - INFO - Calculating demographics using polygon_buffers
+2025-06-09 17:21:23,855 - bank_analysis_core - ERROR - Error processing polygon_buffers for large_bank_Bank_of_America,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:21:23,855 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:21:23,871 - bank_analysis_core - INFO - Processing catchment method: centroid_buffers
+2025-06-09 17:21:23,871 - bank_analysis_core - INFO - Calculating demographics using centroid_buffers
+2025-06-09 17:23:00,062 - bank_analysis_core - ERROR - Error processing centroid_buffers for large_bank_Bank_of_America,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:23:00,062 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:23:00,078 - bank_analysis_core - INFO - Processing catchment method: travel_time_buffers
+2025-06-09 17:23:00,078 - bank_analysis_core - INFO - Calculating demographics using travel_time_buffers
+2025-06-09 17:24:33,411 - bank_analysis_core - ERROR - Error processing travel_time_buffers for large_bank_Bank_of_America,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:24:33,411 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:24:33,426 - bank_analysis_core - INFO - Processing catchment method: two_step_fca
+2025-06-09 17:24:33,426 - bank_analysis_core - INFO - Calculating demographics using two_step_fca
+2025-06-09 17:27:35,167 - bank_analysis_core - ERROR - Error processing two_step_fca for large_bank_Bank_of_America,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:27:35,167 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 129, in calculate_catchment_demographics
+    return self._two_step_fca(banks_subset, census_clean, var_defs)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 477, in _two_step_fca
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:27:35,183 - bank_analysis_core - INFO - Analysis completed for large_bank_Bank_of_America,_National_Association
+2025-06-09 17:27:35,183 - bank_analysis_core - INFO - Starting analysis for large_bank_JPMorgan_Chase_Bank,_National_Association
+2025-06-09 17:27:35,183 - bank_analysis_core - INFO - Dataset size: 539 branches
+2025-06-09 17:27:35,183 - bank_analysis_core - INFO - Description: JPMorgan Chase Bank, National Association branches (539 total)
+2025-06-09 17:27:35,183 - bank_analysis_core - INFO - Processing catchment method: points_in_polygons
+2025-06-09 17:27:35,183 - bank_analysis_core - INFO - Calculating demographics using points_in_polygons
+2025-06-09 17:27:37,559 - bank_analysis_core - ERROR - Error processing points_in_polygons for large_bank_JPMorgan_Chase_Bank,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:27:37,559 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 125, in calculate_catchment_demographics
+    return self._points_in_polygons(banks_subset, census_clean, var_defs)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 219, in _points_in_polygons
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:27:37,574 - bank_analysis_core - INFO - Processing catchment method: polygon_buffers
+2025-06-09 17:27:37,574 - bank_analysis_core - INFO - Calculating demographics using polygon_buffers
+2025-06-09 17:28:50,861 - bank_analysis_core - ERROR - Error processing polygon_buffers for large_bank_JPMorgan_Chase_Bank,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:28:50,876 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:28:50,876 - bank_analysis_core - INFO - Processing catchment method: centroid_buffers
+2025-06-09 17:28:50,876 - bank_analysis_core - INFO - Calculating demographics using centroid_buffers
+2025-06-09 17:30:06,334 - bank_analysis_core - ERROR - Error processing centroid_buffers for large_bank_JPMorgan_Chase_Bank,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:30:06,334 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:30:06,349 - bank_analysis_core - INFO - Processing catchment method: travel_time_buffers
+2025-06-09 17:30:06,349 - bank_analysis_core - INFO - Calculating demographics using travel_time_buffers
+2025-06-09 17:31:23,705 - bank_analysis_core - ERROR - Error processing travel_time_buffers for large_bank_JPMorgan_Chase_Bank,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:31:23,705 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:31:23,705 - bank_analysis_core - INFO - Processing catchment method: two_step_fca
+2025-06-09 17:31:23,705 - bank_analysis_core - INFO - Calculating demographics using two_step_fca
+2025-06-09 17:33:45,058 - bank_analysis_core - ERROR - Error processing two_step_fca for large_bank_JPMorgan_Chase_Bank,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:33:45,058 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 129, in calculate_catchment_demographics
+    return self._two_step_fca(banks_subset, census_clean, var_defs)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 477, in _two_step_fca
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:33:45,058 - bank_analysis_core - INFO - Analysis completed for large_bank_JPMorgan_Chase_Bank,_National_Association
+2025-06-09 17:33:45,074 - bank_analysis_core - INFO - Starting analysis for large_bank_NationsBank,_National_Association
+2025-06-09 17:33:45,074 - bank_analysis_core - INFO - Dataset size: 467 branches
+2025-06-09 17:33:45,074 - bank_analysis_core - INFO - Description: NationsBank, National Association branches (467 total)
+2025-06-09 17:33:45,077 - bank_analysis_core - INFO - Processing catchment method: points_in_polygons
+2025-06-09 17:33:45,077 - bank_analysis_core - INFO - Calculating demographics using points_in_polygons
+2025-06-09 17:33:47,049 - bank_analysis_core - ERROR - Error processing points_in_polygons for large_bank_NationsBank,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:33:47,049 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 125, in calculate_catchment_demographics
+    return self._points_in_polygons(banks_subset, census_clean, var_defs)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 219, in _points_in_polygons
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:33:47,049 - bank_analysis_core - INFO - Processing catchment method: polygon_buffers
+2025-06-09 17:33:47,049 - bank_analysis_core - INFO - Calculating demographics using polygon_buffers
+2025-06-09 17:34:52,099 - bank_analysis_core - ERROR - Error processing polygon_buffers for large_bank_NationsBank,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:34:52,099 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:34:52,099 - bank_analysis_core - INFO - Processing catchment method: centroid_buffers
+2025-06-09 17:34:52,099 - bank_analysis_core - INFO - Calculating demographics using centroid_buffers
+2025-06-09 17:35:57,956 - bank_analysis_core - ERROR - Error processing centroid_buffers for large_bank_NationsBank,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:35:57,956 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:35:57,956 - bank_analysis_core - INFO - Processing catchment method: travel_time_buffers
+2025-06-09 17:35:57,956 - bank_analysis_core - INFO - Calculating demographics using travel_time_buffers
+2025-06-09 17:37:04,633 - bank_analysis_core - ERROR - Error processing travel_time_buffers for large_bank_NationsBank,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:37:04,633 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:37:04,649 - bank_analysis_core - INFO - Processing catchment method: two_step_fca
+2025-06-09 17:37:04,649 - bank_analysis_core - INFO - Calculating demographics using two_step_fca
+2025-06-09 17:39:07,027 - bank_analysis_core - ERROR - Error processing two_step_fca for large_bank_NationsBank,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:39:07,027 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 129, in calculate_catchment_demographics
+    return self._two_step_fca(banks_subset, census_clean, var_defs)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 477, in _two_step_fca
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:39:07,027 - bank_analysis_core - INFO - Analysis completed for large_bank_NationsBank,_National_Association
+2025-06-09 17:39:07,042 - bank_analysis_core - INFO - Starting analysis for large_bank_Nationsbank_of_Texas,_National_Association
+2025-06-09 17:39:07,042 - bank_analysis_core - INFO - Dataset size: 245 branches
+2025-06-09 17:39:07,042 - bank_analysis_core - INFO - Description: Nationsbank of Texas, National Association branches (245 total)
+2025-06-09 17:39:07,042 - bank_analysis_core - INFO - Processing catchment method: points_in_polygons
+2025-06-09 17:39:07,042 - bank_analysis_core - INFO - Calculating demographics using points_in_polygons
+2025-06-09 17:39:08,264 - bank_analysis_core - ERROR - Error processing points_in_polygons for large_bank_Nationsbank_of_Texas,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:39:08,264 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 125, in calculate_catchment_demographics
+    return self._points_in_polygons(banks_subset, census_clean, var_defs)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 219, in _points_in_polygons
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:39:08,264 - bank_analysis_core - INFO - Processing catchment method: polygon_buffers
+2025-06-09 17:39:08,264 - bank_analysis_core - INFO - Calculating demographics using polygon_buffers
+2025-06-09 17:39:42,301 - bank_analysis_core - ERROR - Error processing polygon_buffers for large_bank_Nationsbank_of_Texas,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:39:42,301 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:39:42,301 - bank_analysis_core - INFO - Processing catchment method: centroid_buffers
+2025-06-09 17:39:42,301 - bank_analysis_core - INFO - Calculating demographics using centroid_buffers
+2025-06-09 17:40:17,058 - bank_analysis_core - ERROR - Error processing centroid_buffers for large_bank_Nationsbank_of_Texas,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:40:17,058 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:40:17,058 - bank_analysis_core - INFO - Processing catchment method: travel_time_buffers
+2025-06-09 17:40:17,058 - bank_analysis_core - INFO - Calculating demographics using travel_time_buffers
+2025-06-09 17:40:52,883 - bank_analysis_core - ERROR - Error processing travel_time_buffers for large_bank_Nationsbank_of_Texas,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:40:52,883 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:40:52,883 - bank_analysis_core - INFO - Processing catchment method: two_step_fca
+2025-06-09 17:40:52,883 - bank_analysis_core - INFO - Calculating demographics using two_step_fca
+2025-06-09 17:41:59,763 - bank_analysis_core - ERROR - Error processing two_step_fca for large_bank_Nationsbank_of_Texas,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:41:59,763 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 129, in calculate_catchment_demographics
+    return self._two_step_fca(banks_subset, census_clean, var_defs)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 477, in _two_step_fca
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:41:59,763 - bank_analysis_core - INFO - Analysis completed for large_bank_Nationsbank_of_Texas,_National_Association
+2025-06-09 17:41:59,779 - bank_analysis_core - INFO - Starting analysis for large_bank_PNC_Bank,_National_Association
+2025-06-09 17:41:59,779 - bank_analysis_core - INFO - Dataset size: 218 branches
+2025-06-09 17:41:59,779 - bank_analysis_core - INFO - Description: PNC Bank, National Association branches (218 total)
+2025-06-09 17:41:59,779 - bank_analysis_core - INFO - Processing catchment method: points_in_polygons
+2025-06-09 17:41:59,779 - bank_analysis_core - INFO - Calculating demographics using points_in_polygons
+2025-06-09 17:42:00,845 - bank_analysis_core - ERROR - Error processing points_in_polygons for large_bank_PNC_Bank,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:42:00,847 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 125, in calculate_catchment_demographics
+    return self._points_in_polygons(banks_subset, census_clean, var_defs)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 219, in _points_in_polygons
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:42:00,850 - bank_analysis_core - INFO - Processing catchment method: polygon_buffers
+2025-06-09 17:42:00,851 - bank_analysis_core - INFO - Calculating demographics using polygon_buffers
+2025-06-09 17:42:32,340 - bank_analysis_core - ERROR - Error processing polygon_buffers for large_bank_PNC_Bank,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:42:32,340 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:42:32,340 - bank_analysis_core - INFO - Processing catchment method: centroid_buffers
+2025-06-09 17:42:32,340 - bank_analysis_core - INFO - Calculating demographics using centroid_buffers
+2025-06-09 17:43:04,130 - bank_analysis_core - ERROR - Error processing centroid_buffers for large_bank_PNC_Bank,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:43:04,130 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:43:04,130 - bank_analysis_core - INFO - Processing catchment method: travel_time_buffers
+2025-06-09 17:43:04,130 - bank_analysis_core - INFO - Calculating demographics using travel_time_buffers
+2025-06-09 17:43:33,054 - bank_analysis_core - ERROR - Error processing travel_time_buffers for large_bank_PNC_Bank,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:43:33,054 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:43:33,054 - bank_analysis_core - INFO - Processing catchment method: two_step_fca
+2025-06-09 17:43:33,054 - bank_analysis_core - INFO - Calculating demographics using two_step_fca
+2025-06-09 17:44:31,329 - bank_analysis_core - ERROR - Error processing two_step_fca for large_bank_PNC_Bank,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:44:31,329 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 129, in calculate_catchment_demographics
+    return self._two_step_fca(banks_subset, census_clean, var_defs)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 477, in _two_step_fca
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:44:31,345 - bank_analysis_core - INFO - Analysis completed for large_bank_PNC_Bank,_National_Association
+2025-06-09 17:44:31,345 - bank_analysis_core - INFO - Starting analysis for large_bank_Bank_One,_National_Association
+2025-06-09 17:44:31,345 - bank_analysis_core - INFO - Dataset size: 211 branches
+2025-06-09 17:44:31,345 - bank_analysis_core - INFO - Description: Bank One, National Association branches (211 total)
+2025-06-09 17:44:31,345 - bank_analysis_core - INFO - Processing catchment method: points_in_polygons
+2025-06-09 17:44:31,345 - bank_analysis_core - INFO - Calculating demographics using points_in_polygons
+2025-06-09 17:44:32,490 - bank_analysis_core - ERROR - Error processing points_in_polygons for large_bank_Bank_One,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:44:32,490 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 125, in calculate_catchment_demographics
+    return self._points_in_polygons(banks_subset, census_clean, var_defs)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 219, in _points_in_polygons
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:44:32,490 - bank_analysis_core - INFO - Processing catchment method: polygon_buffers
+2025-06-09 17:44:32,490 - bank_analysis_core - INFO - Calculating demographics using polygon_buffers
+2025-06-09 17:45:03,506 - bank_analysis_core - ERROR - Error processing polygon_buffers for large_bank_Bank_One,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:45:03,506 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:45:03,506 - bank_analysis_core - INFO - Processing catchment method: centroid_buffers
+2025-06-09 17:45:03,506 - bank_analysis_core - INFO - Calculating demographics using centroid_buffers
+2025-06-09 17:45:34,246 - bank_analysis_core - ERROR - Error processing centroid_buffers for large_bank_Bank_One,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:45:34,246 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:45:34,246 - bank_analysis_core - INFO - Processing catchment method: travel_time_buffers
+2025-06-09 17:45:34,246 - bank_analysis_core - INFO - Calculating demographics using travel_time_buffers
+2025-06-09 17:46:05,809 - bank_analysis_core - ERROR - Error processing travel_time_buffers for large_bank_Bank_One,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:46:05,809 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:46:05,809 - bank_analysis_core - INFO - Processing catchment method: two_step_fca
+2025-06-09 17:46:05,809 - bank_analysis_core - INFO - Calculating demographics using two_step_fca
+2025-06-09 17:47:01,499 - bank_analysis_core - ERROR - Error processing two_step_fca for large_bank_Bank_One,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:47:01,499 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 129, in calculate_catchment_demographics
+    return self._two_step_fca(banks_subset, census_clean, var_defs)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 477, in _two_step_fca
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:47:01,499 - bank_analysis_core - INFO - Analysis completed for large_bank_Bank_One,_National_Association
+2025-06-09 17:47:01,515 - bank_analysis_core - INFO - Starting analysis for large_bank_Wachovia_Bank,_National_Association
+2025-06-09 17:47:01,515 - bank_analysis_core - INFO - Dataset size: 181 branches
+2025-06-09 17:47:01,515 - bank_analysis_core - INFO - Description: Wachovia Bank, National Association branches (181 total)
+2025-06-09 17:47:01,515 - bank_analysis_core - INFO - Processing catchment method: points_in_polygons
+2025-06-09 17:47:01,515 - bank_analysis_core - INFO - Calculating demographics using points_in_polygons
+2025-06-09 17:47:02,407 - bank_analysis_core - ERROR - Error processing points_in_polygons for large_bank_Wachovia_Bank,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:47:02,407 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 125, in calculate_catchment_demographics
+    return self._points_in_polygons(banks_subset, census_clean, var_defs)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 219, in _points_in_polygons
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:47:02,407 - bank_analysis_core - INFO - Processing catchment method: polygon_buffers
+2025-06-09 17:47:02,407 - bank_analysis_core - INFO - Calculating demographics using polygon_buffers
+2025-06-09 17:47:27,813 - bank_analysis_core - ERROR - Error processing polygon_buffers for large_bank_Wachovia_Bank,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:47:27,813 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:47:27,813 - bank_analysis_core - INFO - Processing catchment method: centroid_buffers
+2025-06-09 17:47:27,813 - bank_analysis_core - INFO - Calculating demographics using centroid_buffers
+2025-06-09 17:47:52,375 - bank_analysis_core - ERROR - Error processing centroid_buffers for large_bank_Wachovia_Bank,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:47:52,375 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:47:52,375 - bank_analysis_core - INFO - Processing catchment method: travel_time_buffers
+2025-06-09 17:47:52,375 - bank_analysis_core - INFO - Calculating demographics using travel_time_buffers
+2025-06-09 17:48:18,874 - bank_analysis_core - ERROR - Error processing travel_time_buffers for large_bank_Wachovia_Bank,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:48:18,874 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:48:18,874 - bank_analysis_core - INFO - Processing catchment method: two_step_fca
+2025-06-09 17:48:18,874 - bank_analysis_core - INFO - Calculating demographics using two_step_fca
+2025-06-09 17:49:05,111 - bank_analysis_core - ERROR - Error processing two_step_fca for large_bank_Wachovia_Bank,_National_Association: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:49:05,111 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 129, in calculate_catchment_demographics
+    return self._two_step_fca(banks_subset, census_clean, var_defs)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 477, in _two_step_fca
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:49:05,127 - bank_analysis_core - INFO - Analysis completed for large_bank_Wachovia_Bank,_National_Association
+2025-06-09 17:49:05,127 - bank_analysis_core - INFO - Starting analysis for large_bank_The_Chase_Manhattan_Bank
+2025-06-09 17:49:05,127 - bank_analysis_core - INFO - Dataset size: 142 branches
+2025-06-09 17:49:05,127 - bank_analysis_core - INFO - Description: The Chase Manhattan Bank branches (142 total)
+2025-06-09 17:49:05,127 - bank_analysis_core - INFO - Processing catchment method: points_in_polygons
+2025-06-09 17:49:05,127 - bank_analysis_core - INFO - Calculating demographics using points_in_polygons
+2025-06-09 17:49:05,862 - bank_analysis_core - ERROR - Error processing points_in_polygons for large_bank_The_Chase_Manhattan_Bank: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:49:05,877 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 125, in calculate_catchment_demographics
+    return self._points_in_polygons(banks_subset, census_clean, var_defs)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 219, in _points_in_polygons
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:49:05,877 - bank_analysis_core - INFO - Processing catchment method: polygon_buffers
+2025-06-09 17:49:05,877 - bank_analysis_core - INFO - Calculating demographics using polygon_buffers
+2025-06-09 17:49:26,377 - bank_analysis_core - ERROR - Error processing polygon_buffers for large_bank_The_Chase_Manhattan_Bank: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:49:26,379 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:49:26,381 - bank_analysis_core - INFO - Processing catchment method: centroid_buffers
+2025-06-09 17:49:26,382 - bank_analysis_core - INFO - Calculating demographics using centroid_buffers
+2025-06-09 17:49:47,032 - bank_analysis_core - ERROR - Error processing centroid_buffers for large_bank_The_Chase_Manhattan_Bank: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:49:47,032 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:49:47,032 - bank_analysis_core - INFO - Processing catchment method: travel_time_buffers
+2025-06-09 17:49:47,032 - bank_analysis_core - INFO - Calculating demographics using travel_time_buffers
+2025-06-09 17:50:07,828 - bank_analysis_core - ERROR - Error processing travel_time_buffers for large_bank_The_Chase_Manhattan_Bank: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:50:07,828 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:50:07,828 - bank_analysis_core - INFO - Processing catchment method: two_step_fca
+2025-06-09 17:50:07,828 - bank_analysis_core - INFO - Calculating demographics using two_step_fca
+2025-06-09 17:50:46,830 - bank_analysis_core - ERROR - Error processing two_step_fca for large_bank_The_Chase_Manhattan_Bank: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:50:46,830 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 129, in calculate_catchment_demographics
+    return self._two_step_fca(banks_subset, census_clean, var_defs)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 477, in _two_step_fca
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:50:46,830 - bank_analysis_core - INFO - Analysis completed for large_bank_The_Chase_Manhattan_Bank
+2025-06-09 17:50:46,846 - bank_analysis_core - INFO - Starting analysis for large_bank_Washington_Mutual_Bank,_FA
+2025-06-09 17:50:46,846 - bank_analysis_core - INFO - Dataset size: 134 branches
+2025-06-09 17:50:46,846 - bank_analysis_core - INFO - Description: Washington Mutual Bank, FA branches (134 total)
+2025-06-09 17:50:46,846 - bank_analysis_core - INFO - Processing catchment method: points_in_polygons
+2025-06-09 17:50:46,846 - bank_analysis_core - INFO - Calculating demographics using points_in_polygons
+2025-06-09 17:50:47,565 - bank_analysis_core - ERROR - Error processing points_in_polygons for large_bank_Washington_Mutual_Bank,_FA: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:50:47,565 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 125, in calculate_catchment_demographics
+    return self._points_in_polygons(banks_subset, census_clean, var_defs)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 219, in _points_in_polygons
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:50:47,565 - bank_analysis_core - INFO - Processing catchment method: polygon_buffers
+2025-06-09 17:50:47,565 - bank_analysis_core - INFO - Calculating demographics using polygon_buffers
+2025-06-09 17:51:07,001 - bank_analysis_core - ERROR - Error processing polygon_buffers for large_bank_Washington_Mutual_Bank,_FA: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:51:07,016 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:51:07,016 - bank_analysis_core - INFO - Processing catchment method: centroid_buffers
+2025-06-09 17:51:07,016 - bank_analysis_core - INFO - Calculating demographics using centroid_buffers
+2025-06-09 17:51:26,626 - bank_analysis_core - ERROR - Error processing centroid_buffers for large_bank_Washington_Mutual_Bank,_FA: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:51:26,626 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:51:26,626 - bank_analysis_core - INFO - Processing catchment method: travel_time_buffers
+2025-06-09 17:51:26,626 - bank_analysis_core - INFO - Calculating demographics using travel_time_buffers
+2025-06-09 17:51:46,191 - bank_analysis_core - ERROR - Error processing travel_time_buffers for large_bank_Washington_Mutual_Bank,_FA: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:51:46,191 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:51:46,191 - bank_analysis_core - INFO - Processing catchment method: two_step_fca
+2025-06-09 17:51:46,191 - bank_analysis_core - INFO - Calculating demographics using two_step_fca
+2025-06-09 17:52:22,685 - bank_analysis_core - ERROR - Error processing two_step_fca for large_bank_Washington_Mutual_Bank,_FA: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:52:22,685 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 129, in calculate_catchment_demographics
+    return self._two_step_fca(banks_subset, census_clean, var_defs)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 477, in _two_step_fca
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:52:22,701 - bank_analysis_core - INFO - Analysis completed for large_bank_Washington_Mutual_Bank,_FA
+2025-06-09 17:52:22,701 - bank_analysis_core - INFO - ============================================================
+2025-06-09 17:52:22,701 - bank_analysis_core - INFO - ANALYSIS 4: Big 4 Banks Analysis
+2025-06-09 17:52:22,701 - bank_analysis_core - INFO - ============================================================
+2025-06-09 17:52:22,748 - bank_analysis_core - INFO - Found 2293 branches matching bank names with fuzzy matching
+2025-06-09 17:52:22,763 - bank_analysis_core - INFO - Starting analysis for big_4_banks
+2025-06-09 17:52:22,763 - bank_analysis_core - INFO - Dataset size: 2293 branches
+2025-06-09 17:52:22,763 - bank_analysis_core - INFO - Description: Combined Big 4 banks (JPMorgan Chase, Bank of America, Wells Fargo, Citibank)
+2025-06-09 17:52:22,763 - bank_analysis_core - INFO - Processing catchment method: points_in_polygons
+2025-06-09 17:52:22,763 - bank_analysis_core - INFO - Calculating demographics using points_in_polygons
+2025-06-09 17:52:32,577 - bank_analysis_core - ERROR - Error processing points_in_polygons for big_4_banks: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:52:32,577 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 125, in calculate_catchment_demographics
+    return self._points_in_polygons(banks_subset, census_clean, var_defs)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 219, in _points_in_polygons
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:52:32,593 - bank_analysis_core - INFO - Processing catchment method: polygon_buffers
+2025-06-09 17:52:32,593 - bank_analysis_core - INFO - Calculating demographics using polygon_buffers
+2025-06-09 17:57:56,471 - bank_analysis_core - ERROR - Error processing polygon_buffers for big_4_banks: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 17:57:56,471 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 17:57:56,487 - bank_analysis_core - INFO - Processing catchment method: centroid_buffers
+2025-06-09 17:57:56,487 - bank_analysis_core - INFO - Calculating demographics using centroid_buffers
+2025-06-09 18:03:16,421 - bank_analysis_core - ERROR - Error processing centroid_buffers for big_4_banks: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 18:03:16,421 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 18:03:16,436 - bank_analysis_core - INFO - Processing catchment method: travel_time_buffers
+2025-06-09 18:03:16,436 - bank_analysis_core - INFO - Calculating demographics using travel_time_buffers
+2025-06-09 18:08:37,394 - bank_analysis_core - ERROR - Error processing travel_time_buffers for big_4_banks: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 18:08:37,394 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 18:08:37,411 - bank_analysis_core - INFO - Processing catchment method: two_step_fca
+2025-06-09 18:08:37,411 - bank_analysis_core - INFO - Calculating demographics using two_step_fca
+2025-06-09 18:18:44,946 - bank_analysis_core - ERROR - Error processing two_step_fca for big_4_banks: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 18:18:44,946 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 129, in calculate_catchment_demographics
+    return self._two_step_fca(banks_subset, census_clean, var_defs)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 477, in _two_step_fca
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 18:18:44,961 - bank_analysis_core - INFO - Analysis completed for big_4_banks
+2025-06-09 18:18:44,961 - bank_analysis_core - INFO - ============================================================
+2025-06-09 18:18:44,961 - bank_analysis_core - INFO - ANALYSIS 5: Small/Independent Banks Analysis
+2025-06-09 18:18:44,961 - bank_analysis_core - INFO - ============================================================
+2025-06-09 18:18:44,961 - bank_analysis_core - INFO - Identifying banks with 5+ branches...
+2025-06-09 18:18:44,961 - bank_analysis_core - INFO - Found 35 banks with 5+ branches
+2025-06-09 18:18:44,961 - bank_analysis_core - INFO - Largest banks: {'Wells Fargo Bank, National Association': 874, 'Bank of America, National Association': 678, 'JPMorgan Chase Bank, National Association': 539, 'NationsBank, National Association': 467, 'Nationsbank of Texas, National Association': 245, 'PNC Bank, National Association': 218, 'Bank One, National Association': 211, 'Wachovia Bank, National Association': 181, 'The Chase Manhattan Bank': 142, 'Washington Mutual Bank, FA': 134}
+2025-06-09 18:18:44,961 - bank_analysis_core - INFO - Found 21 small/independent bank branches
+2025-06-09 18:18:44,961 - bank_analysis_core - INFO - Starting analysis for small_independent_banks
+2025-06-09 18:18:44,961 - bank_analysis_core - INFO - Dataset size: 21 branches
+2025-06-09 18:18:44,977 - bank_analysis_core - INFO - Description: Small/independent banks with <5 branches (21 total)
+2025-06-09 18:18:44,977 - bank_analysis_core - INFO - Processing catchment method: points_in_polygons
+2025-06-09 18:18:44,977 - bank_analysis_core - INFO - Calculating demographics using points_in_polygons
+2025-06-09 18:18:45,211 - bank_analysis_core - ERROR - Error processing points_in_polygons for small_independent_banks: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 18:18:45,211 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 125, in calculate_catchment_demographics
+    return self._points_in_polygons(banks_subset, census_clean, var_defs)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 219, in _points_in_polygons
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 18:18:45,211 - bank_analysis_core - INFO - Processing catchment method: polygon_buffers
+2025-06-09 18:18:45,211 - bank_analysis_core - INFO - Calculating demographics using polygon_buffers
+2025-06-09 18:18:48,385 - bank_analysis_core - ERROR - Error processing polygon_buffers for small_independent_banks: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 18:18:48,385 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 18:18:48,385 - bank_analysis_core - INFO - Processing catchment method: centroid_buffers
+2025-06-09 18:18:48,385 - bank_analysis_core - INFO - Calculating demographics using centroid_buffers
+2025-06-09 18:18:51,527 - bank_analysis_core - ERROR - Error processing centroid_buffers for small_independent_banks: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 18:18:51,527 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 18:18:51,527 - bank_analysis_core - INFO - Processing catchment method: travel_time_buffers
+2025-06-09 18:18:51,527 - bank_analysis_core - INFO - Calculating demographics using travel_time_buffers
+2025-06-09 18:18:54,673 - bank_analysis_core - ERROR - Error processing travel_time_buffers for small_independent_banks: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 18:18:54,673 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 127, in calculate_catchment_demographics
+    return self._buffer_method(banks_subset, census_clean, var_defs, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 350, in _buffer_method
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 18:18:54,689 - bank_analysis_core - INFO - Processing catchment method: two_step_fca
+2025-06-09 18:18:54,689 - bank_analysis_core - INFO - Calculating demographics using two_step_fca
+2025-06-09 18:19:00,449 - bank_analysis_core - ERROR - Error processing two_step_fca for small_independent_banks: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+2025-06-09 18:19:00,449 - bank_analysis_core - ERROR - Traceback: Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\main_analysis.py", line 87, in run_analysis_for_dataset
+    banks_with_demo = self.demographic_processor.calculate_catchment_demographics(banks_subset, method)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 129, in calculate_catchment_demographics
+    return self._two_step_fca(banks_subset, census_clean, var_defs)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\scripts\demographic_processing.py", line 477, in _two_step_fca
+    result = banks_subset.drop('geometry', axis=1).join(demo_df)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\frame.py", line 10757, in join
+    return merge(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 184, in merge
+    return op.get_result(copy=copy)
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 888, in get_result
+    result = self._reindex_and_concat(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 840, in _reindex_and_concat
+    llabels, rlabels = _items_overlap_with_suffix(
+  File "C:\Users\seancrotty\AppData\Local\miniconda3\envs\banks_analysis\lib\site-packages\pandas\core\reshape\merge.py", line 2721, in _items_overlap_with_suffix
+    raise ValueError(f"columns overlap but no suffix specified: {to_rename}")
+ValueError: columns overlap but no suffix specified: Index(['asset_size', 'deposits'], dtype='object')
+
+2025-06-09 18:19:00,449 - bank_analysis_core - INFO - Analysis completed for small_independent_banks
+2025-06-09 18:19:00,449 - bank_analysis_core - INFO - ============================================================
+2025-06-09 18:19:00,464 - bank_analysis_core - INFO - ALL ANALYSES COMPLETED
+2025-06-09 18:19:00,464 - bank_analysis_core - INFO - ============================================================
+2025-06-09 18:19:00,464 - bank_analysis_core - INFO - Results saved to: clustering_outputs
+2025-06-09 18:19:00,469 - bank_analysis_core - INFO - Final summary report saved to clustering_outputs\FINAL_ANALYSIS_SUMMARY.txt

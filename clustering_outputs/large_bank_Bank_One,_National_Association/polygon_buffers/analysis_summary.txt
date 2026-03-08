@@ -1,0 +1,35 @@
+Bank Branch Clustering Analysis Summary
+=====================================
+
+Analysis: large_bank_Bank_One,_National_Association
+Catchment Method: polygon_buffers
+Generated: 2025-06-09 13:47:54
+
+K-Selection Results:
+------------------
+Optimal k (Silhouette): 6
+Optimal k (Elbow): 8
+Best Silhouette Score: 0.4129
+Recommended k: 6
+
+Cluster Summary:
+---------------
+Number of Clusters: 6
+Total Branches: 211
+
+Cluster 0:
+  - Branches: 65 (30.8%)
+Cluster 1:
+  - Branches: 15 (7.1%)
+Cluster 2:
+  - Branches: 29 (13.7%)
+Cluster 3:
+  - Branches: 66 (31.3%)
+Cluster 4:
+  - Branches: 9 (4.3%)
+Cluster 5:
+  - Branches: 27 (12.8%)
+
+Detailed cluster characteristics saved in cluster_summary.csv
+Interactive map available in cluster_map.html
+K-selection plots available in k_selection_plots.png

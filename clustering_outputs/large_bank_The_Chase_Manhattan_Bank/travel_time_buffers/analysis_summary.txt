@@ -1,0 +1,37 @@
+Bank Branch Clustering Analysis Summary
+=====================================
+
+Analysis: large_bank_The_Chase_Manhattan_Bank
+Catchment Method: travel_time_buffers
+Generated: 2025-06-09 13:51:37
+
+K-Selection Results:
+------------------
+Optimal k (Silhouette): 7
+Optimal k (Elbow): 8
+Best Silhouette Score: 0.4601
+Recommended k: 7
+
+Cluster Summary:
+---------------
+Number of Clusters: 7
+Total Branches: 142
+
+Cluster 0:
+  - Branches: 22 (15.5%)
+Cluster 1:
+  - Branches: 13 (9.2%)
+Cluster 2:
+  - Branches: 28 (19.7%)
+Cluster 3:
+  - Branches: 10 (7.0%)
+Cluster 4:
+  - Branches: 27 (19.0%)
+Cluster 5:
+  - Branches: 34 (23.9%)
+Cluster 6:
+  - Branches: 8 (5.6%)
+
+Detailed cluster characteristics saved in cluster_summary.csv
+Interactive map available in cluster_map.html
+K-selection plots available in k_selection_plots.png

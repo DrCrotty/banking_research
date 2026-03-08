@@ -1,0 +1,33 @@
+Bank Branch Clustering Analysis Summary
+=====================================
+
+Analysis: large_bank_Bank_of_America,_National_Association
+Catchment Method: centroid_buffers
+Generated: 2025-06-09 13:33:56
+
+K-Selection Results:
+------------------
+Optimal k (Silhouette): 5
+Optimal k (Elbow): 8
+Best Silhouette Score: 1.0000
+Recommended k: 5
+
+Cluster Summary:
+---------------
+Number of Clusters: 5
+Total Branches: 678
+
+Cluster 0:
+  - Branches: 597 (88.1%)
+Cluster 1:
+  - Branches: 43 (6.3%)
+Cluster 2:
+  - Branches: 10 (1.5%)
+Cluster 3:
+  - Branches: 17 (2.5%)
+Cluster 4:
+  - Branches: 11 (1.6%)
+
+Detailed cluster characteristics saved in cluster_summary.csv
+Interactive map available in cluster_map.html
+K-selection plots available in k_selection_plots.png

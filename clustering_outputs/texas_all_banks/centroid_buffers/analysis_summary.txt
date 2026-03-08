@@ -1,0 +1,29 @@
+Bank Branch Clustering Analysis Summary
+=====================================
+
+Analysis: texas_all_banks
+Catchment Method: centroid_buffers
+Generated: 2025-06-09 13:13:03
+
+K-Selection Results:
+------------------
+Optimal k (Silhouette): 3
+Optimal k (Elbow): 8
+Best Silhouette Score: 0.1892
+Recommended k: 3
+
+Cluster Summary:
+---------------
+Number of Clusters: 3
+Total Branches: 4394
+
+Cluster 0:
+  - Branches: 2535 (57.7%)
+Cluster 1:
+  - Branches: 464 (10.6%)
+Cluster 2:
+  - Branches: 1395 (31.7%)
+
+Detailed cluster characteristics saved in cluster_summary.csv
+Interactive map available in cluster_map.html
+K-selection plots available in k_selection_plots.png

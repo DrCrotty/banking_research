@@ -1,0 +1,84 @@
+MSA-LEVEL BANK CLUSTERING ANALYSIS REPORT
+============================================================
+Analysis Date: 2025-06-11 13:24
+Total Banks Analyzed: 4,223
+
+EXECUTIVE SUMMARY
+------------------------------
+• 3,419 banks (81.0%) located in major Texas MSAs
+• 4 MSAs analyzed with clustering
+• Average clustering quality: 0.609
+
+MSA-BY-MSA ANALYSIS
+------------------------------
+
+DFW - Dallas-Fort Worth-Arlington, TX
+  Total Banks: 1,509
+  Clusters Identified: 3
+  Clustering Quality: 0.586
+  Largest Cluster: 64.7% of banks
+  Deposit Range Ratio: infx
+  Income Diversity: $3,343
+  Racial Diversity Index: 0.7
+
+HOUSTON - Houston-The Woodlands-Sugar Land, TX
+  Total Banks: 1,247
+  Clusters Identified: 2
+  Clustering Quality: 0.626
+  Largest Cluster: 91.5% of banks
+  Deposit Range Ratio: infx
+  Income Diversity: $1,268
+  Racial Diversity Index: 0.4
+
+AUSTIN - Austin-Round Rock-Georgetown, TX
+  Total Banks: 375
+  Clusters Identified: 2
+  Clustering Quality: 0.602
+  Largest Cluster: 90.1% of banks
+  Deposit Range Ratio: infx
+  Income Diversity: $2,309
+  Racial Diversity Index: 0.3
+
+SAN_ANTONIO - San Antonio-New Braunfels, TX
+  Total Banks: 288
+  Clusters Identified: 3
+  Clustering Quality: 0.622
+  Largest Cluster: 59.7% of banks
+  Deposit Range Ratio: infx
+  Income Diversity: $4,736
+  Racial Diversity Index: 0.5
+
+
+CROSS-MSA PATTERNS
+------------------------------
+• Best Clustering: HOUSTON (silhouette: 0.626)
+• Most Challenging: DFW (silhouette: 0.586)
+• Most Demographically Diverse: DFW
+• Least Demographically Diverse: AUSTIN
+
+
+RESEARCH IMPLICATIONS
+------------------------------
+• Bank location strategies vary significantly across Texas metros
+• Demographic targeting patterns differ by metropolitan context
+• Some MSAs show clear market segmentation, others more homogeneous
+• Regional economic characteristics influence bank clustering patterns
+
+
+FILES GENERATED
+------------------------------
+• austin_clustering_results.csv
+• austin_cluster_summary.csv
+• austin_k_selection.csv
+• dfw_clustering_results.csv
+• dfw_cluster_summary.csv
+• dfw_k_selection.csv
+• houston_clustering_results.csv
+• houston_cluster_summary.csv
+• houston_k_selection.csv
+• san_antonio_clustering_results.csv
+• san_antonio_cluster_summary.csv
+• san_antonio_k_selection.csv
+• msa_comparison_summary.csv
+• msa_comparison_plots.png
+• msa_analysis_report.txt

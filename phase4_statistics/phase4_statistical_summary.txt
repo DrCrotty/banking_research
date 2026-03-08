@@ -1,0 +1,215 @@
+====================================================================================================
+TEXAS FINANCIAL ACCESSIBILITY - PHASE 4 STATISTICAL ANALYSIS REPORT
+====================================================================================================
+Analysis Date: 2025-06-03 18:33:42
+
+KEY FINDINGS SUMMARY
+--------------------------------------------------
+
+banks_banks_2sfca_method5:
+  austin_msa: pct_pop_25_34 (r=0.389)
+  dfw_msa: pct_pop_25_34 (r=0.300)
+  houston_msa: pct_commute_public_transit (r=0.336)
+  san_antonio_msa: pct_commute_public_transit (r=0.279)
+
+banks_banks_count_method1:
+  austin_msa: pct_commute_walk (r=0.293)
+  dfw_msa: pct_pop_under_18 (r=-0.185)
+  houston_msa: per_capita_income (r=0.204)
+  san_antonio_msa: pct_commute_public_transit (r=0.204)
+
+banks_banks_count_method2:
+  austin_msa: pct_commute_walk (r=0.407)
+  dfw_msa: per_capita_income (r=0.299)
+  houston_msa: per_capita_income (r=0.325)
+  san_antonio_msa: median_home_value (r=0.241)
+
+banks_banks_count_method3:
+  austin_msa: pct_pop_25_34 (r=0.465)
+  dfw_msa: pct_pop_under_18 (r=-0.385)
+  houston_msa: per_capita_income (r=0.398)
+  san_antonio_msa: pct_commute_public_transit (r=0.411)
+
+banks_banks_count_method4:
+  austin_msa: pct_pop_25_34 (r=0.340)
+  dfw_msa: pct_white_alone (r=-0.295)
+  houston_msa: pct_white_alone (r=-0.476)
+  san_antonio_msa: pct_white_alone (r=-0.503)
+
+afs_afs_2sfca_method5:
+  austin_msa: median_household_income (r=-0.196)
+  dfw_msa: median_household_income (r=-0.302)
+  houston_msa: pct_hispanic_any_race (r=0.213)
+  san_antonio_msa: pct_hispanic_any_race (r=0.343)
+
+afs_afs_count_method1:
+  austin_msa: pct_high_income (r=0.206)
+  dfw_msa: median_household_income (r=-0.147)
+  houston_msa: median_household_income (r=-0.142)
+  san_antonio_msa: pct_commute_public_transit (r=0.232)
+
+afs_afs_count_method2:
+  austin_msa: pct_high_income (r=0.255)
+  dfw_msa: median_household_income (r=-0.227)
+  houston_msa: pct_hispanic_any_race (r=0.232)
+  san_antonio_msa: pct_hispanic_any_race (r=0.246)
+
+afs_afs_count_method3:
+  austin_msa: pct_pop_25_34 (r=0.433)
+  dfw_msa: pct_hispanic_any_race (r=0.367)
+  houston_msa: pct_hispanic_any_race (r=0.443)
+  san_antonio_msa: pct_hispanic_any_race (r=0.555)
+
+afs_afs_count_method4:
+  austin_msa: pct_pop_35_44 (r=0.318)
+  dfw_msa: pct_white_alone (r=-0.365)
+  houston_msa: pct_white_alone (r=-0.425)
+  san_antonio_msa: pct_white_alone (r=-0.518)
+
+
+DETAILED RESULTS BY MSA
+==================================================
+
+AUSTIN
+------------------------------
+
+BANKS ACCESSIBILITY:
+  Top 5 Correlations:
+    1. pct_pop_25_34 with banks_count_method3: r=0.465
+    2. pct_pop_under_18 with banks_count_method3: r=-0.414
+    3. pct_commute_walk with banks_count_method2: r=0.407
+    4. pct_commute_public_transit with banks_count_method3: r=0.394
+    5. pct_pop_25_34 with banks_2sfca_method5: r=0.389
+
+  2SFCA Regression Results:
+    R-squared: 0.497
+    Adjusted R-squared: 0.471
+    Significant predictors (p<0.05):
+      pct_white_alone
+      pct_other_race_alone
+      pct_two_or_more_races
+      pct_pop_25_34
+
+AFS ACCESSIBILITY:
+  Top 5 Correlations:
+    1. pct_pop_25_34 with afs_count_method3: r=0.433
+    2. pct_pop_35_44 with afs_count_method3: r=0.338
+    3. pct_pop_35_44 with afs_count_method4: r=0.318
+    4. pct_vacant with afs_count_method4: r=-0.316
+    5. pct_white_alone with afs_count_method4: r=-0.310
+
+  2SFCA Regression Results:
+    R-squared: 0.104
+    Adjusted R-squared: 0.058
+    Significant predictors (p<0.05):
+      pct_commute_other
+      employment_rate
+
+DALLAS-FORT WORTH
+------------------------------
+
+BANKS ACCESSIBILITY:
+  Top 5 Correlations:
+    1. pct_pop_under_18 with banks_count_method3: r=-0.385
+    2. per_capita_income with banks_count_method3: r=0.375
+    3. pct_pop_25_34 with banks_count_method3: r=0.353
+    4. pct_pop_25_34 with banks_2sfca_method5: r=0.300
+    5. per_capita_income with banks_count_method2: r=0.299
+
+  2SFCA Regression Results:
+    R-squared: 0.477
+    Adjusted R-squared: 0.469
+    Significant predictors (p<0.05):
+      pct_white_alone
+      pct_black_alone
+      pct_hispanic_any_race
+      pct_other_race_alone
+
+AFS ACCESSIBILITY:
+  Top 5 Correlations:
+    1. pct_hispanic_any_race with afs_count_method3: r=0.367
+    2. pct_white_alone with afs_count_method4: r=-0.365
+    3. pct_white_alone with afs_count_method3: r=-0.341
+    4. median_household_income with afs_count_method3: r=-0.323
+    5. pct_high_income with afs_count_method3: r=0.304
+
+  2SFCA Regression Results:
+    R-squared: 0.168
+    Adjusted R-squared: 0.155
+    Significant predictors (p<0.05):
+      pct_hispanic_any_race
+      median_household_income
+      per_capita_income
+      pct_low_income
+
+HOUSTON
+------------------------------
+
+BANKS ACCESSIBILITY:
+  Top 5 Correlations:
+    1. pct_white_alone with banks_count_method4: r=-0.476
+    2. per_capita_income with banks_count_method3: r=0.398
+    3. pct_commute_public_transit with banks_count_method4: r=0.360
+    4. median_home_value with banks_count_method3: r=0.356
+    5. pct_commute_public_transit with banks_2sfca_method5: r=0.336
+
+  2SFCA Regression Results:
+    R-squared: 0.508
+    Adjusted R-squared: 0.500
+    Significant predictors (p<0.05):
+      pct_white_alone
+      pct_black_alone
+      pct_hispanic_any_race
+      pct_other_race_alone
+
+AFS ACCESSIBILITY:
+  Top 5 Correlations:
+    1. pct_hispanic_any_race with afs_count_method3: r=0.443
+    2. pct_white_alone with afs_count_method4: r=-0.425
+    3. pct_other_race_alone with afs_count_method3: r=0.407
+    4. pct_white_alone with afs_count_method3: r=-0.400
+    5. pct_commute_public_transit with afs_count_method4: r=0.347
+
+  2SFCA Regression Results:
+    R-squared: 0.141
+    Adjusted R-squared: 0.127
+    Significant predictors (p<0.05):
+      pop_density_per_sq_mile
+      pct_hispanic_any_race
+      median_household_income
+      per_capita_income
+
+SAN ANTONIO
+------------------------------
+
+BANKS ACCESSIBILITY:
+  Top 5 Correlations:
+    1. pct_white_alone with banks_count_method4: r=-0.503
+    2. pct_commute_public_transit with banks_count_method4: r=0.417
+    3. pct_commute_public_transit with banks_count_method3: r=0.411
+    4. pct_hispanic_any_race with banks_count_method4: r=0.403
+    5. pct_low_income with banks_count_method3: r=0.375
+
+  2SFCA Regression Results:
+    R-squared: 0.250
+    Adjusted R-squared: 0.212
+    Significant predictors (p<0.05):
+      pct_pop_65_plus
+      median_household_income
+      per_capita_income
+      median_home_value
+
+AFS ACCESSIBILITY:
+  Top 5 Correlations:
+    1. pct_hispanic_any_race with afs_count_method3: r=0.555
+    2. pct_white_alone with afs_count_method4: r=-0.518
+    3. pct_hispanic_any_race with afs_count_method4: r=0.488
+    4. pct_commute_public_transit with afs_count_method3: r=0.470
+    5. pct_commute_public_transit with afs_count_method4: r=0.459
+
+  2SFCA Regression Results:
+    R-squared: 0.221
+    Adjusted R-squared: 0.181
+    Significant predictors (p<0.05):
+      pct_hispanic_any_race
+      pct_vacant

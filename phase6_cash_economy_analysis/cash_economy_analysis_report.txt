@@ -1,0 +1,58 @@
+====================================================================================================
+CASH ECONOMY INDEX ANALYSIS - BANK TARGETING HYPOTHESIS
+====================================================================================================
+Analysis Date: 2025-06-04 11:43:42
+
+HYPOTHESIS: Banks target areas with high cash-based employment
+PREDICTION: Cash Economy Index should correlate with:
+  1. Hispanic population percentage (covariance test)
+  2. Bank deposits (cash conversion opportunity)
+
+METHODOLOGY:
+Cash Economy Index based on Schneider & Enste (2000) and IRS Tax Gap studies
+Weighted sum of employment in cash-intensive industries:
+  - Construction (weight: 0.80)
+  - Food Service (weight: 0.70)
+  - Personal Services (weight: 0.65)
+  - Retail Trade (weight: 0.50)
+  - Agriculture (weight: 0.60)
+  - Transportation (weight: 0.45)
+  - Arts/Entertainment (weight: 0.55)
+
+RESULTS BY MSA
+==================================================
+
+AUSTIN
+------------------------------
+Cash Economy Index - Mean: 12.42%, Std: 5.43%
+Correlation with % Hispanic: r = 0.458
+Regression: Cash Economy → Deposits
+  Effect: NEGATIVE, p = 0.000 (SIGNIFICANT)
+
+DALLAS-FORT WORTH
+------------------------------
+Cash Economy Index - Mean: 14.47%, Std: 5.47%
+Correlation with % Hispanic: r = 0.626
+Regression: Cash Economy → Deposits
+  Effect: NEGATIVE, p = 0.101 (NOT SIGNIFICANT)
+
+HOUSTON
+------------------------------
+Cash Economy Index - Mean: 15.45%, Std: 6.58%
+Correlation with % Hispanic: r = 0.570
+Regression: Cash Economy → Deposits
+  Effect: NEGATIVE, p = 0.000 (SIGNIFICANT)
+
+SAN ANTONIO
+------------------------------
+Cash Economy Index - Mean: 14.68%, Std: 5.15%
+Correlation with % Hispanic: r = 0.269
+Regression: Cash Economy → Deposits
+  Effect: NEGATIVE, p = 0.035 (SIGNIFICANT)
+
+
+OVERALL CONCLUSIONS
+==================================================
+Hispanic Covariance Test:
+  Average correlation across MSAs: 0.481
+  Conclusion: MODERATE covariance confirmed

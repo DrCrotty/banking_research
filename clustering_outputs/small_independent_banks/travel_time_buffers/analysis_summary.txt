@@ -1,0 +1,27 @@
+Bank Branch Clustering Analysis Summary
+=====================================
+
+Analysis: small_independent_banks
+Catchment Method: travel_time_buffers
+Generated: 2025-06-09 14:05:54
+
+K-Selection Results:
+------------------
+Optimal k (Silhouette): 2
+Optimal k (Elbow): 7
+Best Silhouette Score: 0.6806
+Recommended k: 2
+
+Cluster Summary:
+---------------
+Number of Clusters: 2
+Total Branches: 21
+
+Cluster 0:
+  - Branches: 17 (81.0%)
+Cluster 1:
+  - Branches: 4 (19.0%)
+
+Detailed cluster characteristics saved in cluster_summary.csv
+Interactive map available in cluster_map.html
+K-selection plots available in k_selection_plots.png

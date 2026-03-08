@@ -1,0 +1,66 @@
+BANK BRANCH CLUSTERING ANALYSIS - FINAL SUMMARY
+============================================================
+
+Analysis completed: 2025-06-09 18:19:00
+
+ANALYSES PERFORMED:
+--------------------
+1. Full Texas Dataset - All traditional bank branches
+2. MSA-Level Analysis - Banks within each MSA
+3. Individual MSA Analysis - Separate analysis per MSA
+4. Large Banks Analysis - Banks with 5+ branches
+5. Big 4 Banks Analysis - JPMorgan Chase, BofA, Wells Fargo, Citibank
+6. Small/Independent Banks - Banks with <5 branches
+
+CATCHMENT METHODS USED:
+----------------------
+1. points_in_polygons
+2. polygon_buffers
+3. centroid_buffers
+4. travel_time_buffers
+5. two_step_fca
+
+METHODOLOGY:
+------------
+- K-means clustering with robust scaling
+- Silhouette analysis for optimal k-selection
+- Elbow method for comparison
+- Mixed demographic, financial, and spatial variables
+- Distance decay and area-weighted demographic calculations
+- Comprehensive data cleaning and normalization
+
+DATA QUALITY IMPROVEMENTS:
+--------------------------
+- Removal of placeholder values (-666666666.66, etc.)
+- Proper normalization of demographic percentages
+- Conservative outlier detection and removal
+- Robust scaling for mixed variable types
+
+OUTPUT FILES:
+------------
+Each analysis includes:
+- clustered_banks.csv/geojson - Full results with cluster assignments
+- cluster_summary.csv - Summary statistics by cluster
+- k_selection_analysis.csv - K-selection metrics
+- k_selection_plots.png - Silhouette and elbow plots
+- cluster_map.html - Interactive map of results
+- analysis_summary.txt - Individual analysis summary
+- method_comparison.csv/png - Comparison across catchment methods
+
+NEXT STEPS:
+----------
+1. Review cluster characteristics in cluster_summary.csv files
+2. Compare results across catchment methods using method_comparison files
+3. Examine interactive maps for spatial patterns
+4. Analyze differences between large banks vs small banks
+5. Investigate MSA-specific patterns
+6. Consider additional variables for future iterations
+
+RESEARCH CONTRIBUTIONS:
+---------------------
+- Demonstrates impact of catchment area definition on clustering results
+- Provides methodological comparison across 5 spatial methods
+- Shows heterogeneity within bank branch location strategies
+- Validates silhouette analysis superiority over elbow method
+
+For questions or issues, check the log files in clustering_outputs

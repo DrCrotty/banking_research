@@ -1,0 +1,1081 @@
+2025-06-07 09:14:20,649 - __main__ - INFO - BankClusteringAnalysis initialized
+2025-06-07 09:14:20,649 - __main__ - INFO - Loading data files...
+2025-06-07 09:14:20,649 - __main__ - INFO - Loading traditional banks from C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\inputs\traditional_banks_2022_clean.geojson
+2025-06-07 09:14:21,791 - __main__ - INFO - Loaded 4394 traditional bank branches
+2025-06-07 09:14:21,831 - __main__ - INFO - Loading census data from C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\inputs\tx_acs_tracts_2022.geojson
+2025-06-07 09:15:10,622 - __main__ - INFO - Loaded 6896 census tracts
+2025-06-07 09:15:10,638 - __main__ - WARNING - MSA boundary file not found: C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\inputs\msa_boundaries\austin_boundary.geojson
+2025-06-07 09:15:10,638 - __main__ - WARNING - MSA boundary file not found: C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\inputs\msa_boundaries\dfw_boundary.geojson
+2025-06-07 09:15:10,638 - __main__ - WARNING - MSA boundary file not found: C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\inputs\msa_boundaries\houston_boundary.geojson
+2025-06-07 09:15:10,638 - __main__ - WARNING - MSA boundary file not found: C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\inputs\msa_boundaries\san_antonio_boundary.geojson
+2025-06-07 09:15:10,638 - __main__ - INFO - Converting traditional banks from EPSG:4326 to EPSG:3857
+2025-06-07 09:15:10,653 - __main__ - INFO - Converting census data from EPSG:4326 to EPSG:3857
+2025-06-07 09:15:11,754 - __main__ - INFO - Starting comprehensive bank clustering analysis
+2025-06-07 09:15:11,754 - __main__ - INFO - ============================================================
+2025-06-07 09:15:11,754 - __main__ - INFO - ANALYSIS 1: Full Texas Dataset
+2025-06-07 09:15:11,768 - __main__ - INFO - ============================================================
+2025-06-07 09:15:11,768 - __main__ - INFO - Starting analysis for texas_all_banks
+2025-06-07 09:15:11,768 - __main__ - INFO - Dataset size: 4394 branches
+2025-06-07 09:15:11,768 - __main__ - INFO - Description: All traditional bank branches in Texas
+2025-06-07 09:15:11,768 - __main__ - INFO - Processing catchment method: points_in_polygons
+2025-06-07 09:15:11,768 - __main__ - INFO - Calculating catchment demographics using points_in_polygons
+2025-06-07 09:15:11,941 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:15:12,348 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:15:12,363 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:15:12,363 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:15:12,395 - __main__ - INFO - Applying log transformation to deposits (skewness: 32.30)
+2025-06-07 09:15:12,395 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:15:19,460 - __main__ - INFO - Optimal k by silhouette analysis: 3 (score: 1.000)
+2025-06-07 09:15:19,460 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:15:19,460 - __main__ - INFO - Performing k-means clustering with k=3
+2025-06-07 09:15:20,118 - __main__ - INFO - Final silhouette score: 1.000
+2025-06-07 09:15:20,118 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:15:20,149 - __main__ - INFO - Saving results for texas_all_banks - points_in_polygons
+2025-06-07 09:15:24,521 - pyogrio._io - INFO - Created 4,394 records
+2025-06-07 09:15:29,413 - __main__ - INFO - Creating cluster map for texas_all_banks - points_in_polygons
+2025-06-07 09:15:48,792 - __main__ - INFO - Completed points_in_polygons for texas_all_banks
+2025-06-07 09:15:48,792 - __main__ - INFO - Processing catchment method: polygon_buffers
+2025-06-07 09:15:48,792 - __main__ - INFO - Calculating catchment demographics using polygon_buffers
+2025-06-07 09:15:55,087 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:16:34,951 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:16:35,279 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:16:35,279 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:16:35,279 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:16:35,327 - __main__ - INFO - Applying log transformation to deposits (skewness: 32.30)
+2025-06-07 09:16:35,358 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:16:40,557 - __main__ - INFO - Optimal k by silhouette analysis: 3 (score: 1.000)
+2025-06-07 09:16:40,557 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:16:40,557 - __main__ - INFO - Performing k-means clustering with k=3
+2025-06-07 09:16:41,214 - __main__ - INFO - Final silhouette score: 1.000
+2025-06-07 09:16:41,214 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:16:41,245 - __main__ - INFO - Saving results for texas_all_banks - polygon_buffers
+2025-06-07 09:16:44,829 - __main__ - INFO - Creating cluster map for texas_all_banks - polygon_buffers
+2025-06-07 09:17:00,882 - __main__ - INFO - Completed polygon_buffers for texas_all_banks
+2025-06-07 09:17:00,882 - __main__ - INFO - Processing catchment method: centroid_buffers
+2025-06-07 09:17:00,882 - __main__ - INFO - Calculating catchment demographics using centroid_buffers
+2025-06-07 09:17:09,645 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:17:49,697 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:17:50,026 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:17:50,042 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:17:50,042 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:17:50,073 - __main__ - INFO - Applying log transformation to deposits (skewness: 32.30)
+2025-06-07 09:17:50,073 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:17:55,113 - __main__ - INFO - Optimal k by silhouette analysis: 3 (score: 1.000)
+2025-06-07 09:17:55,113 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:17:55,113 - __main__ - INFO - Performing k-means clustering with k=3
+2025-06-07 09:17:55,787 - __main__ - INFO - Final silhouette score: 1.000
+2025-06-07 09:17:55,787 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:17:55,818 - __main__ - INFO - Saving results for texas_all_banks - centroid_buffers
+2025-06-07 09:17:59,158 - __main__ - INFO - Creating cluster map for texas_all_banks - centroid_buffers
+2025-06-07 09:18:14,879 - __main__ - INFO - Completed centroid_buffers for texas_all_banks
+2025-06-07 09:18:14,879 - __main__ - INFO - Processing catchment method: travel_time_buffers
+2025-06-07 09:18:14,879 - __main__ - INFO - Calculating catchment demographics using travel_time_buffers
+2025-06-07 09:18:27,322 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:19:07,991 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:19:08,256 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:19:08,256 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:19:08,256 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:19:08,287 - __main__ - INFO - Applying log transformation to deposits (skewness: 32.30)
+2025-06-07 09:19:08,287 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:19:13,441 - __main__ - INFO - Optimal k by silhouette analysis: 3 (score: 1.000)
+2025-06-07 09:19:13,441 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:19:13,441 - __main__ - INFO - Performing k-means clustering with k=3
+2025-06-07 09:19:14,144 - __main__ - INFO - Final silhouette score: 1.000
+2025-06-07 09:19:14,144 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:19:14,159 - __main__ - INFO - Saving results for texas_all_banks - travel_time_buffers
+2025-06-07 09:19:17,688 - __main__ - INFO - Creating cluster map for texas_all_banks - travel_time_buffers
+2025-06-07 09:19:33,915 - __main__ - INFO - Completed travel_time_buffers for texas_all_banks
+2025-06-07 09:19:33,915 - __main__ - INFO - Processing catchment method: two_step_fca
+2025-06-07 09:19:33,915 - __main__ - INFO - Calculating catchment demographics using two_step_fca
+2025-06-07 09:19:33,930 - __main__ - INFO - Calculating 2SFCA demographics (simplified)
+2025-06-07 09:26:32,509 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:26:32,790 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:26:32,790 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:26:32,806 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:26:32,837 - __main__ - INFO - Applying log transformation to deposits (skewness: 32.30)
+2025-06-07 09:26:32,837 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:26:38,802 - __main__ - INFO - Optimal k by silhouette analysis: 2 (score: 0.995)
+2025-06-07 09:26:38,802 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:26:38,802 - __main__ - INFO - Performing k-means clustering with k=2
+2025-06-07 09:26:39,460 - __main__ - INFO - Final silhouette score: 0.995
+2025-06-07 09:26:39,460 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:26:39,475 - __main__ - INFO - Saving results for texas_all_banks - two_step_fca
+2025-06-07 09:26:43,120 - __main__ - INFO - Creating cluster map for texas_all_banks - two_step_fca
+2025-06-07 09:26:59,782 - __main__ - INFO - Completed two_step_fca for texas_all_banks
+2025-06-07 09:27:02,329 - __main__ - INFO - Analysis completed for texas_all_banks
+2025-06-07 09:27:02,329 - __main__ - INFO - ============================================================
+2025-06-07 09:27:02,329 - __main__ - INFO - ANALYSIS 2: MSA-Level Analysis
+2025-06-07 09:27:02,329 - __main__ - INFO - ============================================================
+2025-06-07 09:27:02,329 - __main__ - INFO - ============================================================
+2025-06-07 09:27:02,329 - __main__ - INFO - ANALYSIS 3: Individual MSA Analysis
+2025-06-07 09:27:02,329 - __main__ - INFO - ============================================================
+2025-06-07 09:27:02,329 - __main__ - INFO - ============================================================
+2025-06-07 09:27:02,329 - __main__ - INFO - ANALYSIS 4: Large Banks Analysis
+2025-06-07 09:27:02,329 - __main__ - INFO - ============================================================
+2025-06-07 09:27:02,329 - __main__ - INFO - Identifying banks with 5+ branches...
+2025-06-07 09:27:02,345 - __main__ - INFO - Found 35 banks with 5+ branches
+2025-06-07 09:27:02,345 - __main__ - INFO - Largest banks: {'Wells Fargo Bank, National Association': 874, 'Bank of America, National Association': 678, 'JPMorgan Chase Bank, National Association': 539, 'NationsBank, National Association': 467, 'Nationsbank of Texas, National Association': 245, 'PNC Bank, National Association': 218, 'Bank One, National Association': 211, 'Wachovia Bank, National Association': 181, 'The Chase Manhattan Bank': 142, 'Washington Mutual Bank, FA': 134}
+2025-06-07 09:27:02,345 - __main__ - INFO - Starting analysis for large_bank_Wells_Fargo_Bank,_National_Association
+2025-06-07 09:27:02,345 - __main__ - INFO - Dataset size: 874 branches
+2025-06-07 09:27:02,345 - __main__ - INFO - Description: Wells Fargo Bank, National Association branches (874 total)
+2025-06-07 09:27:02,345 - __main__ - INFO - Processing catchment method: points_in_polygons
+2025-06-07 09:27:02,345 - __main__ - INFO - Calculating catchment demographics using points_in_polygons
+2025-06-07 09:27:02,423 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:27:02,470 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:27:02,470 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:27:02,470 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:27:02,522 - __main__ - INFO - Applying log transformation to deposits (skewness: 8.38)
+2025-06-07 09:27:02,522 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:27:03,911 - __main__ - INFO - Optimal k by silhouette analysis: 2 (score: 1.000)
+2025-06-07 09:27:03,911 - __main__ - INFO - Elbow method suggests k: 7
+2025-06-07 09:27:03,911 - __main__ - INFO - Performing k-means clustering with k=2
+2025-06-07 09:27:04,099 - __main__ - INFO - Final silhouette score: 1.000
+2025-06-07 09:27:04,099 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:27:04,115 - __main__ - INFO - Saving results for large_bank_Wells_Fargo_Bank,_National_Association - points_in_polygons
+2025-06-07 09:27:05,030 - pyogrio._io - INFO - Created 874 records
+2025-06-07 09:27:08,626 - __main__ - INFO - Creating cluster map for large_bank_Wells_Fargo_Bank,_National_Association - points_in_polygons
+2025-06-07 09:27:11,685 - __main__ - INFO - Completed points_in_polygons for large_bank_Wells_Fargo_Bank,_National_Association
+2025-06-07 09:27:11,685 - __main__ - INFO - Processing catchment method: polygon_buffers
+2025-06-07 09:27:11,685 - __main__ - INFO - Calculating catchment demographics using polygon_buffers
+2025-06-07 09:27:13,969 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:27:21,868 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:27:21,884 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:27:21,899 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:27:21,899 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:27:21,915 - __main__ - INFO - Applying log transformation to deposits (skewness: 8.38)
+2025-06-07 09:27:21,915 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:27:23,235 - __main__ - INFO - Optimal k by silhouette analysis: 3 (score: 1.000)
+2025-06-07 09:27:23,235 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:27:23,235 - __main__ - INFO - Performing k-means clustering with k=3
+2025-06-07 09:27:23,423 - __main__ - INFO - Final silhouette score: 1.000
+2025-06-07 09:27:23,423 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:27:23,438 - __main__ - INFO - Saving results for large_bank_Wells_Fargo_Bank,_National_Association - polygon_buffers
+2025-06-07 09:27:26,472 - __main__ - INFO - Creating cluster map for large_bank_Wells_Fargo_Bank,_National_Association - polygon_buffers
+2025-06-07 09:27:30,117 - __main__ - INFO - Completed polygon_buffers for large_bank_Wells_Fargo_Bank,_National_Association
+2025-06-07 09:27:30,117 - __main__ - INFO - Processing catchment method: centroid_buffers
+2025-06-07 09:27:30,117 - __main__ - INFO - Calculating catchment demographics using centroid_buffers
+2025-06-07 09:27:32,804 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:27:40,834 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:27:40,880 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:27:40,880 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:27:40,880 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:27:40,912 - __main__ - INFO - Applying log transformation to deposits (skewness: 8.38)
+2025-06-07 09:27:40,921 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:27:42,244 - __main__ - INFO - Optimal k by silhouette analysis: 3 (score: 1.000)
+2025-06-07 09:27:42,244 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:27:42,244 - __main__ - INFO - Performing k-means clustering with k=3
+2025-06-07 09:27:42,447 - __main__ - INFO - Final silhouette score: 1.000
+2025-06-07 09:27:42,447 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:27:42,463 - __main__ - INFO - Saving results for large_bank_Wells_Fargo_Bank,_National_Association - centroid_buffers
+2025-06-07 09:27:45,456 - __main__ - INFO - Creating cluster map for large_bank_Wells_Fargo_Bank,_National_Association - centroid_buffers
+2025-06-07 09:27:48,591 - __main__ - INFO - Completed centroid_buffers for large_bank_Wells_Fargo_Bank,_National_Association
+2025-06-07 09:27:48,607 - __main__ - INFO - Processing catchment method: travel_time_buffers
+2025-06-07 09:27:48,607 - __main__ - INFO - Calculating catchment demographics using travel_time_buffers
+2025-06-07 09:27:52,405 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:28:00,446 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:28:00,477 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:28:00,477 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:28:00,477 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:28:00,508 - __main__ - INFO - Applying log transformation to deposits (skewness: 8.38)
+2025-06-07 09:28:00,508 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:28:01,764 - __main__ - INFO - Optimal k by silhouette analysis: 3 (score: 0.998)
+2025-06-07 09:28:01,764 - __main__ - INFO - Elbow method suggests k: 5
+2025-06-07 09:28:01,764 - __main__ - INFO - Performing k-means clustering with k=3
+2025-06-07 09:28:01,936 - __main__ - INFO - Final silhouette score: 0.998
+2025-06-07 09:28:01,936 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:28:01,952 - __main__ - INFO - Saving results for large_bank_Wells_Fargo_Bank,_National_Association - travel_time_buffers
+2025-06-07 09:28:05,120 - __main__ - INFO - Creating cluster map for large_bank_Wells_Fargo_Bank,_National_Association - travel_time_buffers
+2025-06-07 09:28:08,310 - __main__ - INFO - Completed travel_time_buffers for large_bank_Wells_Fargo_Bank,_National_Association
+2025-06-07 09:28:08,310 - __main__ - INFO - Processing catchment method: two_step_fca
+2025-06-07 09:28:08,310 - __main__ - INFO - Calculating catchment demographics using two_step_fca
+2025-06-07 09:28:08,310 - __main__ - INFO - Calculating 2SFCA demographics (simplified)
+2025-06-07 09:29:31,294 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:29:31,341 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:29:31,341 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:29:31,341 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:29:31,357 - __main__ - INFO - Applying log transformation to deposits (skewness: 8.38)
+2025-06-07 09:29:31,373 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:29:32,641 - __main__ - INFO - Optimal k by silhouette analysis: 3 (score: 0.993)
+2025-06-07 09:29:32,641 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:29:32,641 - __main__ - INFO - Performing k-means clustering with k=3
+2025-06-07 09:29:32,813 - __main__ - INFO - Final silhouette score: 0.993
+2025-06-07 09:29:32,813 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:29:32,844 - __main__ - INFO - Saving results for large_bank_Wells_Fargo_Bank,_National_Association - two_step_fca
+2025-06-07 09:29:36,023 - __main__ - INFO - Creating cluster map for large_bank_Wells_Fargo_Bank,_National_Association - two_step_fca
+2025-06-07 09:29:39,267 - __main__ - INFO - Completed two_step_fca for large_bank_Wells_Fargo_Bank,_National_Association
+2025-06-07 09:29:41,973 - __main__ - INFO - Analysis completed for large_bank_Wells_Fargo_Bank,_National_Association
+2025-06-07 09:29:41,983 - __main__ - INFO - Starting analysis for large_bank_Bank_of_America,_National_Association
+2025-06-07 09:29:41,983 - __main__ - INFO - Dataset size: 678 branches
+2025-06-07 09:29:41,983 - __main__ - INFO - Description: Bank of America, National Association branches (678 total)
+2025-06-07 09:29:41,983 - __main__ - INFO - Processing catchment method: points_in_polygons
+2025-06-07 09:29:41,983 - __main__ - INFO - Calculating catchment demographics using points_in_polygons
+2025-06-07 09:29:42,046 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:29:42,061 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:29:42,077 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:29:42,077 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:29:42,108 - __main__ - INFO - Applying log transformation to asset_size (skewness: 2.50)
+2025-06-07 09:29:42,108 - __main__ - INFO - Applying log transformation to deposits (skewness: 23.60)
+2025-06-07 09:29:42,108 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:29:43,269 - __main__ - INFO - Optimal k by silhouette analysis: 4 (score: 0.998)
+2025-06-07 09:29:43,269 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:29:43,269 - __main__ - INFO - Performing k-means clustering with k=4
+2025-06-07 09:29:43,441 - __main__ - INFO - Final silhouette score: 0.998
+2025-06-07 09:29:43,441 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:29:43,473 - __main__ - INFO - Saving results for large_bank_Bank_of_America,_National_Association - points_in_polygons
+2025-06-07 09:29:44,233 - pyogrio._io - INFO - Created 678 records
+2025-06-07 09:29:47,338 - __main__ - INFO - Creating cluster map for large_bank_Bank_of_America,_National_Association - points_in_polygons
+2025-06-07 09:29:49,877 - __main__ - INFO - Completed points_in_polygons for large_bank_Bank_of_America,_National_Association
+2025-06-07 09:29:49,877 - __main__ - INFO - Processing catchment method: polygon_buffers
+2025-06-07 09:29:49,877 - __main__ - INFO - Calculating catchment demographics using polygon_buffers
+2025-06-07 09:29:51,957 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:29:57,695 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:29:57,714 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:29:57,714 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:29:57,714 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:29:57,729 - __main__ - INFO - Applying log transformation to asset_size (skewness: 2.50)
+2025-06-07 09:29:57,745 - __main__ - INFO - Applying log transformation to deposits (skewness: 23.60)
+2025-06-07 09:29:57,745 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:29:58,813 - __main__ - INFO - Optimal k by silhouette analysis: 3 (score: 1.000)
+2025-06-07 09:29:58,813 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:29:58,813 - __main__ - INFO - Performing k-means clustering with k=3
+2025-06-07 09:29:58,970 - __main__ - INFO - Final silhouette score: 1.000
+2025-06-07 09:29:58,970 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:29:59,001 - __main__ - INFO - Saving results for large_bank_Bank_of_America,_National_Association - polygon_buffers
+2025-06-07 09:30:02,046 - __main__ - INFO - Creating cluster map for large_bank_Bank_of_America,_National_Association - polygon_buffers
+2025-06-07 09:30:04,791 - __main__ - INFO - Completed polygon_buffers for large_bank_Bank_of_America,_National_Association
+2025-06-07 09:30:04,799 - __main__ - INFO - Processing catchment method: centroid_buffers
+2025-06-07 09:30:04,799 - __main__ - INFO - Calculating catchment demographics using centroid_buffers
+2025-06-07 09:30:07,199 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:30:13,390 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:30:13,406 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:30:13,406 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:30:13,406 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:30:13,437 - __main__ - INFO - Applying log transformation to asset_size (skewness: 2.50)
+2025-06-07 09:30:13,437 - __main__ - INFO - Applying log transformation to deposits (skewness: 23.60)
+2025-06-07 09:30:13,437 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:30:14,521 - __main__ - INFO - Optimal k by silhouette analysis: 3 (score: 0.999)
+2025-06-07 09:30:14,521 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:30:14,521 - __main__ - INFO - Performing k-means clustering with k=3
+2025-06-07 09:30:14,678 - __main__ - INFO - Final silhouette score: 0.999
+2025-06-07 09:30:14,678 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:30:14,694 - __main__ - INFO - Saving results for large_bank_Bank_of_America,_National_Association - centroid_buffers
+2025-06-07 09:30:17,802 - __main__ - INFO - Creating cluster map for large_bank_Bank_of_America,_National_Association - centroid_buffers
+2025-06-07 09:30:20,274 - __main__ - INFO - Completed centroid_buffers for large_bank_Bank_of_America,_National_Association
+2025-06-07 09:30:20,274 - __main__ - INFO - Processing catchment method: travel_time_buffers
+2025-06-07 09:30:20,274 - __main__ - INFO - Calculating catchment demographics using travel_time_buffers
+2025-06-07 09:30:23,325 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:30:29,608 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:30:29,639 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:30:29,639 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:30:29,639 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:30:29,670 - __main__ - INFO - Applying log transformation to asset_size (skewness: 2.50)
+2025-06-07 09:30:29,670 - __main__ - INFO - Applying log transformation to deposits (skewness: 23.60)
+2025-06-07 09:30:29,670 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:30:30,985 - __main__ - INFO - Optimal k by silhouette analysis: 3 (score: 1.000)
+2025-06-07 09:30:30,985 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:30:30,985 - __main__ - INFO - Performing k-means clustering with k=3
+2025-06-07 09:30:31,141 - __main__ - INFO - Final silhouette score: 1.000
+2025-06-07 09:30:31,141 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:30:31,157 - __main__ - INFO - Saving results for large_bank_Bank_of_America,_National_Association - travel_time_buffers
+2025-06-07 09:30:34,151 - __main__ - INFO - Creating cluster map for large_bank_Bank_of_America,_National_Association - travel_time_buffers
+2025-06-07 09:30:36,818 - __main__ - INFO - Completed travel_time_buffers for large_bank_Bank_of_America,_National_Association
+2025-06-07 09:30:36,818 - __main__ - INFO - Processing catchment method: two_step_fca
+2025-06-07 09:30:36,818 - __main__ - INFO - Calculating catchment demographics using two_step_fca
+2025-06-07 09:30:36,818 - __main__ - INFO - Calculating 2SFCA demographics (simplified)
+2025-06-07 09:31:42,264 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:31:42,295 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:31:42,295 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:31:42,295 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:31:42,310 - __main__ - INFO - Applying log transformation to asset_size (skewness: 2.50)
+2025-06-07 09:31:42,310 - __main__ - INFO - Applying log transformation to deposits (skewness: 23.60)
+2025-06-07 09:31:42,326 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:31:43,485 - __main__ - INFO - Optimal k by silhouette analysis: 2 (score: 0.995)
+2025-06-07 09:31:43,485 - __main__ - INFO - Elbow method suggests k: 7
+2025-06-07 09:31:43,485 - __main__ - INFO - Performing k-means clustering with k=2
+2025-06-07 09:31:43,641 - __main__ - INFO - Final silhouette score: 0.995
+2025-06-07 09:31:43,641 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:31:43,657 - __main__ - INFO - Saving results for large_bank_Bank_of_America,_National_Association - two_step_fca
+2025-06-07 09:31:46,608 - __main__ - INFO - Creating cluster map for large_bank_Bank_of_America,_National_Association - two_step_fca
+2025-06-07 09:31:49,569 - __main__ - INFO - Completed two_step_fca for large_bank_Bank_of_America,_National_Association
+2025-06-07 09:31:52,182 - __main__ - INFO - Analysis completed for large_bank_Bank_of_America,_National_Association
+2025-06-07 09:31:52,198 - __main__ - INFO - Starting analysis for large_bank_JPMorgan_Chase_Bank,_National_Association
+2025-06-07 09:31:52,198 - __main__ - INFO - Dataset size: 539 branches
+2025-06-07 09:31:52,198 - __main__ - INFO - Description: JPMorgan Chase Bank, National Association branches (539 total)
+2025-06-07 09:31:52,198 - __main__ - INFO - Processing catchment method: points_in_polygons
+2025-06-07 09:31:52,198 - __main__ - INFO - Calculating catchment demographics using points_in_polygons
+2025-06-07 09:31:52,245 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:31:52,260 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:31:52,260 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:31:52,260 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:31:52,292 - __main__ - INFO - Applying log transformation to deposits (skewness: 19.89)
+2025-06-07 09:31:52,292 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:31:53,348 - __main__ - INFO - Optimal k by silhouette analysis: 2 (score: 1.000)
+2025-06-07 09:31:53,348 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:31:53,348 - __main__ - INFO - Performing k-means clustering with k=2
+2025-06-07 09:31:53,488 - __main__ - INFO - Final silhouette score: 1.000
+2025-06-07 09:31:53,488 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:31:53,506 - __main__ - INFO - Saving results for large_bank_JPMorgan_Chase_Bank,_National_Association - points_in_polygons
+2025-06-07 09:31:54,129 - pyogrio._io - INFO - Created 539 records
+2025-06-07 09:31:57,649 - __main__ - INFO - Creating cluster map for large_bank_JPMorgan_Chase_Bank,_National_Association - points_in_polygons
+2025-06-07 09:31:59,668 - __main__ - INFO - Completed points_in_polygons for large_bank_JPMorgan_Chase_Bank,_National_Association
+2025-06-07 09:31:59,668 - __main__ - INFO - Processing catchment method: polygon_buffers
+2025-06-07 09:31:59,668 - __main__ - INFO - Calculating catchment demographics using polygon_buffers
+2025-06-07 09:32:01,513 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:32:02,209 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:32:02,240 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:32:02,240 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:32:02,240 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:32:02,240 - __main__ - ERROR - Error processing polygon_buffers for large_bank_JPMorgan_Chase_Bank,_National_Association: Shape of passed values is (539, 3), indices imply (539, 11)
+2025-06-07 09:32:02,240 - __main__ - INFO - Processing catchment method: centroid_buffers
+2025-06-07 09:32:02,240 - __main__ - INFO - Calculating catchment demographics using centroid_buffers
+2025-06-07 09:32:04,543 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:32:08,018 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:32:08,034 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:32:08,034 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:32:08,034 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:32:08,066 - __main__ - INFO - Applying log transformation to deposits (skewness: 19.89)
+2025-06-07 09:32:08,066 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:32:09,167 - __main__ - INFO - Optimal k by silhouette analysis: 3 (score: 1.000)
+2025-06-07 09:32:09,167 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:32:09,167 - __main__ - INFO - Performing k-means clustering with k=3
+2025-06-07 09:32:09,322 - __main__ - INFO - Final silhouette score: 1.000
+2025-06-07 09:32:09,322 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:32:09,338 - __main__ - INFO - Saving results for large_bank_JPMorgan_Chase_Bank,_National_Association - centroid_buffers
+2025-06-07 09:32:12,334 - __main__ - INFO - Creating cluster map for large_bank_JPMorgan_Chase_Bank,_National_Association - centroid_buffers
+2025-06-07 09:32:14,609 - __main__ - INFO - Completed centroid_buffers for large_bank_JPMorgan_Chase_Bank,_National_Association
+2025-06-07 09:32:14,609 - __main__ - INFO - Processing catchment method: travel_time_buffers
+2025-06-07 09:32:14,609 - __main__ - INFO - Calculating catchment demographics using travel_time_buffers
+2025-06-07 09:32:17,282 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:32:22,625 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:32:22,641 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:32:22,641 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:32:22,641 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:32:22,673 - __main__ - INFO - Applying log transformation to deposits (skewness: 19.89)
+2025-06-07 09:32:22,673 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:32:23,682 - __main__ - INFO - Optimal k by silhouette analysis: 2 (score: 1.000)
+2025-06-07 09:32:23,682 - __main__ - INFO - Elbow method suggests k: 7
+2025-06-07 09:32:23,682 - __main__ - INFO - Performing k-means clustering with k=2
+2025-06-07 09:32:23,839 - __main__ - INFO - Final silhouette score: 1.000
+2025-06-07 09:32:23,839 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:32:23,855 - __main__ - INFO - Saving results for large_bank_JPMorgan_Chase_Bank,_National_Association - travel_time_buffers
+2025-06-07 09:32:26,864 - __main__ - INFO - Creating cluster map for large_bank_JPMorgan_Chase_Bank,_National_Association - travel_time_buffers
+2025-06-07 09:32:28,950 - __main__ - INFO - Completed travel_time_buffers for large_bank_JPMorgan_Chase_Bank,_National_Association
+2025-06-07 09:32:28,950 - __main__ - INFO - Processing catchment method: two_step_fca
+2025-06-07 09:32:28,958 - __main__ - INFO - Calculating catchment demographics using two_step_fca
+2025-06-07 09:32:28,958 - __main__ - INFO - Calculating 2SFCA demographics (simplified)
+2025-06-07 09:33:21,777 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:33:21,793 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:33:21,793 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:33:21,793 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:33:21,809 - __main__ - INFO - Applying log transformation to deposits (skewness: 19.89)
+2025-06-07 09:33:21,809 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:33:22,858 - __main__ - INFO - Optimal k by silhouette analysis: 2 (score: 0.991)
+2025-06-07 09:33:22,858 - __main__ - INFO - Elbow method suggests k: 7
+2025-06-07 09:33:22,858 - __main__ - INFO - Performing k-means clustering with k=2
+2025-06-07 09:33:23,014 - __main__ - INFO - Final silhouette score: 0.991
+2025-06-07 09:33:23,014 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:33:23,030 - __main__ - INFO - Saving results for large_bank_JPMorgan_Chase_Bank,_National_Association - two_step_fca
+2025-06-07 09:33:26,121 - __main__ - INFO - Creating cluster map for large_bank_JPMorgan_Chase_Bank,_National_Association - two_step_fca
+2025-06-07 09:33:28,368 - __main__ - INFO - Completed two_step_fca for large_bank_JPMorgan_Chase_Bank,_National_Association
+2025-06-07 09:33:30,782 - __main__ - INFO - Analysis completed for large_bank_JPMorgan_Chase_Bank,_National_Association
+2025-06-07 09:33:30,782 - __main__ - INFO - Starting analysis for large_bank_NationsBank,_National_Association
+2025-06-07 09:33:30,782 - __main__ - INFO - Dataset size: 467 branches
+2025-06-07 09:33:30,782 - __main__ - INFO - Description: NationsBank, National Association branches (467 total)
+2025-06-07 09:33:30,782 - __main__ - INFO - Processing catchment method: points_in_polygons
+2025-06-07 09:33:30,782 - __main__ - INFO - Calculating catchment demographics using points_in_polygons
+2025-06-07 09:33:30,829 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:33:30,860 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:33:30,860 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:33:30,860 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:33:30,892 - __main__ - INFO - Applying log transformation to deposits (skewness: 18.81)
+2025-06-07 09:33:30,892 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:33:31,961 - __main__ - INFO - Optimal k by silhouette analysis: 6 (score: 0.998)
+2025-06-07 09:33:31,961 - __main__ - INFO - Elbow method suggests k: 7
+2025-06-07 09:33:31,961 - __main__ - INFO - Performing k-means clustering with k=6
+2025-06-07 09:33:32,133 - __main__ - INFO - Final silhouette score: 0.998
+2025-06-07 09:33:32,133 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:33:32,164 - __main__ - INFO - Saving results for large_bank_NationsBank,_National_Association - points_in_polygons
+2025-06-07 09:33:32,772 - pyogrio._io - INFO - Created 467 records
+2025-06-07 09:33:35,881 - __main__ - INFO - Creating cluster map for large_bank_NationsBank,_National_Association - points_in_polygons
+2025-06-07 09:33:37,575 - __main__ - INFO - Completed points_in_polygons for large_bank_NationsBank,_National_Association
+2025-06-07 09:33:37,575 - __main__ - INFO - Processing catchment method: polygon_buffers
+2025-06-07 09:33:37,575 - __main__ - INFO - Calculating catchment demographics using polygon_buffers
+2025-06-07 09:33:39,344 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:33:43,818 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:33:43,818 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:33:43,834 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:33:43,834 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:33:43,849 - __main__ - INFO - Applying log transformation to deposits (skewness: 18.81)
+2025-06-07 09:33:43,849 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:33:44,758 - __main__ - INFO - Optimal k by silhouette analysis: 2 (score: 1.000)
+2025-06-07 09:33:44,758 - __main__ - INFO - Elbow method suggests k: 7
+2025-06-07 09:33:44,758 - __main__ - INFO - Performing k-means clustering with k=2
+2025-06-07 09:33:44,883 - __main__ - INFO - Final silhouette score: 1.000
+2025-06-07 09:33:44,883 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:33:44,915 - __main__ - INFO - Saving results for large_bank_NationsBank,_National_Association - polygon_buffers
+2025-06-07 09:33:47,912 - __main__ - INFO - Creating cluster map for large_bank_NationsBank,_National_Association - polygon_buffers
+2025-06-07 09:33:49,672 - __main__ - INFO - Completed polygon_buffers for large_bank_NationsBank,_National_Association
+2025-06-07 09:33:49,672 - __main__ - INFO - Processing catchment method: centroid_buffers
+2025-06-07 09:33:49,680 - __main__ - INFO - Calculating catchment demographics using centroid_buffers
+2025-06-07 09:33:51,770 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:33:56,143 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:33:56,159 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:33:56,159 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:33:56,159 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:33:56,190 - __main__ - INFO - Applying log transformation to deposits (skewness: 18.81)
+2025-06-07 09:33:56,190 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:33:57,179 - __main__ - INFO - Optimal k by silhouette analysis: 5 (score: 0.995)
+2025-06-07 09:33:57,179 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:33:57,179 - __main__ - INFO - Performing k-means clustering with k=5
+2025-06-07 09:33:57,336 - __main__ - INFO - Final silhouette score: 0.995
+2025-06-07 09:33:57,336 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:33:57,367 - __main__ - INFO - Saving results for large_bank_NationsBank,_National_Association - centroid_buffers
+2025-06-07 09:34:01,066 - __main__ - INFO - Creating cluster map for large_bank_NationsBank,_National_Association - centroid_buffers
+2025-06-07 09:34:02,841 - __main__ - INFO - Completed centroid_buffers for large_bank_NationsBank,_National_Association
+2025-06-07 09:34:02,841 - __main__ - INFO - Processing catchment method: travel_time_buffers
+2025-06-07 09:34:02,841 - __main__ - INFO - Calculating catchment demographics using travel_time_buffers
+2025-06-07 09:34:05,197 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:34:09,467 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:34:09,498 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:34:09,498 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:34:09,498 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:34:09,529 - __main__ - INFO - Applying log transformation to deposits (skewness: 18.81)
+2025-06-07 09:34:09,529 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:34:10,563 - __main__ - INFO - Optimal k by silhouette analysis: 6 (score: 0.998)
+2025-06-07 09:34:10,563 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:34:10,563 - __main__ - INFO - Performing k-means clustering with k=6
+2025-06-07 09:34:10,705 - __main__ - INFO - Final silhouette score: 0.998
+2025-06-07 09:34:10,705 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:34:10,736 - __main__ - INFO - Saving results for large_bank_NationsBank,_National_Association - travel_time_buffers
+2025-06-07 09:34:13,721 - __main__ - INFO - Creating cluster map for large_bank_NationsBank,_National_Association - travel_time_buffers
+2025-06-07 09:34:15,415 - __main__ - INFO - Completed travel_time_buffers for large_bank_NationsBank,_National_Association
+2025-06-07 09:34:15,415 - __main__ - INFO - Processing catchment method: two_step_fca
+2025-06-07 09:34:15,423 - __main__ - INFO - Calculating catchment demographics using two_step_fca
+2025-06-07 09:34:15,423 - __main__ - INFO - Calculating 2SFCA demographics (simplified)
+2025-06-07 09:35:02,228 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:35:02,243 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:35:02,243 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:35:02,243 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:35:02,275 - __main__ - INFO - Applying log transformation to deposits (skewness: 18.81)
+2025-06-07 09:35:02,275 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:35:03,184 - __main__ - INFO - Optimal k by silhouette analysis: 2 (score: 0.998)
+2025-06-07 09:35:03,184 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:35:03,184 - __main__ - INFO - Performing k-means clustering with k=2
+2025-06-07 09:35:03,309 - __main__ - INFO - Final silhouette score: 0.998
+2025-06-07 09:35:03,309 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:35:03,341 - __main__ - INFO - Saving results for large_bank_NationsBank,_National_Association - two_step_fca
+2025-06-07 09:35:06,383 - __main__ - INFO - Creating cluster map for large_bank_NationsBank,_National_Association - two_step_fca
+2025-06-07 09:35:08,162 - __main__ - INFO - Completed two_step_fca for large_bank_NationsBank,_National_Association
+2025-06-07 09:35:10,708 - __main__ - INFO - Analysis completed for large_bank_NationsBank,_National_Association
+2025-06-07 09:35:10,708 - __main__ - INFO - Starting analysis for large_bank_Nationsbank_of_Texas,_National_Association
+2025-06-07 09:35:10,708 - __main__ - INFO - Dataset size: 245 branches
+2025-06-07 09:35:10,708 - __main__ - INFO - Description: Nationsbank of Texas, National Association branches (245 total)
+2025-06-07 09:35:10,708 - __main__ - INFO - Processing catchment method: points_in_polygons
+2025-06-07 09:35:10,708 - __main__ - INFO - Calculating catchment demographics using points_in_polygons
+2025-06-07 09:35:10,739 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:35:10,755 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:35:10,755 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:35:10,755 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:35:10,786 - __main__ - INFO - Applying log transformation to deposits (skewness: 4.44)
+2025-06-07 09:35:10,786 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:35:11,596 - __main__ - INFO - Optimal k by silhouette analysis: 2 (score: 1.000)
+2025-06-07 09:35:11,596 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:35:11,596 - __main__ - INFO - Performing k-means clustering with k=2
+2025-06-07 09:35:11,690 - __main__ - INFO - Final silhouette score: 1.000
+2025-06-07 09:35:11,690 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:35:11,705 - __main__ - INFO - Saving results for large_bank_Nationsbank_of_Texas,_National_Association - points_in_polygons
+2025-06-07 09:35:12,004 - pyogrio._io - INFO - Created 245 records
+2025-06-07 09:35:15,207 - __main__ - INFO - Creating cluster map for large_bank_Nationsbank_of_Texas,_National_Association - points_in_polygons
+2025-06-07 09:35:16,082 - __main__ - INFO - Completed points_in_polygons for large_bank_Nationsbank_of_Texas,_National_Association
+2025-06-07 09:35:16,082 - __main__ - INFO - Processing catchment method: polygon_buffers
+2025-06-07 09:35:16,082 - __main__ - INFO - Calculating catchment demographics using polygon_buffers
+2025-06-07 09:35:17,601 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:35:20,056 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:35:20,072 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:35:20,072 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:35:20,072 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:35:20,103 - __main__ - INFO - Applying log transformation to deposits (skewness: 4.44)
+2025-06-07 09:35:20,103 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:35:20,970 - __main__ - INFO - Optimal k by silhouette analysis: 2 (score: 1.000)
+2025-06-07 09:35:20,970 - __main__ - INFO - Elbow method suggests k: 6
+2025-06-07 09:35:20,970 - __main__ - INFO - Performing k-means clustering with k=2
+2025-06-07 09:35:21,064 - __main__ - INFO - Final silhouette score: 1.000
+2025-06-07 09:35:21,064 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:35:21,079 - __main__ - INFO - Saving results for large_bank_Nationsbank_of_Texas,_National_Association - polygon_buffers
+2025-06-07 09:35:24,165 - __main__ - INFO - Creating cluster map for large_bank_Nationsbank_of_Texas,_National_Association - polygon_buffers
+2025-06-07 09:35:25,099 - __main__ - INFO - Completed polygon_buffers for large_bank_Nationsbank_of_Texas,_National_Association
+2025-06-07 09:35:25,099 - __main__ - INFO - Processing catchment method: centroid_buffers
+2025-06-07 09:35:25,099 - __main__ - INFO - Calculating catchment demographics using centroid_buffers
+2025-06-07 09:35:26,804 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:35:29,096 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:35:29,112 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:35:29,112 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:35:29,112 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:35:29,127 - __main__ - INFO - Applying log transformation to deposits (skewness: 4.44)
+2025-06-07 09:35:29,127 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:35:30,094 - __main__ - INFO - Optimal k by silhouette analysis: 3 (score: 1.000)
+2025-06-07 09:35:30,094 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:35:30,094 - __main__ - INFO - Performing k-means clustering with k=3
+2025-06-07 09:35:30,188 - __main__ - INFO - Final silhouette score: 1.000
+2025-06-07 09:35:30,188 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:35:30,219 - __main__ - INFO - Saving results for large_bank_Nationsbank_of_Texas,_National_Association - centroid_buffers
+2025-06-07 09:35:33,156 - __main__ - INFO - Creating cluster map for large_bank_Nationsbank_of_Texas,_National_Association - centroid_buffers
+2025-06-07 09:35:34,040 - __main__ - INFO - Completed centroid_buffers for large_bank_Nationsbank_of_Texas,_National_Association
+2025-06-07 09:35:34,040 - __main__ - INFO - Processing catchment method: travel_time_buffers
+2025-06-07 09:35:34,040 - __main__ - INFO - Calculating catchment demographics using travel_time_buffers
+2025-06-07 09:35:35,906 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:35:38,197 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:35:38,197 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:35:38,197 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:35:38,213 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:35:38,228 - __main__ - INFO - Applying log transformation to deposits (skewness: 4.44)
+2025-06-07 09:35:38,228 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:35:39,022 - __main__ - INFO - Optimal k by silhouette analysis: 3 (score: 0.996)
+2025-06-07 09:35:39,022 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:35:39,037 - __main__ - INFO - Performing k-means clustering with k=3
+2025-06-07 09:35:39,147 - __main__ - INFO - Final silhouette score: 0.996
+2025-06-07 09:35:39,147 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:35:39,179 - __main__ - INFO - Saving results for large_bank_Nationsbank_of_Texas,_National_Association - travel_time_buffers
+2025-06-07 09:35:42,602 - __main__ - INFO - Creating cluster map for large_bank_Nationsbank_of_Texas,_National_Association - travel_time_buffers
+2025-06-07 09:35:43,536 - __main__ - INFO - Completed travel_time_buffers for large_bank_Nationsbank_of_Texas,_National_Association
+2025-06-07 09:35:43,536 - __main__ - INFO - Processing catchment method: two_step_fca
+2025-06-07 09:35:43,536 - __main__ - INFO - Calculating catchment demographics using two_step_fca
+2025-06-07 09:35:43,536 - __main__ - INFO - Calculating 2SFCA demographics (simplified)
+2025-06-07 09:36:07,555 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:36:07,555 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:36:07,570 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:36:07,570 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:36:07,586 - __main__ - INFO - Applying log transformation to deposits (skewness: 4.44)
+2025-06-07 09:36:07,586 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:36:08,401 - __main__ - INFO - Optimal k by silhouette analysis: 2 (score: 0.936)
+2025-06-07 09:36:08,401 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:36:08,401 - __main__ - INFO - Performing k-means clustering with k=2
+2025-06-07 09:36:08,511 - __main__ - INFO - Final silhouette score: 0.936
+2025-06-07 09:36:08,511 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:36:08,527 - __main__ - INFO - Saving results for large_bank_Nationsbank_of_Texas,_National_Association - two_step_fca
+2025-06-07 09:36:11,544 - __main__ - INFO - Creating cluster map for large_bank_Nationsbank_of_Texas,_National_Association - two_step_fca
+2025-06-07 09:36:12,477 - __main__ - INFO - Completed two_step_fca for large_bank_Nationsbank_of_Texas,_National_Association
+2025-06-07 09:36:15,170 - __main__ - INFO - Analysis completed for large_bank_Nationsbank_of_Texas,_National_Association
+2025-06-07 09:36:15,186 - __main__ - INFO - Starting analysis for large_bank_PNC_Bank,_National_Association
+2025-06-07 09:36:15,186 - __main__ - INFO - Dataset size: 218 branches
+2025-06-07 09:36:15,186 - __main__ - INFO - Description: PNC Bank, National Association branches (218 total)
+2025-06-07 09:36:15,186 - __main__ - INFO - Processing catchment method: points_in_polygons
+2025-06-07 09:36:15,186 - __main__ - INFO - Calculating catchment demographics using points_in_polygons
+2025-06-07 09:36:15,234 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:36:15,234 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:36:15,249 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:36:15,249 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:36:15,281 - __main__ - INFO - Applying log transformation to asset_size (skewness: -3.26)
+2025-06-07 09:36:15,281 - __main__ - INFO - Applying log transformation to deposits (skewness: 10.32)
+2025-06-07 09:36:15,281 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:36:16,075 - __main__ - INFO - Optimal k by silhouette analysis: 2 (score: 1.000)
+2025-06-07 09:36:16,075 - __main__ - INFO - Elbow method suggests k: 7
+2025-06-07 09:36:16,075 - __main__ - INFO - Performing k-means clustering with k=2
+2025-06-07 09:36:16,184 - __main__ - INFO - Final silhouette score: 1.000
+2025-06-07 09:36:16,184 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:36:16,200 - __main__ - INFO - Saving results for large_bank_PNC_Bank,_National_Association - points_in_polygons
+2025-06-07 09:36:16,481 - pyogrio._io - INFO - Created 218 records
+2025-06-07 09:36:19,648 - __main__ - INFO - Creating cluster map for large_bank_PNC_Bank,_National_Association - points_in_polygons
+2025-06-07 09:36:21,141 - __main__ - INFO - Completed points_in_polygons for large_bank_PNC_Bank,_National_Association
+2025-06-07 09:36:21,141 - __main__ - INFO - Processing catchment method: polygon_buffers
+2025-06-07 09:36:21,141 - __main__ - INFO - Calculating catchment demographics using polygon_buffers
+2025-06-07 09:36:22,622 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:36:22,888 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:36:22,904 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:36:22,904 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:36:22,904 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:36:22,920 - __main__ - ERROR - Error processing polygon_buffers for large_bank_PNC_Bank,_National_Association: Shape of passed values is (218, 3), indices imply (218, 11)
+2025-06-07 09:36:22,920 - __main__ - INFO - Processing catchment method: centroid_buffers
+2025-06-07 09:36:22,920 - __main__ - INFO - Calculating catchment demographics using centroid_buffers
+2025-06-07 09:36:24,466 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:36:24,763 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:36:24,778 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:36:24,778 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:36:24,778 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:36:24,794 - __main__ - ERROR - Error processing centroid_buffers for large_bank_PNC_Bank,_National_Association: Shape of passed values is (218, 3), indices imply (218, 11)
+2025-06-07 09:36:24,794 - __main__ - INFO - Processing catchment method: travel_time_buffers
+2025-06-07 09:36:24,794 - __main__ - INFO - Calculating catchment demographics using travel_time_buffers
+2025-06-07 09:36:26,435 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:36:26,748 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:36:26,748 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:36:26,748 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:36:26,748 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:36:26,763 - __main__ - ERROR - Error processing travel_time_buffers for large_bank_PNC_Bank,_National_Association: Shape of passed values is (218, 3), indices imply (218, 11)
+2025-06-07 09:36:26,763 - __main__ - INFO - Processing catchment method: two_step_fca
+2025-06-07 09:36:26,763 - __main__ - INFO - Calculating catchment demographics using two_step_fca
+2025-06-07 09:36:26,763 - __main__ - INFO - Calculating 2SFCA demographics (simplified)
+2025-06-07 09:36:48,785 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:36:48,801 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:36:48,801 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:36:48,801 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:36:48,816 - __main__ - INFO - Applying log transformation to asset_size (skewness: -3.26)
+2025-06-07 09:36:48,816 - __main__ - INFO - Applying log transformation to deposits (skewness: 10.32)
+2025-06-07 09:36:48,832 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:36:49,631 - __main__ - INFO - Optimal k by silhouette analysis: 3 (score: 0.987)
+2025-06-07 09:36:49,631 - __main__ - INFO - Elbow method suggests k: 7
+2025-06-07 09:36:49,631 - __main__ - INFO - Performing k-means clustering with k=3
+2025-06-07 09:36:49,756 - __main__ - INFO - Final silhouette score: 0.987
+2025-06-07 09:36:49,756 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:36:49,788 - __main__ - INFO - Saving results for large_bank_PNC_Bank,_National_Association - two_step_fca
+2025-06-07 09:36:52,954 - __main__ - INFO - Creating cluster map for large_bank_PNC_Bank,_National_Association - two_step_fca
+2025-06-07 09:36:53,784 - __main__ - INFO - Completed two_step_fca for large_bank_PNC_Bank,_National_Association
+2025-06-07 09:36:56,109 - __main__ - INFO - Analysis completed for large_bank_PNC_Bank,_National_Association
+2025-06-07 09:36:56,109 - __main__ - INFO - Starting analysis for large_bank_Bank_One,_National_Association
+2025-06-07 09:36:56,109 - __main__ - INFO - Dataset size: 211 branches
+2025-06-07 09:36:56,109 - __main__ - INFO - Description: Bank One, National Association branches (211 total)
+2025-06-07 09:36:56,109 - __main__ - INFO - Processing catchment method: points_in_polygons
+2025-06-07 09:36:56,124 - __main__ - INFO - Calculating catchment demographics using points_in_polygons
+2025-06-07 09:36:56,156 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:36:56,171 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:36:56,171 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:36:56,171 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:36:56,187 - __main__ - INFO - Applying log transformation to deposits (skewness: 11.85)
+2025-06-07 09:36:56,187 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:36:57,081 - __main__ - INFO - Optimal k by silhouette analysis: 2 (score: 1.000)
+2025-06-07 09:36:57,081 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:36:57,081 - __main__ - INFO - Performing k-means clustering with k=2
+2025-06-07 09:36:57,179 - __main__ - INFO - Final silhouette score: 1.000
+2025-06-07 09:36:57,179 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:36:57,194 - __main__ - INFO - Saving results for large_bank_Bank_One,_National_Association - points_in_polygons
+2025-06-07 09:36:57,476 - pyogrio._io - INFO - Created 211 records
+2025-06-07 09:37:00,442 - __main__ - INFO - Creating cluster map for large_bank_Bank_One,_National_Association - points_in_polygons
+2025-06-07 09:37:01,286 - __main__ - INFO - Completed points_in_polygons for large_bank_Bank_One,_National_Association
+2025-06-07 09:37:01,286 - __main__ - INFO - Processing catchment method: polygon_buffers
+2025-06-07 09:37:01,293 - __main__ - INFO - Calculating catchment demographics using polygon_buffers
+2025-06-07 09:37:02,861 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:37:03,228 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:37:03,228 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:37:03,228 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:37:03,244 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:37:03,244 - __main__ - ERROR - Error processing polygon_buffers for large_bank_Bank_One,_National_Association: Shape of passed values is (211, 3), indices imply (211, 11)
+2025-06-07 09:37:03,244 - __main__ - INFO - Processing catchment method: centroid_buffers
+2025-06-07 09:37:03,244 - __main__ - INFO - Calculating catchment demographics using centroid_buffers
+2025-06-07 09:37:04,856 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:37:05,166 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:37:05,182 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:37:05,182 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:37:05,182 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:37:05,190 - __main__ - ERROR - Error processing centroid_buffers for large_bank_Bank_One,_National_Association: Shape of passed values is (211, 3), indices imply (211, 11)
+2025-06-07 09:37:05,190 - __main__ - INFO - Processing catchment method: travel_time_buffers
+2025-06-07 09:37:05,198 - __main__ - INFO - Calculating catchment demographics using travel_time_buffers
+2025-06-07 09:37:06,914 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:37:08,465 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:37:08,480 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:37:08,480 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:37:08,480 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:37:08,496 - __main__ - INFO - Applying log transformation to deposits (skewness: 11.85)
+2025-06-07 09:37:08,496 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:37:09,202 - __main__ - INFO - Optimal k by silhouette analysis: 2 (score: 1.000)
+2025-06-07 09:37:09,202 - __main__ - INFO - Elbow method suggests k: 6
+2025-06-07 09:37:09,202 - __main__ - INFO - Performing k-means clustering with k=2
+2025-06-07 09:37:09,312 - __main__ - INFO - Final silhouette score: 1.000
+2025-06-07 09:37:09,312 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:37:09,327 - __main__ - INFO - Saving results for large_bank_Bank_One,_National_Association - travel_time_buffers
+2025-06-07 09:37:12,372 - __main__ - INFO - Creating cluster map for large_bank_Bank_One,_National_Association - travel_time_buffers
+2025-06-07 09:37:13,174 - __main__ - INFO - Completed travel_time_buffers for large_bank_Bank_One,_National_Association
+2025-06-07 09:37:13,182 - __main__ - INFO - Processing catchment method: two_step_fca
+2025-06-07 09:37:13,182 - __main__ - INFO - Calculating catchment demographics using two_step_fca
+2025-06-07 09:37:13,182 - __main__ - INFO - Calculating 2SFCA demographics (simplified)
+2025-06-07 09:37:34,114 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:37:34,129 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:37:34,129 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:37:34,129 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:37:34,145 - __main__ - INFO - Applying log transformation to deposits (skewness: 11.85)
+2025-06-07 09:37:34,145 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:37:34,928 - __main__ - INFO - Optimal k by silhouette analysis: 7 (score: 0.933)
+2025-06-07 09:37:34,928 - __main__ - INFO - Elbow method suggests k: 7
+2025-06-07 09:37:34,928 - __main__ - INFO - Performing k-means clustering with k=7
+2025-06-07 09:37:35,054 - __main__ - INFO - Final silhouette score: 0.933
+2025-06-07 09:37:35,054 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:37:35,101 - __main__ - INFO - Saving results for large_bank_Bank_One,_National_Association - two_step_fca
+2025-06-07 09:37:38,110 - __main__ - INFO - Creating cluster map for large_bank_Bank_One,_National_Association - two_step_fca
+2025-06-07 09:37:38,940 - __main__ - INFO - Completed two_step_fca for large_bank_Bank_One,_National_Association
+2025-06-07 09:37:41,279 - __main__ - INFO - Analysis completed for large_bank_Bank_One,_National_Association
+2025-06-07 09:37:41,279 - __main__ - INFO - Starting analysis for large_bank_Wachovia_Bank,_National_Association
+2025-06-07 09:37:41,279 - __main__ - INFO - Dataset size: 181 branches
+2025-06-07 09:37:41,279 - __main__ - INFO - Description: Wachovia Bank, National Association branches (181 total)
+2025-06-07 09:37:41,279 - __main__ - INFO - Processing catchment method: points_in_polygons
+2025-06-07 09:37:41,279 - __main__ - INFO - Calculating catchment demographics using points_in_polygons
+2025-06-07 09:37:41,326 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:37:41,326 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:37:41,326 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:37:41,326 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:37:41,358 - __main__ - INFO - Applying log transformation to deposits (skewness: 3.44)
+2025-06-07 09:37:41,358 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:37:42,191 - __main__ - INFO - Optimal k by silhouette analysis: 2 (score: 1.000)
+2025-06-07 09:37:42,191 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:37:42,191 - __main__ - INFO - Performing k-means clustering with k=2
+2025-06-07 09:37:42,302 - __main__ - INFO - Final silhouette score: 1.000
+2025-06-07 09:37:42,302 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:37:42,318 - __main__ - INFO - Saving results for large_bank_Wachovia_Bank,_National_Association - points_in_polygons
+2025-06-07 09:37:42,554 - pyogrio._io - INFO - Created 181 records
+2025-06-07 09:37:45,637 - __main__ - INFO - Creating cluster map for large_bank_Wachovia_Bank,_National_Association - points_in_polygons
+2025-06-07 09:37:46,324 - __main__ - INFO - Completed points_in_polygons for large_bank_Wachovia_Bank,_National_Association
+2025-06-07 09:37:46,340 - __main__ - INFO - Processing catchment method: polygon_buffers
+2025-06-07 09:37:46,340 - __main__ - INFO - Calculating catchment demographics using polygon_buffers
+2025-06-07 09:37:47,764 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:37:47,983 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:37:47,983 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:37:47,983 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:37:47,983 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:37:47,998 - __main__ - ERROR - Error processing polygon_buffers for large_bank_Wachovia_Bank,_National_Association: Shape of passed values is (181, 3), indices imply (181, 11)
+2025-06-07 09:37:47,998 - __main__ - INFO - Processing catchment method: centroid_buffers
+2025-06-07 09:37:47,998 - __main__ - INFO - Calculating catchment demographics using centroid_buffers
+2025-06-07 09:37:49,507 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:37:49,750 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:37:49,750 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:37:49,750 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:37:49,750 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:37:49,766 - __main__ - ERROR - Error processing centroid_buffers for large_bank_Wachovia_Bank,_National_Association: Shape of passed values is (181, 3), indices imply (181, 11)
+2025-06-07 09:37:49,766 - __main__ - INFO - Processing catchment method: travel_time_buffers
+2025-06-07 09:37:49,766 - __main__ - INFO - Calculating catchment demographics using travel_time_buffers
+2025-06-07 09:37:51,375 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:37:51,611 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:37:51,611 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:37:51,611 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:37:51,611 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:37:51,627 - __main__ - ERROR - Error processing travel_time_buffers for large_bank_Wachovia_Bank,_National_Association: Shape of passed values is (181, 3), indices imply (181, 11)
+2025-06-07 09:37:51,627 - __main__ - INFO - Processing catchment method: two_step_fca
+2025-06-07 09:37:51,627 - __main__ - INFO - Calculating catchment demographics using two_step_fca
+2025-06-07 09:37:51,637 - __main__ - INFO - Calculating 2SFCA demographics (simplified)
+2025-06-07 09:38:09,250 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:38:09,266 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:38:09,266 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:38:09,266 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:38:09,282 - __main__ - INFO - Applying log transformation to deposits (skewness: 3.44)
+2025-06-07 09:38:09,282 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:38:10,017 - __main__ - INFO - Optimal k by silhouette analysis: 2 (score: 0.988)
+2025-06-07 09:38:10,017 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:38:10,017 - __main__ - INFO - Performing k-means clustering with k=2
+2025-06-07 09:38:10,127 - __main__ - INFO - Final silhouette score: 0.988
+2025-06-07 09:38:10,127 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:38:10,135 - __main__ - INFO - Saving results for large_bank_Wachovia_Bank,_National_Association - two_step_fca
+2025-06-07 09:38:13,189 - __main__ - INFO - Creating cluster map for large_bank_Wachovia_Bank,_National_Association - two_step_fca
+2025-06-07 09:38:14,434 - __main__ - INFO - Completed two_step_fca for large_bank_Wachovia_Bank,_National_Association
+2025-06-07 09:38:16,742 - __main__ - INFO - Analysis completed for large_bank_Wachovia_Bank,_National_Association
+2025-06-07 09:38:16,742 - __main__ - INFO - Starting analysis for large_bank_The_Chase_Manhattan_Bank
+2025-06-07 09:38:16,742 - __main__ - INFO - Dataset size: 142 branches
+2025-06-07 09:38:16,742 - __main__ - INFO - Description: The Chase Manhattan Bank branches (142 total)
+2025-06-07 09:38:16,742 - __main__ - INFO - Processing catchment method: points_in_polygons
+2025-06-07 09:38:16,757 - __main__ - INFO - Calculating catchment demographics using points_in_polygons
+2025-06-07 09:38:16,774 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:38:16,791 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:38:16,791 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:38:16,791 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:38:16,821 - __main__ - INFO - Applying log transformation to deposits (skewness: 11.39)
+2025-06-07 09:38:16,821 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:38:17,620 - __main__ - INFO - Optimal k by silhouette analysis: 2 (score: 1.000)
+2025-06-07 09:38:17,620 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:38:17,620 - __main__ - INFO - Performing k-means clustering with k=2
+2025-06-07 09:38:17,723 - __main__ - INFO - Final silhouette score: 1.000
+2025-06-07 09:38:17,723 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:38:17,755 - __main__ - INFO - Saving results for large_bank_The_Chase_Manhattan_Bank - points_in_polygons
+2025-06-07 09:38:17,943 - pyogrio._io - INFO - Created 142 records
+2025-06-07 09:38:20,966 - __main__ - INFO - Creating cluster map for large_bank_The_Chase_Manhattan_Bank - points_in_polygons
+2025-06-07 09:38:21,529 - __main__ - INFO - Completed points_in_polygons for large_bank_The_Chase_Manhattan_Bank
+2025-06-07 09:38:21,529 - __main__ - INFO - Processing catchment method: polygon_buffers
+2025-06-07 09:38:21,529 - __main__ - INFO - Calculating catchment demographics using polygon_buffers
+2025-06-07 09:38:22,999 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:38:23,155 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:38:23,155 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:38:23,155 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:38:23,155 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:38:23,171 - __main__ - ERROR - Error processing polygon_buffers for large_bank_The_Chase_Manhattan_Bank: Shape of passed values is (142, 3), indices imply (142, 11)
+2025-06-07 09:38:23,171 - __main__ - INFO - Processing catchment method: centroid_buffers
+2025-06-07 09:38:23,171 - __main__ - INFO - Calculating catchment demographics using centroid_buffers
+2025-06-07 09:38:24,681 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:38:24,875 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:38:24,883 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:38:24,883 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:38:24,883 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:38:24,899 - __main__ - ERROR - Error processing centroid_buffers for large_bank_The_Chase_Manhattan_Bank: Shape of passed values is (142, 3), indices imply (142, 11)
+2025-06-07 09:38:24,899 - __main__ - INFO - Processing catchment method: travel_time_buffers
+2025-06-07 09:38:24,899 - __main__ - INFO - Calculating catchment demographics using travel_time_buffers
+2025-06-07 09:38:26,479 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:38:26,698 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:38:26,698 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:38:26,698 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:38:26,698 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:38:26,713 - __main__ - ERROR - Error processing travel_time_buffers for large_bank_The_Chase_Manhattan_Bank: Shape of passed values is (142, 3), indices imply (142, 11)
+2025-06-07 09:38:26,713 - __main__ - INFO - Processing catchment method: two_step_fca
+2025-06-07 09:38:26,713 - __main__ - INFO - Calculating catchment demographics using two_step_fca
+2025-06-07 09:38:26,713 - __main__ - INFO - Calculating 2SFCA demographics (simplified)
+2025-06-07 09:38:40,328 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:38:40,343 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:38:40,343 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:38:40,343 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:38:40,359 - __main__ - INFO - Applying log transformation to deposits (skewness: 11.39)
+2025-06-07 09:38:40,359 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:38:41,126 - __main__ - INFO - Optimal k by silhouette analysis: 3 (score: 0.925)
+2025-06-07 09:38:41,126 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:38:41,126 - __main__ - INFO - Performing k-means clustering with k=3
+2025-06-07 09:38:41,236 - __main__ - INFO - Final silhouette score: 0.925
+2025-06-07 09:38:41,236 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:38:41,267 - __main__ - INFO - Saving results for large_bank_The_Chase_Manhattan_Bank - two_step_fca
+2025-06-07 09:38:44,284 - __main__ - INFO - Creating cluster map for large_bank_The_Chase_Manhattan_Bank - two_step_fca
+2025-06-07 09:38:44,892 - __main__ - INFO - Completed two_step_fca for large_bank_The_Chase_Manhattan_Bank
+2025-06-07 09:38:47,139 - __main__ - INFO - Analysis completed for large_bank_The_Chase_Manhattan_Bank
+2025-06-07 09:38:47,139 - __main__ - INFO - Starting analysis for large_bank_Washington_Mutual_Bank,_FA
+2025-06-07 09:38:47,139 - __main__ - INFO - Dataset size: 134 branches
+2025-06-07 09:38:47,139 - __main__ - INFO - Description: Washington Mutual Bank, FA branches (134 total)
+2025-06-07 09:38:47,139 - __main__ - INFO - Processing catchment method: points_in_polygons
+2025-06-07 09:38:47,139 - __main__ - INFO - Calculating catchment demographics using points_in_polygons
+2025-06-07 09:38:47,170 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:38:47,185 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:38:47,185 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:38:47,185 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:38:47,217 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:38:48,071 - __main__ - INFO - Optimal k by silhouette analysis: 2 (score: 0.992)
+2025-06-07 09:38:48,071 - __main__ - INFO - Elbow method suggests k: 7
+2025-06-07 09:38:48,071 - __main__ - INFO - Performing k-means clustering with k=2
+2025-06-07 09:38:48,181 - __main__ - INFO - Final silhouette score: 0.992
+2025-06-07 09:38:48,181 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:38:48,197 - __main__ - INFO - Saving results for large_bank_Washington_Mutual_Bank,_FA - points_in_polygons
+2025-06-07 09:38:48,386 - pyogrio._io - INFO - Created 134 records
+2025-06-07 09:38:51,362 - __main__ - INFO - Creating cluster map for large_bank_Washington_Mutual_Bank,_FA - points_in_polygons
+2025-06-07 09:38:51,925 - __main__ - INFO - Completed points_in_polygons for large_bank_Washington_Mutual_Bank,_FA
+2025-06-07 09:38:51,925 - __main__ - INFO - Processing catchment method: polygon_buffers
+2025-06-07 09:38:51,925 - __main__ - INFO - Calculating catchment demographics using polygon_buffers
+2025-06-07 09:38:53,332 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:38:53,504 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:38:53,504 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:38:53,504 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:38:53,504 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:38:53,520 - __main__ - ERROR - Error processing polygon_buffers for large_bank_Washington_Mutual_Bank,_FA: Shape of passed values is (134, 3), indices imply (134, 11)
+2025-06-07 09:38:53,520 - __main__ - INFO - Processing catchment method: centroid_buffers
+2025-06-07 09:38:53,520 - __main__ - INFO - Calculating catchment demographics using centroid_buffers
+2025-06-07 09:38:54,998 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:38:55,382 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:38:55,397 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:38:55,397 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:38:55,397 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:38:55,413 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:38:56,145 - __main__ - INFO - Optimal k by silhouette analysis: 3 (score: 1.000)
+2025-06-07 09:38:56,145 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:38:56,145 - __main__ - INFO - Performing k-means clustering with k=3
+2025-06-07 09:38:56,238 - __main__ - INFO - Final silhouette score: 1.000
+2025-06-07 09:38:56,238 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:38:56,270 - __main__ - INFO - Saving results for large_bank_Washington_Mutual_Bank,_FA - centroid_buffers
+2025-06-07 09:38:59,741 - __main__ - INFO - Creating cluster map for large_bank_Washington_Mutual_Bank,_FA - centroid_buffers
+2025-06-07 09:39:00,371 - __main__ - INFO - Completed centroid_buffers for large_bank_Washington_Mutual_Bank,_FA
+2025-06-07 09:39:00,371 - __main__ - INFO - Processing catchment method: travel_time_buffers
+2025-06-07 09:39:00,386 - __main__ - INFO - Calculating catchment demographics using travel_time_buffers
+2025-06-07 09:39:01,967 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:39:02,413 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:39:02,429 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:39:02,429 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:39:02,429 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:39:02,445 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:39:03,183 - __main__ - INFO - Optimal k by silhouette analysis: 4 (score: 0.992)
+2025-06-07 09:39:03,183 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:39:03,183 - __main__ - INFO - Performing k-means clustering with k=4
+2025-06-07 09:39:03,292 - __main__ - INFO - Final silhouette score: 0.992
+2025-06-07 09:39:03,292 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:39:03,319 - __main__ - INFO - Saving results for large_bank_Washington_Mutual_Bank,_FA - travel_time_buffers
+2025-06-07 09:39:06,613 - __main__ - INFO - Creating cluster map for large_bank_Washington_Mutual_Bank,_FA - travel_time_buffers
+2025-06-07 09:39:07,145 - __main__ - INFO - Completed travel_time_buffers for large_bank_Washington_Mutual_Bank,_FA
+2025-06-07 09:39:07,145 - __main__ - INFO - Processing catchment method: two_step_fca
+2025-06-07 09:39:07,145 - __main__ - INFO - Calculating catchment demographics using two_step_fca
+2025-06-07 09:39:07,145 - __main__ - INFO - Calculating 2SFCA demographics (simplified)
+2025-06-07 09:39:20,203 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:39:20,203 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:39:20,203 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:39:20,203 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:39:20,234 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:39:20,939 - __main__ - INFO - Optimal k by silhouette analysis: 2 (score: 0.985)
+2025-06-07 09:39:20,939 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:39:20,939 - __main__ - INFO - Performing k-means clustering with k=2
+2025-06-07 09:39:21,049 - __main__ - INFO - Final silhouette score: 0.985
+2025-06-07 09:39:21,049 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:39:21,064 - __main__ - INFO - Saving results for large_bank_Washington_Mutual_Bank,_FA - two_step_fca
+2025-06-07 09:39:24,084 - __main__ - INFO - Creating cluster map for large_bank_Washington_Mutual_Bank,_FA - two_step_fca
+2025-06-07 09:39:24,569 - __main__ - INFO - Completed two_step_fca for large_bank_Washington_Mutual_Bank,_FA
+2025-06-07 09:39:27,154 - __main__ - INFO - Analysis completed for large_bank_Washington_Mutual_Bank,_FA
+2025-06-07 09:39:27,169 - __main__ - INFO - ============================================================
+2025-06-07 09:39:27,169 - __main__ - INFO - ANALYSIS 5: Big 4 Banks Analysis
+2025-06-07 09:39:27,169 - __main__ - INFO - ============================================================
+2025-06-07 09:39:27,232 - __main__ - INFO - Starting analysis for big_4_banks
+2025-06-07 09:39:27,232 - __main__ - INFO - Dataset size: 2293 branches
+2025-06-07 09:39:27,232 - __main__ - INFO - Description: Combined Big 4 banks (JPMorgan Chase, Bank of America, Wells Fargo, Citibank)
+2025-06-07 09:39:27,232 - __main__ - INFO - Processing catchment method: points_in_polygons
+2025-06-07 09:39:27,247 - __main__ - INFO - Calculating catchment demographics using points_in_polygons
+2025-06-07 09:39:27,341 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:39:27,466 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:39:27,466 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:39:27,466 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:39:27,498 - __main__ - INFO - Applying log transformation to deposits (skewness: 30.48)
+2025-06-07 09:39:27,498 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:39:30,197 - __main__ - INFO - Optimal k by silhouette analysis: 3 (score: 0.999)
+2025-06-07 09:39:30,197 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:39:30,197 - __main__ - INFO - Performing k-means clustering with k=3
+2025-06-07 09:39:30,597 - __main__ - INFO - Final silhouette score: 0.999
+2025-06-07 09:39:30,597 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:39:30,628 - __main__ - INFO - Saving results for big_4_banks - points_in_polygons
+2025-06-07 09:39:32,948 - pyogrio._io - INFO - Created 2,293 records
+2025-06-07 09:39:36,547 - __main__ - INFO - Creating cluster map for big_4_banks - points_in_polygons
+2025-06-07 09:39:46,787 - __main__ - INFO - Completed points_in_polygons for big_4_banks
+2025-06-07 09:39:46,787 - __main__ - INFO - Processing catchment method: polygon_buffers
+2025-06-07 09:39:46,787 - __main__ - INFO - Calculating catchment demographics using polygon_buffers
+2025-06-07 09:39:51,073 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:40:12,597 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:40:12,706 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:40:12,706 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:40:12,706 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:40:12,737 - __main__ - INFO - Applying log transformation to deposits (skewness: 30.48)
+2025-06-07 09:40:12,737 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:40:15,508 - __main__ - INFO - Optimal k by silhouette analysis: 3 (score: 1.000)
+2025-06-07 09:40:15,508 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:40:15,524 - __main__ - INFO - Performing k-means clustering with k=3
+2025-06-07 09:40:15,884 - __main__ - INFO - Final silhouette score: 1.000
+2025-06-07 09:40:15,884 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:40:15,899 - __main__ - INFO - Saving results for big_4_banks - polygon_buffers
+2025-06-07 09:40:18,993 - __main__ - INFO - Creating cluster map for big_4_banks - polygon_buffers
+2025-06-07 09:40:27,787 - __main__ - INFO - Completed polygon_buffers for big_4_banks
+2025-06-07 09:40:27,787 - __main__ - INFO - Processing catchment method: centroid_buffers
+2025-06-07 09:40:27,787 - __main__ - INFO - Calculating catchment demographics using centroid_buffers
+2025-06-07 09:40:33,140 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:40:54,371 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:40:54,496 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:40:54,496 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:40:54,496 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:40:54,527 - __main__ - INFO - Applying log transformation to deposits (skewness: 30.48)
+2025-06-07 09:40:54,527 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:40:57,271 - __main__ - INFO - Optimal k by silhouette analysis: 4 (score: 1.000)
+2025-06-07 09:40:57,271 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:40:57,271 - __main__ - INFO - Performing k-means clustering with k=4
+2025-06-07 09:40:57,662 - __main__ - INFO - Final silhouette score: 1.000
+2025-06-07 09:40:57,662 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:40:57,694 - __main__ - INFO - Saving results for big_4_banks - centroid_buffers
+2025-06-07 09:41:01,032 - __main__ - INFO - Creating cluster map for big_4_banks - centroid_buffers
+2025-06-07 09:41:09,322 - __main__ - INFO - Completed centroid_buffers for big_4_banks
+2025-06-07 09:41:09,322 - __main__ - INFO - Processing catchment method: travel_time_buffers
+2025-06-07 09:41:09,322 - __main__ - INFO - Calculating catchment demographics using travel_time_buffers
+2025-06-07 09:41:16,382 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 09:41:38,014 - __main__ - INFO - Adding spatial variables...
+2025-06-07 09:41:38,139 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 09:41:38,139 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 09:41:38,139 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 09:41:38,170 - __main__ - INFO - Applying log transformation to deposits (skewness: 30.48)
+2025-06-07 09:41:38,170 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 09:41:40,989 - __main__ - INFO - Optimal k by silhouette analysis: 3 (score: 0.999)
+2025-06-07 09:41:40,989 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 09:41:40,989 - __main__ - INFO - Performing k-means clustering with k=3
+2025-06-07 09:41:41,380 - __main__ - INFO - Final silhouette score: 0.999
+2025-06-07 09:41:41,380 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 09:41:41,396 - __main__ - INFO - Saving results for big_4_banks - travel_time_buffers
+2025-06-07 09:41:44,652 - __main__ - INFO - Creating cluster map for big_4_banks - travel_time_buffers
+2025-06-07 09:41:53,461 - __main__ - INFO - Completed travel_time_buffers for big_4_banks
+2025-06-07 09:41:53,461 - __main__ - INFO - Processing catchment method: two_step_fca
+2025-06-07 09:41:53,461 - __main__ - INFO - Calculating catchment demographics using two_step_fca
+2025-06-07 09:41:53,461 - __main__ - INFO - Calculating 2SFCA demographics (simplified)
+2025-06-07 10:32:03,899 - __main__ - INFO - Adding spatial variables...
+2025-06-07 10:32:04,043 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 10:32:04,045 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 10:32:04,046 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 10:32:04,078 - __main__ - INFO - Applying log transformation to deposits (skewness: 30.48)
+2025-06-07 10:32:04,080 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 10:32:07,291 - __main__ - INFO - Optimal k by silhouette analysis: 2 (score: 0.995)
+2025-06-07 10:32:07,292 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 10:32:07,293 - __main__ - INFO - Performing k-means clustering with k=2
+2025-06-07 10:32:07,690 - __main__ - INFO - Final silhouette score: 0.995
+2025-06-07 10:32:07,691 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 10:32:07,707 - __main__ - INFO - Saving results for big_4_banks - two_step_fca
+2025-06-07 10:32:10,977 - __main__ - INFO - Creating cluster map for big_4_banks - two_step_fca
+2025-06-07 10:32:19,486 - __main__ - INFO - Completed two_step_fca for big_4_banks
+2025-06-07 10:32:22,286 - __main__ - INFO - Analysis completed for big_4_banks
+2025-06-07 10:32:22,288 - __main__ - INFO - ============================================================
+2025-06-07 10:32:22,288 - __main__ - INFO - ANALYSIS 6: Small/Independent Banks Analysis
+2025-06-07 10:32:22,289 - __main__ - INFO - ============================================================
+2025-06-07 10:32:22,292 - __main__ - INFO - Starting analysis for small_independent_banks
+2025-06-07 10:32:22,293 - __main__ - INFO - Dataset size: 21 branches
+2025-06-07 10:32:22,293 - __main__ - INFO - Description: Small/independent banks with <5 branches (21 total)
+2025-06-07 10:32:22,294 - __main__ - INFO - Processing catchment method: points_in_polygons
+2025-06-07 10:32:22,294 - __main__ - INFO - Calculating catchment demographics using points_in_polygons
+2025-06-07 10:32:22,322 - __main__ - INFO - Adding spatial variables...
+2025-06-07 10:32:22,327 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 10:32:22,330 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 10:32:22,331 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 10:32:22,359 - __main__ - INFO - Applying log transformation to asset_size (skewness: 3.56)
+2025-06-07 10:32:22,363 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 10:32:23,258 - __main__ - INFO - Optimal k by silhouette analysis: 2 (score: 0.950)
+2025-06-07 10:32:23,259 - __main__ - INFO - Elbow method suggests k: 7
+2025-06-07 10:32:23,260 - __main__ - INFO - Performing k-means clustering with k=2
+2025-06-07 10:32:23,367 - __main__ - INFO - Final silhouette score: 0.950
+2025-06-07 10:32:23,368 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 10:32:23,386 - __main__ - INFO - Saving results for small_independent_banks - points_in_polygons
+2025-06-07 10:32:23,448 - pyogrio._io - INFO - Created 21 records
+2025-06-07 10:32:26,775 - __main__ - INFO - Creating cluster map for small_independent_banks - points_in_polygons
+2025-06-07 10:32:26,883 - __main__ - INFO - Completed points_in_polygons for small_independent_banks
+2025-06-07 10:32:26,884 - __main__ - INFO - Processing catchment method: polygon_buffers
+2025-06-07 10:32:26,884 - __main__ - INFO - Calculating catchment demographics using polygon_buffers
+2025-06-07 10:32:28,155 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 10:32:28,285 - __main__ - INFO - Adding spatial variables...
+2025-06-07 10:32:28,289 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 10:32:28,291 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 10:32:28,292 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 10:32:28,312 - __main__ - INFO - Applying log transformation to asset_size (skewness: 3.56)
+2025-06-07 10:32:28,317 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 10:32:29,214 - __main__ - INFO - Optimal k by silhouette analysis: 5 (score: 0.823)
+2025-06-07 10:32:29,214 - __main__ - INFO - Elbow method suggests k: 7
+2025-06-07 10:32:29,215 - __main__ - INFO - Performing k-means clustering with k=5
+2025-06-07 10:32:29,339 - __main__ - INFO - Final silhouette score: 0.823
+2025-06-07 10:32:29,340 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 10:32:29,372 - __main__ - INFO - Saving results for small_independent_banks - polygon_buffers
+2025-06-07 10:32:32,739 - __main__ - INFO - Creating cluster map for small_independent_banks - polygon_buffers
+2025-06-07 10:32:32,870 - __main__ - INFO - Completed polygon_buffers for small_independent_banks
+2025-06-07 10:32:32,871 - __main__ - INFO - Processing catchment method: centroid_buffers
+2025-06-07 10:32:32,872 - __main__ - INFO - Calculating catchment demographics using centroid_buffers
+2025-06-07 10:32:34,183 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 10:32:34,330 - __main__ - INFO - Adding spatial variables...
+2025-06-07 10:32:34,335 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 10:32:34,339 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 10:32:34,340 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 10:32:34,363 - __main__ - INFO - Applying log transformation to asset_size (skewness: 3.56)
+2025-06-07 10:32:34,369 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 10:32:35,214 - __main__ - INFO - Optimal k by silhouette analysis: 3 (score: 0.636)
+2025-06-07 10:32:35,216 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 10:32:35,217 - __main__ - INFO - Performing k-means clustering with k=3
+2025-06-07 10:32:35,344 - __main__ - INFO - Final silhouette score: 0.636
+2025-06-07 10:32:35,344 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 10:32:35,363 - __main__ - INFO - Saving results for small_independent_banks - centroid_buffers
+2025-06-07 10:32:38,620 - __main__ - INFO - Creating cluster map for small_independent_banks - centroid_buffers
+2025-06-07 10:32:38,735 - __main__ - INFO - Completed centroid_buffers for small_independent_banks
+2025-06-07 10:32:38,736 - __main__ - INFO - Processing catchment method: travel_time_buffers
+2025-06-07 10:32:38,736 - __main__ - INFO - Calculating catchment demographics using travel_time_buffers
+2025-06-07 10:32:40,018 - __main__ - INFO - Using demographic columns: ['total_pop', 'total_households', 'median_age', 'median_household_income', 'total_emp']...
+2025-06-07 10:32:40,200 - __main__ - INFO - Adding spatial variables...
+2025-06-07 10:32:40,202 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 10:32:40,204 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 10:32:40,205 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 10:32:40,226 - __main__ - INFO - Applying log transformation to asset_size (skewness: 3.56)
+2025-06-07 10:32:40,230 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 10:32:41,303 - __main__ - INFO - Optimal k by silhouette analysis: 2 (score: 0.952)
+2025-06-07 10:32:41,304 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 10:32:41,304 - __main__ - INFO - Performing k-means clustering with k=2
+2025-06-07 10:32:41,419 - __main__ - INFO - Final silhouette score: 0.952
+2025-06-07 10:32:41,420 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 10:32:41,436 - __main__ - INFO - Saving results for small_independent_banks - travel_time_buffers
+2025-06-07 10:32:44,678 - __main__ - INFO - Creating cluster map for small_independent_banks - travel_time_buffers
+2025-06-07 10:32:44,792 - __main__ - INFO - Completed travel_time_buffers for small_independent_banks
+2025-06-07 10:32:44,792 - __main__ - INFO - Processing catchment method: two_step_fca
+2025-06-07 10:32:44,793 - __main__ - INFO - Calculating catchment demographics using two_step_fca
+2025-06-07 10:32:44,794 - __main__ - INFO - Calculating 2SFCA demographics (simplified)
+2025-06-07 10:32:47,390 - __main__ - INFO - Adding spatial variables...
+2025-06-07 10:32:47,393 - __main__ - INFO - Preparing data for clustering...
+2025-06-07 10:32:47,395 - __main__ - INFO - Selected 11 features for clustering
+2025-06-07 10:32:47,396 - __main__ - INFO - Demographic: 8, Financial: 2, Spatial: 1
+2025-06-07 10:32:47,416 - __main__ - INFO - Applying log transformation to asset_size (skewness: 3.56)
+2025-06-07 10:32:47,419 - __main__ - INFO - Finding optimal k using silhouette analysis (k=2 to 8)
+2025-06-07 10:32:48,319 - __main__ - INFO - Optimal k by silhouette analysis: 2 (score: 0.922)
+2025-06-07 10:32:48,320 - __main__ - INFO - Elbow method suggests k: 8
+2025-06-07 10:32:48,320 - __main__ - INFO - Performing k-means clustering with k=2
+2025-06-07 10:32:48,434 - __main__ - INFO - Final silhouette score: 0.922
+2025-06-07 10:32:48,434 - __main__ - INFO - Analyzing cluster characteristics...
+2025-06-07 10:32:48,447 - __main__ - INFO - Saving results for small_independent_banks - two_step_fca
+2025-06-07 10:32:51,926 - __main__ - INFO - Creating cluster map for small_independent_banks - two_step_fca
+2025-06-07 10:32:52,036 - __main__ - INFO - Completed two_step_fca for small_independent_banks
+2025-06-07 10:32:54,626 - __main__ - INFO - Analysis completed for small_independent_banks
+2025-06-07 10:32:54,627 - __main__ - INFO - ============================================================
+2025-06-07 10:32:54,627 - __main__ - INFO - ALL ANALYSES COMPLETED
+2025-06-07 10:32:54,627 - __main__ - INFO - ============================================================
+2025-06-07 10:32:54,628 - __main__ - INFO - Results saved to: clustering_outputs

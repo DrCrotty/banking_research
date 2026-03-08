@@ -1,0 +1,4794 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_29fab7c158736578191fbc6f636668e8 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+        <div style="position: fixed; 
+                    top: 10px; right: 10px; width: 150px; height: auto; 
+                    background-color: white; border:2px solid grey; z-index:9999; 
+                    font-size:14px; padding: 10px">
+        <p><b>Clusters</b></p>
+        <p><i class="fa fa-circle" style="color:red"></i> Cluster 0 (8)</p><p><i class="fa fa-circle" style="color:blue"></i> Cluster 1 (134)</p></div>
+    
+            <div class="folium-map" id="map_29fab7c158736578191fbc6f636668e8" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_29fab7c158736578191fbc6f636668e8 = L.map(
+                "map_29fab7c158736578191fbc6f636668e8",
+                {
+                    center: [3455441.155554451, -11225164.180395212],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 8,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_bdf97e7a45de2002d0866e53480376d0 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_bdf97e7a45de2002d0866e53480376d0.addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+            var circle_marker_187c0ce8027c7580576af39e3dcd5994 = L.circleMarker(
+                [29.758876999999995, -95.36376],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_ef0adb2c15fc8542b93de458565fc0e1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2eddafb0ff05c6f2b8239685b53e879e = $(`<div id="html_2eddafb0ff05c6f2b8239685b53e879e" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1837</div>`)[0];
+                popup_ef0adb2c15fc8542b93de458565fc0e1.setContent(html_2eddafb0ff05c6f2b8239685b53e879e);
+            
+        
+
+        circle_marker_187c0ce8027c7580576af39e3dcd5994.bindPopup(popup_ef0adb2c15fc8542b93de458565fc0e1)
+        ;
+
+        
+    
+    
+            circle_marker_187c0ce8027c7580576af39e3dcd5994.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0d533b47ac0df0a01590e034ad49d9cd = L.circleMarker(
+                [29.763782, -95.362328],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_6cfcd671e5788f3813b41090c89520b0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7dadfa8e4f5aeac3377a114ec67c455a = $(`<div id="html_7dadfa8e4f5aeac3377a114ec67c455a" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1838</div>`)[0];
+                popup_6cfcd671e5788f3813b41090c89520b0.setContent(html_7dadfa8e4f5aeac3377a114ec67c455a);
+            
+        
+
+        circle_marker_0d533b47ac0df0a01590e034ad49d9cd.bindPopup(popup_6cfcd671e5788f3813b41090c89520b0)
+        ;
+
+        
+    
+    
+            circle_marker_0d533b47ac0df0a01590e034ad49d9cd.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_465f757df52d1f72dd79f36d224d26d8 = L.circleMarker(
+                [30.124841999999994, -95.44383599999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_b6e80f2d28c11af5c59ff0c911f74d8e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_deb55221bcb234fb5986217218f801d6 = $(`<div id="html_deb55221bcb234fb5986217218f801d6" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1839</div>`)[0];
+                popup_b6e80f2d28c11af5c59ff0c911f74d8e.setContent(html_deb55221bcb234fb5986217218f801d6);
+            
+        
+
+        circle_marker_465f757df52d1f72dd79f36d224d26d8.bindPopup(popup_b6e80f2d28c11af5c59ff0c911f74d8e)
+        ;
+
+        
+    
+    
+            circle_marker_465f757df52d1f72dd79f36d224d26d8.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cffdbb87771cc8d603b4d849f9f3d341 = L.circleMarker(
+                [30.124841999999994, -95.44383599999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_2b29738335ce0e7e8abda8f564a047d7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6fc6f605901c37028d49e90575de135d = $(`<div id="html_6fc6f605901c37028d49e90575de135d" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1840</div>`)[0];
+                popup_2b29738335ce0e7e8abda8f564a047d7.setContent(html_6fc6f605901c37028d49e90575de135d);
+            
+        
+
+        circle_marker_cffdbb87771cc8d603b4d849f9f3d341.bindPopup(popup_2b29738335ce0e7e8abda8f564a047d7)
+        ;
+
+        
+    
+    
+            circle_marker_cffdbb87771cc8d603b4d849f9f3d341.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0c85b9b3b73184f980de16fabeafc8ff = L.circleMarker(
+                [29.649659999999997, -95.56890999999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_d23ccde7ea7598402aa3e42946e16d23 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_58db2149b44b3fb2ae4c3902803123f4 = $(`<div id="html_58db2149b44b3fb2ae4c3902803123f4" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1841</div>`)[0];
+                popup_d23ccde7ea7598402aa3e42946e16d23.setContent(html_58db2149b44b3fb2ae4c3902803123f4);
+            
+        
+
+        circle_marker_0c85b9b3b73184f980de16fabeafc8ff.bindPopup(popup_d23ccde7ea7598402aa3e42946e16d23)
+        ;
+
+        
+    
+    
+            circle_marker_0c85b9b3b73184f980de16fabeafc8ff.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_acef8b26ef219c34cbaa59d3ff1da9b4 = L.circleMarker(
+                [29.779054999999996, -95.75291],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_7ae8dbb6f093055d8551e2a8064f10dc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_592a5696eb9c0c027991a6e397e08a01 = $(`<div id="html_592a5696eb9c0c027991a6e397e08a01" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1842</div>`)[0];
+                popup_7ae8dbb6f093055d8551e2a8064f10dc.setContent(html_592a5696eb9c0c027991a6e397e08a01);
+            
+        
+
+        circle_marker_acef8b26ef219c34cbaa59d3ff1da9b4.bindPopup(popup_7ae8dbb6f093055d8551e2a8064f10dc)
+        ;
+
+        
+    
+    
+            circle_marker_acef8b26ef219c34cbaa59d3ff1da9b4.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0d4177cee2683aaf9d37a44676cc9cf2 = L.circleMarker(
+                [30.018927, -95.43921800000001],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_98e0fa4df0ca5590b6704f331a196888 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0c3bdc5249d10e5ecfb2f5c94033b420 = $(`<div id="html_0c3bdc5249d10e5ecfb2f5c94033b420" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1843</div>`)[0];
+                popup_98e0fa4df0ca5590b6704f331a196888.setContent(html_0c3bdc5249d10e5ecfb2f5c94033b420);
+            
+        
+
+        circle_marker_0d4177cee2683aaf9d37a44676cc9cf2.bindPopup(popup_98e0fa4df0ca5590b6704f331a196888)
+        ;
+
+        
+    
+    
+            circle_marker_0d4177cee2683aaf9d37a44676cc9cf2.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_162ea7a2c4a93c4d69d7ba5c56d6c352 = L.circleMarker(
+                [29.970135, -95.53162],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_84fb0d1e8f7e3e61b45b2082a31ea6a8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_86cf3f3506a52bfcf361123bed89f236 = $(`<div id="html_86cf3f3506a52bfcf361123bed89f236" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1844</div>`)[0];
+                popup_84fb0d1e8f7e3e61b45b2082a31ea6a8.setContent(html_86cf3f3506a52bfcf361123bed89f236);
+            
+        
+
+        circle_marker_162ea7a2c4a93c4d69d7ba5c56d6c352.bindPopup(popup_84fb0d1e8f7e3e61b45b2082a31ea6a8)
+        ;
+
+        
+    
+    
+            circle_marker_162ea7a2c4a93c4d69d7ba5c56d6c352.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e7401f915d7686a4709512c52d2705da = L.circleMarker(
+                [29.842014999999993, -95.38479800000002],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_256906af91de105ccbeb286b83409ff0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e9aeae92c096014ac71567b62ce8b632 = $(`<div id="html_e9aeae92c096014ac71567b62ce8b632" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1845</div>`)[0];
+                popup_256906af91de105ccbeb286b83409ff0.setContent(html_e9aeae92c096014ac71567b62ce8b632);
+            
+        
+
+        circle_marker_e7401f915d7686a4709512c52d2705da.bindPopup(popup_256906af91de105ccbeb286b83409ff0)
+        ;
+
+        
+    
+    
+            circle_marker_e7401f915d7686a4709512c52d2705da.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c43c3272471a09a2936c7adc1452afc0 = L.circleMarker(
+                [29.842014999999993, -95.38479800000002],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_88500501b658ff5d301f287957c3280b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b9bbe0621e2799fc7fb09a80a44a74a7 = $(`<div id="html_b9bbe0621e2799fc7fb09a80a44a74a7" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1846</div>`)[0];
+                popup_88500501b658ff5d301f287957c3280b.setContent(html_b9bbe0621e2799fc7fb09a80a44a74a7);
+            
+        
+
+        circle_marker_c43c3272471a09a2936c7adc1452afc0.bindPopup(popup_88500501b658ff5d301f287957c3280b)
+        ;
+
+        
+    
+    
+            circle_marker_c43c3272471a09a2936c7adc1452afc0.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e5567a86ea365acaa3bcb7a5bff3b3a9 = L.circleMarker(
+                [29.73599799999999, -95.41814299999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_3e0f1f764ab88e9ec5aceae3840b4d57 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6ba6eb0a297854f1cd1fa3fa8eba1d5f = $(`<div id="html_6ba6eb0a297854f1cd1fa3fa8eba1d5f" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1847</div>`)[0];
+                popup_3e0f1f764ab88e9ec5aceae3840b4d57.setContent(html_6ba6eb0a297854f1cd1fa3fa8eba1d5f);
+            
+        
+
+        circle_marker_e5567a86ea365acaa3bcb7a5bff3b3a9.bindPopup(popup_3e0f1f764ab88e9ec5aceae3840b4d57)
+        ;
+
+        
+    
+    
+            circle_marker_e5567a86ea365acaa3bcb7a5bff3b3a9.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9ed1213d15f01797861c744b6e95b2cc = L.circleMarker(
+                [29.735921000000005, -95.41877499999998],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_29a6c6a76810deb03b34efbf3c9c0560 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_038fe1b7167f2c6b84280369e2d63b3d = $(`<div id="html_038fe1b7167f2c6b84280369e2d63b3d" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1848</div>`)[0];
+                popup_29a6c6a76810deb03b34efbf3c9c0560.setContent(html_038fe1b7167f2c6b84280369e2d63b3d);
+            
+        
+
+        circle_marker_9ed1213d15f01797861c744b6e95b2cc.bindPopup(popup_29a6c6a76810deb03b34efbf3c9c0560)
+        ;
+
+        
+    
+    
+            circle_marker_9ed1213d15f01797861c744b6e95b2cc.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6a750342b8060a4d896fa912471b962f = L.circleMarker(
+                [29.80309, -95.407549],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_f78bcd779ef3b6423d851810227f9854 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0294c599f27a7c3a9855b3dcc26375cb = $(`<div id="html_0294c599f27a7c3a9855b3dcc26375cb" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1849</div>`)[0];
+                popup_f78bcd779ef3b6423d851810227f9854.setContent(html_0294c599f27a7c3a9855b3dcc26375cb);
+            
+        
+
+        circle_marker_6a750342b8060a4d896fa912471b962f.bindPopup(popup_f78bcd779ef3b6423d851810227f9854)
+        ;
+
+        
+    
+    
+            circle_marker_6a750342b8060a4d896fa912471b962f.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cb398d287bbccd9ae320ad8a99de3a9f = L.circleMarker(
+                [29.803858000000005, -95.406023],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_c8784ab604f5f11504a9739e9c7ac564 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b49af1bf9b7f653f04fbecbbcce8bdb3 = $(`<div id="html_b49af1bf9b7f653f04fbecbbcce8bdb3" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1850</div>`)[0];
+                popup_c8784ab604f5f11504a9739e9c7ac564.setContent(html_b49af1bf9b7f653f04fbecbbcce8bdb3);
+            
+        
+
+        circle_marker_cb398d287bbccd9ae320ad8a99de3a9f.bindPopup(popup_c8784ab604f5f11504a9739e9c7ac564)
+        ;
+
+        
+    
+    
+            circle_marker_cb398d287bbccd9ae320ad8a99de3a9f.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fa2809cf6752f93bc0ef7988274e80f7 = L.circleMarker(
+                [29.673309999999997, -95.28703],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_ebf40e1cdc6d6c80cc2d9a5a627263fc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9a8374a7af3feb6be813eed2863276ad = $(`<div id="html_9a8374a7af3feb6be813eed2863276ad" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1851</div>`)[0];
+                popup_ebf40e1cdc6d6c80cc2d9a5a627263fc.setContent(html_9a8374a7af3feb6be813eed2863276ad);
+            
+        
+
+        circle_marker_fa2809cf6752f93bc0ef7988274e80f7.bindPopup(popup_ebf40e1cdc6d6c80cc2d9a5a627263fc)
+        ;
+
+        
+    
+    
+            circle_marker_fa2809cf6752f93bc0ef7988274e80f7.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_77ee15be951278a8f17416015f1da0e1 = L.circleMarker(
+                [29.70289, -95.29512000000001],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_a8cbfb01ecb6a1bb95b35943f249cd3d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0ba478860559a9e4df45300df8be367c = $(`<div id="html_0ba478860559a9e4df45300df8be367c" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1852</div>`)[0];
+                popup_a8cbfb01ecb6a1bb95b35943f249cd3d.setContent(html_0ba478860559a9e4df45300df8be367c);
+            
+        
+
+        circle_marker_77ee15be951278a8f17416015f1da0e1.bindPopup(popup_a8cbfb01ecb6a1bb95b35943f249cd3d)
+        ;
+
+        
+    
+    
+            circle_marker_77ee15be951278a8f17416015f1da0e1.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_69b68668de068ee510d6de89b6d64d75 = L.circleMarker(
+                [29.710685999999992, -95.400596],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_b54720e8cd798ce7b878e0403b6c10d1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1722c3162919a1fedd221e2b6109a3c3 = $(`<div id="html_1722c3162919a1fedd221e2b6109a3c3" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1853</div>`)[0];
+                popup_b54720e8cd798ce7b878e0403b6c10d1.setContent(html_1722c3162919a1fedd221e2b6109a3c3);
+            
+        
+
+        circle_marker_69b68668de068ee510d6de89b6d64d75.bindPopup(popup_b54720e8cd798ce7b878e0403b6c10d1)
+        ;
+
+        
+    
+    
+            circle_marker_69b68668de068ee510d6de89b6d64d75.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d39082d60fff4c863645127b21700006 = L.circleMarker(
+                [29.749581999999997, -95.48203399999998],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_e585929c812efac0e724ead2055ef20c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d49b64072da3d25aaf223efac8920503 = $(`<div id="html_d49b64072da3d25aaf223efac8920503" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1854</div>`)[0];
+                popup_e585929c812efac0e724ead2055ef20c.setContent(html_d49b64072da3d25aaf223efac8920503);
+            
+        
+
+        circle_marker_d39082d60fff4c863645127b21700006.bindPopup(popup_e585929c812efac0e724ead2055ef20c)
+        ;
+
+        
+    
+    
+            circle_marker_d39082d60fff4c863645127b21700006.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_15de28f064cfb0696e7bdb09c75f2dc2 = L.circleMarker(
+                [29.731081999999994, -95.46602399999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_2c687240fa2d0f5f6b473aee8fda0a55 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_924abf106ed30f427a76a8fd8894b544 = $(`<div id="html_924abf106ed30f427a76a8fd8894b544" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1855</div>`)[0];
+                popup_2c687240fa2d0f5f6b473aee8fda0a55.setContent(html_924abf106ed30f427a76a8fd8894b544);
+            
+        
+
+        circle_marker_15de28f064cfb0696e7bdb09c75f2dc2.bindPopup(popup_2c687240fa2d0f5f6b473aee8fda0a55)
+        ;
+
+        
+    
+    
+            circle_marker_15de28f064cfb0696e7bdb09c75f2dc2.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_65d6053abac9b3b2ab2ed1a3d266289d = L.circleMarker(
+                [29.692168000000002, -95.40086799999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_c47155beaf33a35e9a830e089e4f5ca1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dcbd346e1ec9d9e95ee8caa5885e1a2e = $(`<div id="html_dcbd346e1ec9d9e95ee8caa5885e1a2e" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1856</div>`)[0];
+                popup_c47155beaf33a35e9a830e089e4f5ca1.setContent(html_dcbd346e1ec9d9e95ee8caa5885e1a2e);
+            
+        
+
+        circle_marker_65d6053abac9b3b2ab2ed1a3d266289d.bindPopup(popup_c47155beaf33a35e9a830e089e4f5ca1)
+        ;
+
+        
+    
+    
+            circle_marker_65d6053abac9b3b2ab2ed1a3d266289d.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_614acab95c390ebf479c4a3bc006bd94 = L.circleMarker(
+                [29.736219, -95.55938699999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_20e14e89a15e122ee7434eb8fe45fd83 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f74bd988febf767d1ed9560d315f24cd = $(`<div id="html_f74bd988febf767d1ed9560d315f24cd" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1857</div>`)[0];
+                popup_20e14e89a15e122ee7434eb8fe45fd83.setContent(html_f74bd988febf767d1ed9560d315f24cd);
+            
+        
+
+        circle_marker_614acab95c390ebf479c4a3bc006bd94.bindPopup(popup_20e14e89a15e122ee7434eb8fe45fd83)
+        ;
+
+        
+    
+    
+            circle_marker_614acab95c390ebf479c4a3bc006bd94.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a5d115d99d974603e93f0bc9cb45e51d = L.circleMarker(
+                [29.89201, -95.411189],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_7e60c538ff94600422b3c2cd4c9b4c75 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3aa1bdfd3ea1f5e62216b4b8c392b0ef = $(`<div id="html_3aa1bdfd3ea1f5e62216b4b8c392b0ef" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1858</div>`)[0];
+                popup_7e60c538ff94600422b3c2cd4c9b4c75.setContent(html_3aa1bdfd3ea1f5e62216b4b8c392b0ef);
+            
+        
+
+        circle_marker_a5d115d99d974603e93f0bc9cb45e51d.bindPopup(popup_7e60c538ff94600422b3c2cd4c9b4c75)
+        ;
+
+        
+    
+    
+            circle_marker_a5d115d99d974603e93f0bc9cb45e51d.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f0f2c6e044cf6117f1f9ca768fb63146 = L.circleMarker(
+                [29.918087999999994, -95.61145],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_dbb7b87ff67d5785c317906535ac5a39 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4fa2d07fce5be4f0e604f32ad92eb34f = $(`<div id="html_4fa2d07fce5be4f0e604f32ad92eb34f" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1859</div>`)[0];
+                popup_dbb7b87ff67d5785c317906535ac5a39.setContent(html_4fa2d07fce5be4f0e604f32ad92eb34f);
+            
+        
+
+        circle_marker_f0f2c6e044cf6117f1f9ca768fb63146.bindPopup(popup_dbb7b87ff67d5785c317906535ac5a39)
+        ;
+
+        
+    
+    
+            circle_marker_f0f2c6e044cf6117f1f9ca768fb63146.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d6dc014b3945383af6771ef676b6ba99 = L.circleMarker(
+                [29.760496000000003, -95.363433],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_9459901f9e5c567d02c0916273fae668 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_38da79f6f01d7c0596b9a307f9254a23 = $(`<div id="html_38da79f6f01d7c0596b9a307f9254a23" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1860</div>`)[0];
+                popup_9459901f9e5c567d02c0916273fae668.setContent(html_38da79f6f01d7c0596b9a307f9254a23);
+            
+        
+
+        circle_marker_d6dc014b3945383af6771ef676b6ba99.bindPopup(popup_9459901f9e5c567d02c0916273fae668)
+        ;
+
+        
+    
+    
+            circle_marker_d6dc014b3945383af6771ef676b6ba99.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3451842ae97efde3fda959f469057151 = L.circleMarker(
+                [29.575213, -95.108604],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_3d348c8b8e247e3979f3c78521c630f7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c55e4289d065a99e7c19ac0d9ddd6c38 = $(`<div id="html_c55e4289d065a99e7c19ac0d9ddd6c38" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1861</div>`)[0];
+                popup_3d348c8b8e247e3979f3c78521c630f7.setContent(html_c55e4289d065a99e7c19ac0d9ddd6c38);
+            
+        
+
+        circle_marker_3451842ae97efde3fda959f469057151.bindPopup(popup_3d348c8b8e247e3979f3c78521c630f7)
+        ;
+
+        
+    
+    
+            circle_marker_3451842ae97efde3fda959f469057151.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_593101dffcb8b548d6fa784d80b03a88 = L.circleMarker(
+                [29.866430999999995, -95.48841199999998],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_3cc3deeb3b28d67ce538ecd7a3304a49 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fb6cac07f88850f8d4155463258a556d = $(`<div id="html_fb6cac07f88850f8d4155463258a556d" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1862</div>`)[0];
+                popup_3cc3deeb3b28d67ce538ecd7a3304a49.setContent(html_fb6cac07f88850f8d4155463258a556d);
+            
+        
+
+        circle_marker_593101dffcb8b548d6fa784d80b03a88.bindPopup(popup_3cc3deeb3b28d67ce538ecd7a3304a49)
+        ;
+
+        
+    
+    
+            circle_marker_593101dffcb8b548d6fa784d80b03a88.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6cd67685f6593f936065e73000f9c77b = L.circleMarker(
+                [29.781831, -95.63101],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_ab7ce66966e4d92e4bd798fe3b354f6a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c5da14f7c00d2522a800e601b1957f0f = $(`<div id="html_c5da14f7c00d2522a800e601b1957f0f" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1863</div>`)[0];
+                popup_ab7ce66966e4d92e4bd798fe3b354f6a.setContent(html_c5da14f7c00d2522a800e601b1957f0f);
+            
+        
+
+        circle_marker_6cd67685f6593f936065e73000f9c77b.bindPopup(popup_ab7ce66966e4d92e4bd798fe3b354f6a)
+        ;
+
+        
+    
+    
+            circle_marker_6cd67685f6593f936065e73000f9c77b.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_944041deb63699d63cdad08c0f6f87a7 = L.circleMarker(
+                [29.675234000000003, -95.544862],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_b67b602d4e8da0331e45c5b1d6fb4363 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_caa3a6a0a306b2ee1e844b8a7a99919e = $(`<div id="html_caa3a6a0a306b2ee1e844b8a7a99919e" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1864</div>`)[0];
+                popup_b67b602d4e8da0331e45c5b1d6fb4363.setContent(html_caa3a6a0a306b2ee1e844b8a7a99919e);
+            
+        
+
+        circle_marker_944041deb63699d63cdad08c0f6f87a7.bindPopup(popup_b67b602d4e8da0331e45c5b1d6fb4363)
+        ;
+
+        
+    
+    
+            circle_marker_944041deb63699d63cdad08c0f6f87a7.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_af7b45f1d24943db5fde0b63a4e5ce92 = L.circleMarker(
+                [29.7102, -95.644851],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_669a024e55c6c314c5ec490ec4913ab6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_65790dc267ce9e9924d9b30310448d25 = $(`<div id="html_65790dc267ce9e9924d9b30310448d25" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1865</div>`)[0];
+                popup_669a024e55c6c314c5ec490ec4913ab6.setContent(html_65790dc267ce9e9924d9b30310448d25);
+            
+        
+
+        circle_marker_af7b45f1d24943db5fde0b63a4e5ce92.bindPopup(popup_669a024e55c6c314c5ec490ec4913ab6)
+        ;
+
+        
+    
+    
+            circle_marker_af7b45f1d24943db5fde0b63a4e5ce92.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4c316192ede107db82f9e2afd6e64568 = L.circleMarker(
+                [29.651403000000002, -95.184827],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_2f0885193549503e198204f710bf64e0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_84d744d6d1da4c1468a33d3b8302a163 = $(`<div id="html_84d744d6d1da4c1468a33d3b8302a163" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1867</div>`)[0];
+                popup_2f0885193549503e198204f710bf64e0.setContent(html_84d744d6d1da4c1468a33d3b8302a163);
+            
+        
+
+        circle_marker_4c316192ede107db82f9e2afd6e64568.bindPopup(popup_2f0885193549503e198204f710bf64e0)
+        ;
+
+        
+    
+    
+            circle_marker_4c316192ede107db82f9e2afd6e64568.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c285206716c76f0142a2886a80c479d3 = L.circleMarker(
+                [29.746232999999997, -95.45009799999998],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_a565940bfda0959b65b41562ac673e17 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bfd66758b12e56de8913b5cc3358d431 = $(`<div id="html_bfd66758b12e56de8913b5cc3358d431" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1868</div>`)[0];
+                popup_a565940bfda0959b65b41562ac673e17.setContent(html_bfd66758b12e56de8913b5cc3358d431);
+            
+        
+
+        circle_marker_c285206716c76f0142a2886a80c479d3.bindPopup(popup_a565940bfda0959b65b41562ac673e17)
+        ;
+
+        
+    
+    
+            circle_marker_c285206716c76f0142a2886a80c479d3.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_abf2d57b9a18661f4f56c84c43889492 = L.circleMarker(
+                [29.757618, -95.370466],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_47b1875049572006f000983751ab2d9b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ddfe624bdc90591ff69feb90a8b6ff01 = $(`<div id="html_ddfe624bdc90591ff69feb90a8b6ff01" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1869</div>`)[0];
+                popup_47b1875049572006f000983751ab2d9b.setContent(html_ddfe624bdc90591ff69feb90a8b6ff01);
+            
+        
+
+        circle_marker_abf2d57b9a18661f4f56c84c43889492.bindPopup(popup_47b1875049572006f000983751ab2d9b)
+        ;
+
+        
+    
+    
+            circle_marker_abf2d57b9a18661f4f56c84c43889492.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dfb123df2bc0438dc7513c9fad76a294 = L.circleMarker(
+                [30.31735, -95.47557499999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_b06efa9ca64d4b72bbfe72ad09cdbf67 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3d3cad7f5287e1021c77111d21804a75 = $(`<div id="html_3d3cad7f5287e1021c77111d21804a75" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1870</div>`)[0];
+                popup_b06efa9ca64d4b72bbfe72ad09cdbf67.setContent(html_3d3cad7f5287e1021c77111d21804a75);
+            
+        
+
+        circle_marker_dfb123df2bc0438dc7513c9fad76a294.bindPopup(popup_b06efa9ca64d4b72bbfe72ad09cdbf67)
+        ;
+
+        
+    
+    
+            circle_marker_dfb123df2bc0438dc7513c9fad76a294.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1f52c7d1d038bfd41e13b5ec88f4cf47 = L.circleMarker(
+                [29.595889999999997, -95.61708599999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_95662f330663f5b63283a5165536db2c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_65c78b30679780baea17fece8fd870e1 = $(`<div id="html_65c78b30679780baea17fece8fd870e1" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1871</div>`)[0];
+                popup_95662f330663f5b63283a5165536db2c.setContent(html_65c78b30679780baea17fece8fd870e1);
+            
+        
+
+        circle_marker_1f52c7d1d038bfd41e13b5ec88f4cf47.bindPopup(popup_95662f330663f5b63283a5165536db2c)
+        ;
+
+        
+    
+    
+            circle_marker_1f52c7d1d038bfd41e13b5ec88f4cf47.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0d68aba15611516e94398706181703f5 = L.circleMarker(
+                [29.526427, -95.19693499999998],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_ea2878d4a5fd17c34bedef7f46d27300 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1439f0ac65683e6391955a23cf0c6d97 = $(`<div id="html_1439f0ac65683e6391955a23cf0c6d97" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1872</div>`)[0];
+                popup_ea2878d4a5fd17c34bedef7f46d27300.setContent(html_1439f0ac65683e6391955a23cf0c6d97);
+            
+        
+
+        circle_marker_0d68aba15611516e94398706181703f5.bindPopup(popup_ea2878d4a5fd17c34bedef7f46d27300)
+        ;
+
+        
+    
+    
+            circle_marker_0d68aba15611516e94398706181703f5.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cdfac3b39d0a8223cc2baeb837500e0a = L.circleMarker(
+                [26.201947, -98.231421],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_78a0392c88447318092a1000363c6348 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_077b06aef1b5bff6fb27d259a380be88 = $(`<div id="html_077b06aef1b5bff6fb27d259a380be88" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1873</div>`)[0];
+                popup_78a0392c88447318092a1000363c6348.setContent(html_077b06aef1b5bff6fb27d259a380be88);
+            
+        
+
+        circle_marker_cdfac3b39d0a8223cc2baeb837500e0a.bindPopup(popup_78a0392c88447318092a1000363c6348)
+        ;
+
+        
+    
+    
+            circle_marker_cdfac3b39d0a8223cc2baeb837500e0a.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2c620835aefa992203baca39da733a69 = L.circleMarker(
+                [26.203023, -98.232315],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_45b0b0b40a5c1b657a06a00bb2e4f31b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6c334f61a16253f926c035339723313e = $(`<div id="html_6c334f61a16253f926c035339723313e" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1874</div>`)[0];
+                popup_45b0b0b40a5c1b657a06a00bb2e4f31b.setContent(html_6c334f61a16253f926c035339723313e);
+            
+        
+
+        circle_marker_2c620835aefa992203baca39da733a69.bindPopup(popup_45b0b0b40a5c1b657a06a00bb2e4f31b)
+        ;
+
+        
+    
+    
+            circle_marker_2c620835aefa992203baca39da733a69.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f0f71c9441d44291090ec18229e85fb0 = L.circleMarker(
+                [29.711776999999994, -95.461106],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_2096fe1109952ec09ce804bbde37118a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f641a546a4b0c3a93a9d553a905b6e7b = $(`<div id="html_f641a546a4b0c3a93a9d553a905b6e7b" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1875</div>`)[0];
+                popup_2096fe1109952ec09ce804bbde37118a.setContent(html_f641a546a4b0c3a93a9d553a905b6e7b);
+            
+        
+
+        circle_marker_f0f71c9441d44291090ec18229e85fb0.bindPopup(popup_2096fe1109952ec09ce804bbde37118a)
+        ;
+
+        
+    
+    
+            circle_marker_f0f71c9441d44291090ec18229e85fb0.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4cba981e6479e59ac1dac553c820cccf = L.circleMarker(
+                [29.841969999999993, -95.64501299999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_1a6f6af5b74c7b82d4f5030658a95861 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_382e6a29b73722c0a6826f2ad9337ee3 = $(`<div id="html_382e6a29b73722c0a6826f2ad9337ee3" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1876</div>`)[0];
+                popup_1a6f6af5b74c7b82d4f5030658a95861.setContent(html_382e6a29b73722c0a6826f2ad9337ee3);
+            
+        
+
+        circle_marker_4cba981e6479e59ac1dac553c820cccf.bindPopup(popup_1a6f6af5b74c7b82d4f5030658a95861)
+        ;
+
+        
+    
+    
+            circle_marker_4cba981e6479e59ac1dac553c820cccf.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0573035286fa46006a3adea1ac79ce9e = L.circleMarker(
+                [29.617228999999995, -95.21346],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_0824d2e94a8bb4a363eba7aad218630a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7f0e7c05a6283704bf5adbd8ebba4a52 = $(`<div id="html_7f0e7c05a6283704bf5adbd8ebba4a52" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1877</div>`)[0];
+                popup_0824d2e94a8bb4a363eba7aad218630a.setContent(html_7f0e7c05a6283704bf5adbd8ebba4a52);
+            
+        
+
+        circle_marker_0573035286fa46006a3adea1ac79ce9e.bindPopup(popup_0824d2e94a8bb4a363eba7aad218630a)
+        ;
+
+        
+    
+    
+            circle_marker_0573035286fa46006a3adea1ac79ce9e.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b74c716994cb26587ebe76f8141491dc = L.circleMarker(
+                [29.618114, -95.21250399999998],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_73e8e615fa811f16d36d461b9cf91181 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1e665503a7445441e8e807c10e666c83 = $(`<div id="html_1e665503a7445441e8e807c10e666c83" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1878</div>`)[0];
+                popup_73e8e615fa811f16d36d461b9cf91181.setContent(html_1e665503a7445441e8e807c10e666c83);
+            
+        
+
+        circle_marker_b74c716994cb26587ebe76f8141491dc.bindPopup(popup_73e8e615fa811f16d36d461b9cf91181)
+        ;
+
+        
+    
+    
+            circle_marker_b74c716994cb26587ebe76f8141491dc.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_123c0d355f1bfdc403a668a5d49b27ce = L.circleMarker(
+                [29.700678999999997, -95.297451],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_321af88b8b53619f837b9e9ee707706e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ebab0d42f7ce5c7a945de80eaa60bdea = $(`<div id="html_ebab0d42f7ce5c7a945de80eaa60bdea" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1879</div>`)[0];
+                popup_321af88b8b53619f837b9e9ee707706e.setContent(html_ebab0d42f7ce5c7a945de80eaa60bdea);
+            
+        
+
+        circle_marker_123c0d355f1bfdc403a668a5d49b27ce.bindPopup(popup_321af88b8b53619f837b9e9ee707706e)
+        ;
+
+        
+    
+    
+            circle_marker_123c0d355f1bfdc403a668a5d49b27ce.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bd803990a21a5227764d55e0e252f29e = L.circleMarker(
+                [29.739084, -95.442157],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_9645be9a72681983a22639d8ff132204 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4e10a2140c3d4837c762e59072ca922a = $(`<div id="html_4e10a2140c3d4837c762e59072ca922a" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1880</div>`)[0];
+                popup_9645be9a72681983a22639d8ff132204.setContent(html_4e10a2140c3d4837c762e59072ca922a);
+            
+        
+
+        circle_marker_bd803990a21a5227764d55e0e252f29e.bindPopup(popup_9645be9a72681983a22639d8ff132204)
+        ;
+
+        
+    
+    
+            circle_marker_bd803990a21a5227764d55e0e252f29e.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3740182884636226e01e8285ee987ce5 = L.circleMarker(
+                [29.655430000000003, -95.50771199999998],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_5e5a7dea627e6ca1f1fd84c922e32d14 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ebf59ed7a8b1e7bf52f0d8f235ad1305 = $(`<div id="html_ebf59ed7a8b1e7bf52f0d8f235ad1305" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1881</div>`)[0];
+                popup_5e5a7dea627e6ca1f1fd84c922e32d14.setContent(html_ebf59ed7a8b1e7bf52f0d8f235ad1305);
+            
+        
+
+        circle_marker_3740182884636226e01e8285ee987ce5.bindPopup(popup_5e5a7dea627e6ca1f1fd84c922e32d14)
+        ;
+
+        
+    
+    
+            circle_marker_3740182884636226e01e8285ee987ce5.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_87aaaf64a84b91d3865e32dfc02ccaae = L.circleMarker(
+                [29.581591, -95.1538],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_ed6c66e722baa933c7bfe3e2af459d96 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bb774f783b887033852b80bfe124e673 = $(`<div id="html_bb774f783b887033852b80bfe124e673" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1882</div>`)[0];
+                popup_ed6c66e722baa933c7bfe3e2af459d96.setContent(html_bb774f783b887033852b80bfe124e673);
+            
+        
+
+        circle_marker_87aaaf64a84b91d3865e32dfc02ccaae.bindPopup(popup_ed6c66e722baa933c7bfe3e2af459d96)
+        ;
+
+        
+    
+    
+            circle_marker_87aaaf64a84b91d3865e32dfc02ccaae.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_395f524df005eacc6b2a39f6f99cbbc6 = L.circleMarker(
+                [29.55502999999999, -95.11537999999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_2bbf0497609b3634b6f4813a778ff55f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bb567d31d3d8cf9d44ef74ede4290e2e = $(`<div id="html_bb567d31d3d8cf9d44ef74ede4290e2e" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1883</div>`)[0];
+                popup_2bbf0497609b3634b6f4813a778ff55f.setContent(html_bb567d31d3d8cf9d44ef74ede4290e2e);
+            
+        
+
+        circle_marker_395f524df005eacc6b2a39f6f99cbbc6.bindPopup(popup_2bbf0497609b3634b6f4813a778ff55f)
+        ;
+
+        
+    
+    
+            circle_marker_395f524df005eacc6b2a39f6f99cbbc6.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8ff9f4c2cdb1d7b4b4b1ad07386d2a10 = L.circleMarker(
+                [29.799254999999995, -95.273593],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_5e95acd75fc01903fe8cf2afcf84c188 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e01f8937bf427d816dab36970cf12bda = $(`<div id="html_e01f8937bf427d816dab36970cf12bda" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1884</div>`)[0];
+                popup_5e95acd75fc01903fe8cf2afcf84c188.setContent(html_e01f8937bf427d816dab36970cf12bda);
+            
+        
+
+        circle_marker_8ff9f4c2cdb1d7b4b4b1ad07386d2a10.bindPopup(popup_5e95acd75fc01903fe8cf2afcf84c188)
+        ;
+
+        
+    
+    
+            circle_marker_8ff9f4c2cdb1d7b4b4b1ad07386d2a10.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fa7a21aafabc5700219b49cd3b7f56eb = L.circleMarker(
+                [30.166899999999995, -95.50277],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_08cc3b7336cbc3b17ab6878b8655a2f9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fa2cb4584837a98daf291b2ea7d4bac8 = $(`<div id="html_fa2cb4584837a98daf291b2ea7d4bac8" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1887</div>`)[0];
+                popup_08cc3b7336cbc3b17ab6878b8655a2f9.setContent(html_fa2cb4584837a98daf291b2ea7d4bac8);
+            
+        
+
+        circle_marker_fa7a21aafabc5700219b49cd3b7f56eb.bindPopup(popup_08cc3b7336cbc3b17ab6878b8655a2f9)
+        ;
+
+        
+    
+    
+            circle_marker_fa7a21aafabc5700219b49cd3b7f56eb.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7c3e28e1555a690a321f2415506c686c = L.circleMarker(
+                [25.951084000000005, -97.51208099999998],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_90299dfb4adac30618d2f7b544eddb4d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b1253200c9c507b59d503d51fe69f423 = $(`<div id="html_b1253200c9c507b59d503d51fe69f423" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1888</div>`)[0];
+                popup_90299dfb4adac30618d2f7b544eddb4d.setContent(html_b1253200c9c507b59d503d51fe69f423);
+            
+        
+
+        circle_marker_7c3e28e1555a690a321f2415506c686c.bindPopup(popup_90299dfb4adac30618d2f7b544eddb4d)
+        ;
+
+        
+    
+    
+            circle_marker_7c3e28e1555a690a321f2415506c686c.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e247d60eda5b6cf48ce44f7d1d907986 = L.circleMarker(
+                [25.921499999999995, -97.48769999999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_e863c0114e075c1a3d6c3ed4305f6441 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a64b5d08416ddc4833f6c17c91a75961 = $(`<div id="html_a64b5d08416ddc4833f6c17c91a75961" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1889</div>`)[0];
+                popup_e863c0114e075c1a3d6c3ed4305f6441.setContent(html_a64b5d08416ddc4833f6c17c91a75961);
+            
+        
+
+        circle_marker_e247d60eda5b6cf48ce44f7d1d907986.bindPopup(popup_e863c0114e075c1a3d6c3ed4305f6441)
+        ;
+
+        
+    
+    
+            circle_marker_e247d60eda5b6cf48ce44f7d1d907986.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b2fb41077c867bfbd55d53a76d333bc2 = L.circleMarker(
+                [26.1901, -97.71107999999998],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_be468678323da7b3c38236552ae1d720 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_514a8d3e3a0d7c449afaf850b8ce8ccd = $(`<div id="html_514a8d3e3a0d7c449afaf850b8ce8ccd" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1890</div>`)[0];
+                popup_be468678323da7b3c38236552ae1d720.setContent(html_514a8d3e3a0d7c449afaf850b8ce8ccd);
+            
+        
+
+        circle_marker_b2fb41077c867bfbd55d53a76d333bc2.bindPopup(popup_be468678323da7b3c38236552ae1d720)
+        ;
+
+        
+    
+    
+            circle_marker_b2fb41077c867bfbd55d53a76d333bc2.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_54fc6b452bbd7aed79514af89c4a50ed = L.circleMarker(
+                [29.776683999999996, -95.316188],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_e74df33126b8e6a66f476c67f0897ef0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fd54095b26b1147e504b2e1cd3a5443b = $(`<div id="html_fd54095b26b1147e504b2e1cd3a5443b" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1891</div>`)[0];
+                popup_e74df33126b8e6a66f476c67f0897ef0.setContent(html_fd54095b26b1147e504b2e1cd3a5443b);
+            
+        
+
+        circle_marker_54fc6b452bbd7aed79514af89c4a50ed.bindPopup(popup_e74df33126b8e6a66f476c67f0897ef0)
+        ;
+
+        
+    
+    
+            circle_marker_54fc6b452bbd7aed79514af89c4a50ed.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f4aa05977ec672bdc873c152134c4095 = L.circleMarker(
+                [30.270342999999993, -97.74521899999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_9aac4d909736e8394d53bcf7d1f349e9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fb0cc9586925c92ee7d0291f15a5b467 = $(`<div id="html_fb0cc9586925c92ee7d0291f15a5b467" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1892</div>`)[0];
+                popup_9aac4d909736e8394d53bcf7d1f349e9.setContent(html_fb0cc9586925c92ee7d0291f15a5b467);
+            
+        
+
+        circle_marker_f4aa05977ec672bdc873c152134c4095.bindPopup(popup_9aac4d909736e8394d53bcf7d1f349e9)
+        ;
+
+        
+    
+    
+            circle_marker_f4aa05977ec672bdc873c152134c4095.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_91ea779cb6ed5633eeb98f96470c5031 = L.circleMarker(
+                [30.27074, -97.74457999999998],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_8ff3db765381d940ab50841e44db828c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1b372b43ce090f0b4c12eab3e2adebb1 = $(`<div id="html_1b372b43ce090f0b4c12eab3e2adebb1" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1893</div>`)[0];
+                popup_8ff3db765381d940ab50841e44db828c.setContent(html_1b372b43ce090f0b4c12eab3e2adebb1);
+            
+        
+
+        circle_marker_91ea779cb6ed5633eeb98f96470c5031.bindPopup(popup_8ff3db765381d940ab50841e44db828c)
+        ;
+
+        
+    
+    
+            circle_marker_91ea779cb6ed5633eeb98f96470c5031.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_215aa372532c790d6ed88e0725375022 = L.circleMarker(
+                [30.358225999999995, -97.736403],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_c65d350ea54acfe3cc4acffb9923921b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2aea5a199016677dac69358f8eff17b1 = $(`<div id="html_2aea5a199016677dac69358f8eff17b1" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1894</div>`)[0];
+                popup_c65d350ea54acfe3cc4acffb9923921b.setContent(html_2aea5a199016677dac69358f8eff17b1);
+            
+        
+
+        circle_marker_215aa372532c790d6ed88e0725375022.bindPopup(popup_c65d350ea54acfe3cc4acffb9923921b)
+        ;
+
+        
+    
+    
+            circle_marker_215aa372532c790d6ed88e0725375022.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d066591a509eac7158c22ec79fe5ba80 = L.circleMarker(
+                [30.261682000000004, -97.80996399999998],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_8e39dd370830bbf591642860c7a0647a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0f6742ac2725ff3fb1dded5701c977bc = $(`<div id="html_0f6742ac2725ff3fb1dded5701c977bc" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1895</div>`)[0];
+                popup_8e39dd370830bbf591642860c7a0647a.setContent(html_0f6742ac2725ff3fb1dded5701c977bc);
+            
+        
+
+        circle_marker_d066591a509eac7158c22ec79fe5ba80.bindPopup(popup_8e39dd370830bbf591642860c7a0647a)
+        ;
+
+        
+    
+    
+            circle_marker_d066591a509eac7158c22ec79fe5ba80.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cf0aa28b54b2a6713b468bc63c8f9054 = L.circleMarker(
+                [30.425939999999997, -97.7546],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_61bc0af70e3d2cbb685760fe546d0d05 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4bb8396d705cbf70e005086196b8dd3d = $(`<div id="html_4bb8396d705cbf70e005086196b8dd3d" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1896</div>`)[0];
+                popup_61bc0af70e3d2cbb685760fe546d0d05.setContent(html_4bb8396d705cbf70e005086196b8dd3d);
+            
+        
+
+        circle_marker_cf0aa28b54b2a6713b468bc63c8f9054.bindPopup(popup_61bc0af70e3d2cbb685760fe546d0d05)
+        ;
+
+        
+    
+    
+            circle_marker_cf0aa28b54b2a6713b468bc63c8f9054.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1b278ab4f23bd58c4fec9959eb910167 = L.circleMarker(
+                [32.78798, -96.796566],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_f45001709be449ac6d9f77c620ed17d6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4f444276b5de0f49e47745f274565e80 = $(`<div id="html_4f444276b5de0f49e47745f274565e80" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1897</div>`)[0];
+                popup_f45001709be449ac6d9f77c620ed17d6.setContent(html_4f444276b5de0f49e47745f274565e80);
+            
+        
+
+        circle_marker_1b278ab4f23bd58c4fec9959eb910167.bindPopup(popup_f45001709be449ac6d9f77c620ed17d6)
+        ;
+
+        
+    
+    
+            circle_marker_1b278ab4f23bd58c4fec9959eb910167.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ad84d19eaf0574e5d8785938e3fc6e81 = L.circleMarker(
+                [32.78653, -96.96840099999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_6bd3e6cfa8b965c50682ec429cf98928 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_05e3197690a09e0aafc24f78e9bf7349 = $(`<div id="html_05e3197690a09e0aafc24f78e9bf7349" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1898</div>`)[0];
+                popup_6bd3e6cfa8b965c50682ec429cf98928.setContent(html_05e3197690a09e0aafc24f78e9bf7349);
+            
+        
+
+        circle_marker_ad84d19eaf0574e5d8785938e3fc6e81.bindPopup(popup_6bd3e6cfa8b965c50682ec429cf98928)
+        ;
+
+        
+    
+    
+            circle_marker_ad84d19eaf0574e5d8785938e3fc6e81.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_09cd6912ff55bc44e4c9d22d0d9113c7 = L.circleMarker(
+                [32.947765, -96.82415],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_9b723a7fb43e2087fc8d1686e0f1cc70 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ddef42b4fd65ccba66b32d22a88afa64 = $(`<div id="html_ddef42b4fd65ccba66b32d22a88afa64" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1899</div>`)[0];
+                popup_9b723a7fb43e2087fc8d1686e0f1cc70.setContent(html_ddef42b4fd65ccba66b32d22a88afa64);
+            
+        
+
+        circle_marker_09cd6912ff55bc44e4c9d22d0d9113c7.bindPopup(popup_9b723a7fb43e2087fc8d1686e0f1cc70)
+        ;
+
+        
+    
+    
+            circle_marker_09cd6912ff55bc44e4c9d22d0d9113c7.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_824ed135aa9bd91ce8f606f6860dc73e = L.circleMarker(
+                [32.89331700000001, -96.805242],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_3fc10ea1ea567035886f196865de38b3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_210ee36dc93109d0684def28bf40f921 = $(`<div id="html_210ee36dc93109d0684def28bf40f921" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1900</div>`)[0];
+                popup_3fc10ea1ea567035886f196865de38b3.setContent(html_210ee36dc93109d0684def28bf40f921);
+            
+        
+
+        circle_marker_824ed135aa9bd91ce8f606f6860dc73e.bindPopup(popup_3fc10ea1ea567035886f196865de38b3)
+        ;
+
+        
+    
+    
+            circle_marker_824ed135aa9bd91ce8f606f6860dc73e.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4b997e99773f08544534dda6c6a1178a = L.circleMarker(
+                [32.833605999999996, -96.70355799999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_20f9d6aef825a0f749e5209427e2b9d5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e35c85fe155aa1493cba3c9b1ea3bf47 = $(`<div id="html_e35c85fe155aa1493cba3c9b1ea3bf47" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1901</div>`)[0];
+                popup_20f9d6aef825a0f749e5209427e2b9d5.setContent(html_e35c85fe155aa1493cba3c9b1ea3bf47);
+            
+        
+
+        circle_marker_4b997e99773f08544534dda6c6a1178a.bindPopup(popup_20f9d6aef825a0f749e5209427e2b9d5)
+        ;
+
+        
+    
+    
+            circle_marker_4b997e99773f08544534dda6c6a1178a.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f56fffd390a1611d0345b4d93f642889 = L.circleMarker(
+                [32.881642, -96.879766],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_d1106697cf8f93b88b097008e5325ad7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5cdc2798bfaf46acdef29e6f99c489ed = $(`<div id="html_5cdc2798bfaf46acdef29e6f99c489ed" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1902</div>`)[0];
+                popup_d1106697cf8f93b88b097008e5325ad7.setContent(html_5cdc2798bfaf46acdef29e6f99c489ed);
+            
+        
+
+        circle_marker_f56fffd390a1611d0345b4d93f642889.bindPopup(popup_d1106697cf8f93b88b097008e5325ad7)
+        ;
+
+        
+    
+    
+            circle_marker_f56fffd390a1611d0345b4d93f642889.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1cf3237e11b467a5882fe637b8868d9a = L.circleMarker(
+                [32.922203, -96.770294],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_2fc9d6a48f68cc16de49371a414e4ee6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0b8504f8a9a5748148308ce0f47ed525 = $(`<div id="html_0b8504f8a9a5748148308ce0f47ed525" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1903</div>`)[0];
+                popup_2fc9d6a48f68cc16de49371a414e4ee6.setContent(html_0b8504f8a9a5748148308ce0f47ed525);
+            
+        
+
+        circle_marker_1cf3237e11b467a5882fe637b8868d9a.bindPopup(popup_2fc9d6a48f68cc16de49371a414e4ee6)
+        ;
+
+        
+    
+    
+            circle_marker_1cf3237e11b467a5882fe637b8868d9a.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_94459d11b55592e700363bcd64c84d8f = L.circleMarker(
+                [32.922489999999996, -96.77271999999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_4274785d52f48833ac99fef976b82f99 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_94bab01ab1c1211240c7870808da3bba = $(`<div id="html_94bab01ab1c1211240c7870808da3bba" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1904</div>`)[0];
+                popup_4274785d52f48833ac99fef976b82f99.setContent(html_94bab01ab1c1211240c7870808da3bba);
+            
+        
+
+        circle_marker_94459d11b55592e700363bcd64c84d8f.bindPopup(popup_4274785d52f48833ac99fef976b82f99)
+        ;
+
+        
+    
+    
+            circle_marker_94459d11b55592e700363bcd64c84d8f.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0e076e206f4858ac14bd78463bbe9729 = L.circleMarker(
+                [32.861441, -96.768076],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_32e1e56b059bc7bc2c493149fe4923a4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e5f1d2695fa34bdc8c0e902dfeaba394 = $(`<div id="html_e5f1d2695fa34bdc8c0e902dfeaba394" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1905</div>`)[0];
+                popup_32e1e56b059bc7bc2c493149fe4923a4.setContent(html_e5f1d2695fa34bdc8c0e902dfeaba394);
+            
+        
+
+        circle_marker_0e076e206f4858ac14bd78463bbe9729.bindPopup(popup_32e1e56b059bc7bc2c493149fe4923a4)
+        ;
+
+        
+    
+    
+            circle_marker_0e076e206f4858ac14bd78463bbe9729.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1791eed44b5eb60c786c47b7ef627aba = L.circleMarker(
+                [32.877724, -96.618972],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_f7c9c352f051277317327f402a88d6db = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_382e453e39b24cb77efe28046db03a72 = $(`<div id="html_382e453e39b24cb77efe28046db03a72" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1906</div>`)[0];
+                popup_f7c9c352f051277317327f402a88d6db.setContent(html_382e453e39b24cb77efe28046db03a72);
+            
+        
+
+        circle_marker_1791eed44b5eb60c786c47b7ef627aba.bindPopup(popup_f7c9c352f051277317327f402a88d6db)
+        ;
+
+        
+    
+    
+            circle_marker_1791eed44b5eb60c786c47b7ef627aba.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b59f12a66e8724afa554084ec0a63d26 = L.circleMarker(
+                [32.85925699999999, -96.932879],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_034d62177deba10aacc35c2186f4fb65 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0d74c811bc4b79cd92ff413c47bdc088 = $(`<div id="html_0d74c811bc4b79cd92ff413c47bdc088" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1907</div>`)[0];
+                popup_034d62177deba10aacc35c2186f4fb65.setContent(html_0d74c811bc4b79cd92ff413c47bdc088);
+            
+        
+
+        circle_marker_b59f12a66e8724afa554084ec0a63d26.bindPopup(popup_034d62177deba10aacc35c2186f4fb65)
+        ;
+
+        
+    
+    
+            circle_marker_b59f12a66e8724afa554084ec0a63d26.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fb4f6396e8b2a6f7bfb0f768608e37bf = L.circleMarker(
+                [32.814074, -96.945217],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_2f26135117d464fda72fa90b1dee3361 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c6f50f7646ee249b1d5b9b891139aa68 = $(`<div id="html_c6f50f7646ee249b1d5b9b891139aa68" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1908</div>`)[0];
+                popup_2f26135117d464fda72fa90b1dee3361.setContent(html_c6f50f7646ee249b1d5b9b891139aa68);
+            
+        
+
+        circle_marker_fb4f6396e8b2a6f7bfb0f768608e37bf.bindPopup(popup_2f26135117d464fda72fa90b1dee3361)
+        ;
+
+        
+    
+    
+            circle_marker_fb4f6396e8b2a6f7bfb0f768608e37bf.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3dd2698d69e76d079a0bdfcf824a8d60 = L.circleMarker(
+                [32.846373, -96.78749499999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_8d8b30e6b676d460c907b325cda6abef = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2422128c0d2a0d9a127edd639474bd0b = $(`<div id="html_2422128c0d2a0d9a127edd639474bd0b" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1909</div>`)[0];
+                popup_8d8b30e6b676d460c907b325cda6abef.setContent(html_2422128c0d2a0d9a127edd639474bd0b);
+            
+        
+
+        circle_marker_3dd2698d69e76d079a0bdfcf824a8d60.bindPopup(popup_8d8b30e6b676d460c907b325cda6abef)
+        ;
+
+        
+    
+    
+            circle_marker_3dd2698d69e76d079a0bdfcf824a8d60.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0d6d868eb8f7b759e78b460ba225b835 = L.circleMarker(
+                [32.721533, -96.830214],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_55675a0cf41fa5816233fd83060c6b8f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_55b2de25b2082012827c09e5f1b9ec43 = $(`<div id="html_55b2de25b2082012827c09e5f1b9ec43" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1910</div>`)[0];
+                popup_55675a0cf41fa5816233fd83060c6b8f.setContent(html_55b2de25b2082012827c09e5f1b9ec43);
+            
+        
+
+        circle_marker_0d6d868eb8f7b759e78b460ba225b835.bindPopup(popup_55675a0cf41fa5816233fd83060c6b8f)
+        ;
+
+        
+    
+    
+            circle_marker_0d6d868eb8f7b759e78b460ba225b835.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_78627dabcb26f70b6dd5b8d34db329b5 = L.circleMarker(
+                [33.019819999999996, -96.79581],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_669e5e760abfeafe10c37b656068ca54 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b57f8282e9bfb91f5f86b7173d2b76eb = $(`<div id="html_b57f8282e9bfb91f5f86b7173d2b76eb" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1914</div>`)[0];
+                popup_669e5e760abfeafe10c37b656068ca54.setContent(html_b57f8282e9bfb91f5f86b7173d2b76eb);
+            
+        
+
+        circle_marker_78627dabcb26f70b6dd5b8d34db329b5.bindPopup(popup_669e5e760abfeafe10c37b656068ca54)
+        ;
+
+        
+    
+    
+            circle_marker_78627dabcb26f70b6dd5b8d34db329b5.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2f803bb8af46b1589ca316da93517c0e = L.circleMarker(
+                [32.835145, -96.675375],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_71f1a2bd148dcfbffbccd226a6bf4645 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_600de1e3d198b48eda749b59fd4eea40 = $(`<div id="html_600de1e3d198b48eda749b59fd4eea40" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1915</div>`)[0];
+                popup_71f1a2bd148dcfbffbccd226a6bf4645.setContent(html_600de1e3d198b48eda749b59fd4eea40);
+            
+        
+
+        circle_marker_2f803bb8af46b1589ca316da93517c0e.bindPopup(popup_71f1a2bd148dcfbffbccd226a6bf4645)
+        ;
+
+        
+    
+    
+            circle_marker_2f803bb8af46b1589ca316da93517c0e.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e35a6fdb62262ff0052beefa8e188b75 = L.circleMarker(
+                [32.80979299999999, -96.8491],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_92220080912302d3fd89096ba5ec0393 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d3085f747a5b4c060c68542b09d44b78 = $(`<div id="html_d3085f747a5b4c060c68542b09d44b78" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1916</div>`)[0];
+                popup_92220080912302d3fd89096ba5ec0393.setContent(html_d3085f747a5b4c060c68542b09d44b78);
+            
+        
+
+        circle_marker_e35a6fdb62262ff0052beefa8e188b75.bindPopup(popup_92220080912302d3fd89096ba5ec0393)
+        ;
+
+        
+    
+    
+            circle_marker_e35a6fdb62262ff0052beefa8e188b75.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0270091d9cca53ed77bc9ec672c81e7e = L.circleMarker(
+                [32.926975, -96.804243],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_4e46da3e109edbe32225287bd671505d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d0ab6708ed152e7860e34b42c8af8634 = $(`<div id="html_d0ab6708ed152e7860e34b42c8af8634" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1917</div>`)[0];
+                popup_4e46da3e109edbe32225287bd671505d.setContent(html_d0ab6708ed152e7860e34b42c8af8634);
+            
+        
+
+        circle_marker_0270091d9cca53ed77bc9ec672c81e7e.bindPopup(popup_4e46da3e109edbe32225287bd671505d)
+        ;
+
+        
+    
+    
+            circle_marker_0270091d9cca53ed77bc9ec672c81e7e.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8fb8327ebe005cbb68abf064cb08c6f1 = L.circleMarker(
+                [32.92191399999999, -96.88217],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_29d32254270c85e9458c49f145406485 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6a299adcea93654915acc365bb7873f0 = $(`<div id="html_6a299adcea93654915acc365bb7873f0" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1918</div>`)[0];
+                popup_29d32254270c85e9458c49f145406485.setContent(html_6a299adcea93654915acc365bb7873f0);
+            
+        
+
+        circle_marker_8fb8327ebe005cbb68abf064cb08c6f1.bindPopup(popup_29d32254270c85e9458c49f145406485)
+        ;
+
+        
+    
+    
+            circle_marker_8fb8327ebe005cbb68abf064cb08c6f1.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0dd6076ae18ec9ad3fcb4cb80fede1d9 = L.circleMarker(
+                [32.92191399999999, -96.88217],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_ec7dae2ad39e6de27eb9f6c7f0f1df5a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_da85c0bb9fdf6035b434ea1a6fe17a1e = $(`<div id="html_da85c0bb9fdf6035b434ea1a6fe17a1e" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1919</div>`)[0];
+                popup_ec7dae2ad39e6de27eb9f6c7f0f1df5a.setContent(html_da85c0bb9fdf6035b434ea1a6fe17a1e);
+            
+        
+
+        circle_marker_0dd6076ae18ec9ad3fcb4cb80fede1d9.bindPopup(popup_ec7dae2ad39e6de27eb9f6c7f0f1df5a)
+        ;
+
+        
+    
+    
+            circle_marker_0dd6076ae18ec9ad3fcb4cb80fede1d9.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f70c7b3419da166e62249f3dea2eb4b1 = L.circleMarker(
+                [32.93151999999999, -96.68182999999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_1dda994459c3ef3aedba6e18da13240b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dbf6b03b079480475967bb449e626f0e = $(`<div id="html_dbf6b03b079480475967bb449e626f0e" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1920</div>`)[0];
+                popup_1dda994459c3ef3aedba6e18da13240b.setContent(html_dbf6b03b079480475967bb449e626f0e);
+            
+        
+
+        circle_marker_f70c7b3419da166e62249f3dea2eb4b1.bindPopup(popup_1dda994459c3ef3aedba6e18da13240b)
+        ;
+
+        
+    
+    
+            circle_marker_f70c7b3419da166e62249f3dea2eb4b1.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_57f082441a1e77717e90f4b82104c1b0 = L.circleMarker(
+                [32.746365, -96.99547899999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_6e737ea05d77b5367c2d017f7632fd42 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_aefeef912506bae4def7fdf0c0b80761 = $(`<div id="html_aefeef912506bae4def7fdf0c0b80761" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1921</div>`)[0];
+                popup_6e737ea05d77b5367c2d017f7632fd42.setContent(html_aefeef912506bae4def7fdf0c0b80761);
+            
+        
+
+        circle_marker_57f082441a1e77717e90f4b82104c1b0.bindPopup(popup_6e737ea05d77b5367c2d017f7632fd42)
+        ;
+
+        
+    
+    
+            circle_marker_57f082441a1e77717e90f4b82104c1b0.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8aa760adff7282a2602b8c67a714bcec = L.circleMarker(
+                [32.951558999999996, -96.73303999999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_44db9a971526fc7eb5b47e149278b08f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_504193380fd06b4ab908270b9ec0c2d3 = $(`<div id="html_504193380fd06b4ab908270b9ec0c2d3" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1922</div>`)[0];
+                popup_44db9a971526fc7eb5b47e149278b08f.setContent(html_504193380fd06b4ab908270b9ec0c2d3);
+            
+        
+
+        circle_marker_8aa760adff7282a2602b8c67a714bcec.bindPopup(popup_44db9a971526fc7eb5b47e149278b08f)
+        ;
+
+        
+    
+    
+            circle_marker_8aa760adff7282a2602b8c67a714bcec.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0c6f0a5d317ef4f11d577b3dd10a87a6 = L.circleMarker(
+                [32.968668, -96.719634],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_e40769a5a7e09319a49dc7d26fc1652c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7e5c0cdabc9517a6029fe146c9b575a5 = $(`<div id="html_7e5c0cdabc9517a6029fe146c9b575a5" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1923</div>`)[0];
+                popup_e40769a5a7e09319a49dc7d26fc1652c.setContent(html_7e5c0cdabc9517a6029fe146c9b575a5);
+            
+        
+
+        circle_marker_0c6f0a5d317ef4f11d577b3dd10a87a6.bindPopup(popup_e40769a5a7e09319a49dc7d26fc1652c)
+        ;
+
+        
+    
+    
+            circle_marker_0c6f0a5d317ef4f11d577b3dd10a87a6.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0faace889e51cb9b9c8e6a21dbeebe68 = L.circleMarker(
+                [32.953664999999994, -96.73227200000001],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_43c7f82a23f31f380abfc84583250c2e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_170c7bcf242f88e364ff14974d8b324c = $(`<div id="html_170c7bcf242f88e364ff14974d8b324c" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1924</div>`)[0];
+                popup_43c7f82a23f31f380abfc84583250c2e.setContent(html_170c7bcf242f88e364ff14974d8b324c);
+            
+        
+
+        circle_marker_0faace889e51cb9b9c8e6a21dbeebe68.bindPopup(popup_43c7f82a23f31f380abfc84583250c2e)
+        ;
+
+        
+    
+    
+            circle_marker_0faace889e51cb9b9c8e6a21dbeebe68.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5f052783c17b20c9417fa84f1435be52 = L.circleMarker(
+                [32.70612, -97.11574999999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_42fbb915e7e7717f2c36d48679f796ef = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_905e29addd581e0f4857f8f038e65a01 = $(`<div id="html_905e29addd581e0f4857f8f038e65a01" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1925</div>`)[0];
+                popup_42fbb915e7e7717f2c36d48679f796ef.setContent(html_905e29addd581e0f4857f8f038e65a01);
+            
+        
+
+        circle_marker_5f052783c17b20c9417fa84f1435be52.bindPopup(popup_42fbb915e7e7717f2c36d48679f796ef)
+        ;
+
+        
+    
+    
+            circle_marker_5f052783c17b20c9417fa84f1435be52.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bf85dd7ecbf40fa393a8f378e7ec28cc = L.circleMarker(
+                [32.88281, -97.15480499999998],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_a806827076f435f3054f0a9e182f4418 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_41f16bd7a34b6fac33e360d445c65eec = $(`<div id="html_41f16bd7a34b6fac33e360d445c65eec" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1926</div>`)[0];
+                popup_a806827076f435f3054f0a9e182f4418.setContent(html_41f16bd7a34b6fac33e360d445c65eec);
+            
+        
+
+        circle_marker_bf85dd7ecbf40fa393a8f378e7ec28cc.bindPopup(popup_a806827076f435f3054f0a9e182f4418)
+        ;
+
+        
+    
+    
+            circle_marker_bf85dd7ecbf40fa393a8f378e7ec28cc.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d1759b95ee379b76bd73d1bbf3e3dcdd = L.circleMarker(
+                [32.661057, -97.27927699999998],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_2646a428e532d30da143b0936e5a29e5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3270d9338bda0f0e8b66717e742c5eb0 = $(`<div id="html_3270d9338bda0f0e8b66717e742c5eb0" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1927</div>`)[0];
+                popup_2646a428e532d30da143b0936e5a29e5.setContent(html_3270d9338bda0f0e8b66717e742c5eb0);
+            
+        
+
+        circle_marker_d1759b95ee379b76bd73d1bbf3e3dcdd.bindPopup(popup_2646a428e532d30da143b0936e5a29e5)
+        ;
+
+        
+    
+    
+            circle_marker_d1759b95ee379b76bd73d1bbf3e3dcdd.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3a3f3b8773a4144f8f5dadc26c7824b5 = L.circleMarker(
+                [32.756294, -97.331931],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_e8f21de31175258c4e35e69144248198 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a4b29845300a1e69d2edc6a7a511c34c = $(`<div id="html_a4b29845300a1e69d2edc6a7a511c34c" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1928</div>`)[0];
+                popup_e8f21de31175258c4e35e69144248198.setContent(html_a4b29845300a1e69d2edc6a7a511c34c);
+            
+        
+
+        circle_marker_3a3f3b8773a4144f8f5dadc26c7824b5.bindPopup(popup_e8f21de31175258c4e35e69144248198)
+        ;
+
+        
+    
+    
+            circle_marker_3a3f3b8773a4144f8f5dadc26c7824b5.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0e4a208832124b82b2a22af756308171 = L.circleMarker(
+                [32.75874, -97.33051999999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_86aa35978ffa448f76dbe20244a6d455 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9f0cd92c1dd6ebddaaf8916e1bd75854 = $(`<div id="html_9f0cd92c1dd6ebddaaf8916e1bd75854" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1929</div>`)[0];
+                popup_86aa35978ffa448f76dbe20244a6d455.setContent(html_9f0cd92c1dd6ebddaaf8916e1bd75854);
+            
+        
+
+        circle_marker_0e4a208832124b82b2a22af756308171.bindPopup(popup_86aa35978ffa448f76dbe20244a6d455)
+        ;
+
+        
+    
+    
+            circle_marker_0e4a208832124b82b2a22af756308171.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_464d23fa558005ebe8acd5b013466cae = L.circleMarker(
+                [33.04309500000001, -97.01807199999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_17cb8d186edff1547b12dcc4badf5896 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_beabde73f5ba91d54fbd20e810266291 = $(`<div id="html_beabde73f5ba91d54fbd20e810266291" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1930</div>`)[0];
+                popup_17cb8d186edff1547b12dcc4badf5896.setContent(html_beabde73f5ba91d54fbd20e810266291);
+            
+        
+
+        circle_marker_464d23fa558005ebe8acd5b013466cae.bindPopup(popup_17cb8d186edff1547b12dcc4badf5896)
+        ;
+
+        
+    
+    
+            circle_marker_464d23fa558005ebe8acd5b013466cae.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bc5d2a463b7f781c2f533fcccaa7eb0b = L.circleMarker(
+                [29.702133000000003, -98.12496],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_75e729c9633134453e846ad691f838d5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1ab2b612cead3411434a37f984a573b7 = $(`<div id="html_1ab2b612cead3411434a37f984a573b7" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1931</div>`)[0];
+                popup_75e729c9633134453e846ad691f838d5.setContent(html_1ab2b612cead3411434a37f984a573b7);
+            
+        
+
+        circle_marker_bc5d2a463b7f781c2f533fcccaa7eb0b.bindPopup(popup_75e729c9633134453e846ad691f838d5)
+        ;
+
+        
+    
+    
+            circle_marker_bc5d2a463b7f781c2f533fcccaa7eb0b.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fca112a462f9a94a3a7db97191d734d2 = L.circleMarker(
+                [29.70533099999999, -98.132277],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_7eb5daf5ac55c9dab64d8c29295206e2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7450dc11aaa1f851ed488375abfcf04f = $(`<div id="html_7450dc11aaa1f851ed488375abfcf04f" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1932</div>`)[0];
+                popup_7eb5daf5ac55c9dab64d8c29295206e2.setContent(html_7450dc11aaa1f851ed488375abfcf04f);
+            
+        
+
+        circle_marker_fca112a462f9a94a3a7db97191d734d2.bindPopup(popup_7eb5daf5ac55c9dab64d8c29295206e2)
+        ;
+
+        
+    
+    
+            circle_marker_fca112a462f9a94a3a7db97191d734d2.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1825acd4315cf17a8fa1af6085451536 = L.circleMarker(
+                [29.515522, -98.456869],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_eaa6a6b2fdc163a13f91fd5403036cce = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8e34e66e182522d2f0feaaccaebde505 = $(`<div id="html_8e34e66e182522d2f0feaaccaebde505" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1933</div>`)[0];
+                popup_eaa6a6b2fdc163a13f91fd5403036cce.setContent(html_8e34e66e182522d2f0feaaccaebde505);
+            
+        
+
+        circle_marker_1825acd4315cf17a8fa1af6085451536.bindPopup(popup_eaa6a6b2fdc163a13f91fd5403036cce)
+        ;
+
+        
+    
+    
+            circle_marker_1825acd4315cf17a8fa1af6085451536.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_157622594daffafce29986f4a9e2f17e = L.circleMarker(
+                [29.395580999999996, -98.47288],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_de5f74a2abc04c4c56bb1c628ba50ec5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_aebf2aae502a049c4e2f1bb7b4a75464 = $(`<div id="html_aebf2aae502a049c4e2f1bb7b4a75464" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1934</div>`)[0];
+                popup_de5f74a2abc04c4c56bb1c628ba50ec5.setContent(html_aebf2aae502a049c4e2f1bb7b4a75464);
+            
+        
+
+        circle_marker_157622594daffafce29986f4a9e2f17e.bindPopup(popup_de5f74a2abc04c4c56bb1c628ba50ec5)
+        ;
+
+        
+    
+    
+            circle_marker_157622594daffafce29986f4a9e2f17e.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c94d7f2d9f5efb6da98b75add19a9516 = L.circleMarker(
+                [29.396619, -98.47241699999998],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_ef336456741b5ea81a2a02014e3540b8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9d42f28a4c19e0de78e1ec90bf2c77ee = $(`<div id="html_9d42f28a4c19e0de78e1ec90bf2c77ee" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1935</div>`)[0];
+                popup_ef336456741b5ea81a2a02014e3540b8.setContent(html_9d42f28a4c19e0de78e1ec90bf2c77ee);
+            
+        
+
+        circle_marker_c94d7f2d9f5efb6da98b75add19a9516.bindPopup(popup_ef336456741b5ea81a2a02014e3540b8)
+        ;
+
+        
+    
+    
+            circle_marker_c94d7f2d9f5efb6da98b75add19a9516.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d1320be2e67bdb7efa406e7f5a4dd74b = L.circleMarker(
+                [29.50772999999999, -98.566823],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_e4ddcb5812bfb6b58e9239317bbad727 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ff53b2e256467f75b6a81d9b0cfca119 = $(`<div id="html_ff53b2e256467f75b6a81d9b0cfca119" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1936</div>`)[0];
+                popup_e4ddcb5812bfb6b58e9239317bbad727.setContent(html_ff53b2e256467f75b6a81d9b0cfca119);
+            
+        
+
+        circle_marker_d1320be2e67bdb7efa406e7f5a4dd74b.bindPopup(popup_e4ddcb5812bfb6b58e9239317bbad727)
+        ;
+
+        
+    
+    
+            circle_marker_d1320be2e67bdb7efa406e7f5a4dd74b.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0ca4ddc1b29b34ee440e7e46e4ff7025 = L.circleMarker(
+                [31.759959, -106.48540699999998],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_164e83ea23d3e60055049a96a6ce4501 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1ffb360c883440a4d6015e98d029446f = $(`<div id="html_1ffb360c883440a4d6015e98d029446f" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1937</div>`)[0];
+                popup_164e83ea23d3e60055049a96a6ce4501.setContent(html_1ffb360c883440a4d6015e98d029446f);
+            
+        
+
+        circle_marker_0ca4ddc1b29b34ee440e7e46e4ff7025.bindPopup(popup_164e83ea23d3e60055049a96a6ce4501)
+        ;
+
+        
+    
+    
+            circle_marker_0ca4ddc1b29b34ee440e7e46e4ff7025.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7375d15a3319375f9b18f2b9eb6f2f55 = L.circleMarker(
+                [31.782355999999996, -106.46295599999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_4ea70faa618ba28b69f1c7fe211af225 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6181d40fcfac1dea9b8440706f0ffb99 = $(`<div id="html_6181d40fcfac1dea9b8440706f0ffb99" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1939</div>`)[0];
+                popup_4ea70faa618ba28b69f1c7fe211af225.setContent(html_6181d40fcfac1dea9b8440706f0ffb99);
+            
+        
+
+        circle_marker_7375d15a3319375f9b18f2b9eb6f2f55.bindPopup(popup_4ea70faa618ba28b69f1c7fe211af225)
+        ;
+
+        
+    
+    
+            circle_marker_7375d15a3319375f9b18f2b9eb6f2f55.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_be392cae07107fc82133613bdd32da74 = L.circleMarker(
+                [31.878138, -106.42021399999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_4321e5e5d3a7af69e666b18c9dc03a40 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_28ac4fda47d0394f93ce86440f14d3fe = $(`<div id="html_28ac4fda47d0394f93ce86440f14d3fe" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1940</div>`)[0];
+                popup_4321e5e5d3a7af69e666b18c9dc03a40.setContent(html_28ac4fda47d0394f93ce86440f14d3fe);
+            
+        
+
+        circle_marker_be392cae07107fc82133613bdd32da74.bindPopup(popup_4321e5e5d3a7af69e666b18c9dc03a40)
+        ;
+
+        
+    
+    
+            circle_marker_be392cae07107fc82133613bdd32da74.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8e9315dc744a68ace5eed0004962a6a4 = L.circleMarker(
+                [31.754813000000002, -106.319441],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_681341bf7224fc51dba0fee3a51d3263 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2061d48bf0405606e578a8ced04ef738 = $(`<div id="html_2061d48bf0405606e578a8ced04ef738" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1941</div>`)[0];
+                popup_681341bf7224fc51dba0fee3a51d3263.setContent(html_2061d48bf0405606e578a8ced04ef738);
+            
+        
+
+        circle_marker_8e9315dc744a68ace5eed0004962a6a4.bindPopup(popup_681341bf7224fc51dba0fee3a51d3263)
+        ;
+
+        
+    
+    
+            circle_marker_8e9315dc744a68ace5eed0004962a6a4.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_70eb885e4ad1630315652b26c5387dbf = L.circleMarker(
+                [31.839254999999998, -106.566127],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_b06c93d7fb99c3eecea8275651d746c6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2d2e5232b60ad4acbc089665532a1f26 = $(`<div id="html_2d2e5232b60ad4acbc089665532a1f26" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1942</div>`)[0];
+                popup_b06c93d7fb99c3eecea8275651d746c6.setContent(html_2d2e5232b60ad4acbc089665532a1f26);
+            
+        
+
+        circle_marker_70eb885e4ad1630315652b26c5387dbf.bindPopup(popup_b06c93d7fb99c3eecea8275651d746c6)
+        ;
+
+        
+    
+    
+            circle_marker_70eb885e4ad1630315652b26c5387dbf.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cae5ccc0aab3d8265d0f0cf97a71b083 = L.circleMarker(
+                [31.830239999999993, -106.52666],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_05da6fe775f6e1f0e1664a349d93b949 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f937b3b1a874d75fcebf441b3989aa2d = $(`<div id="html_f937b3b1a874d75fcebf441b3989aa2d" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1943</div>`)[0];
+                popup_05da6fe775f6e1f0e1664a349d93b949.setContent(html_f937b3b1a874d75fcebf441b3989aa2d);
+            
+        
+
+        circle_marker_cae5ccc0aab3d8265d0f0cf97a71b083.bindPopup(popup_05da6fe775f6e1f0e1664a349d93b949)
+        ;
+
+        
+    
+    
+            circle_marker_cae5ccc0aab3d8265d0f0cf97a71b083.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_00af6598ff110b12385b3770f12af882 = L.circleMarker(
+                [26.254300000000004, -98.221922],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_c502712701aff2042668d4721fe77091 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_32ec88b9e0c2a9d9bb861296a72a1f12 = $(`<div id="html_32ec88b9e0c2a9d9bb861296a72a1f12" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1944</div>`)[0];
+                popup_c502712701aff2042668d4721fe77091.setContent(html_32ec88b9e0c2a9d9bb861296a72a1f12);
+            
+        
+
+        circle_marker_00af6598ff110b12385b3770f12af882.bindPopup(popup_c502712701aff2042668d4721fe77091)
+        ;
+
+        
+    
+    
+            circle_marker_00af6598ff110b12385b3770f12af882.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5b9b1920a0c7ec50e79cb6dc8afcc4a4 = L.circleMarker(
+                [32.79074, -96.8009],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_63937e8872a9acaaaf652a0cd97dcfd2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f187d90f3b8476d6621351dd13575248 = $(`<div id="html_f187d90f3b8476d6621351dd13575248" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1945</div>`)[0];
+                popup_63937e8872a9acaaaf652a0cd97dcfd2.setContent(html_f187d90f3b8476d6621351dd13575248);
+            
+        
+
+        circle_marker_5b9b1920a0c7ec50e79cb6dc8afcc4a4.bindPopup(popup_63937e8872a9acaaaf652a0cd97dcfd2)
+        ;
+
+        
+    
+    
+            circle_marker_5b9b1920a0c7ec50e79cb6dc8afcc4a4.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b09a3185d5776ebbac462cf37a26710d = L.circleMarker(
+                [32.667739, -97.13455399999998],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_2596624b6bfb23f607425c96ce795f27 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_06482ed290957fc3bc53eeb10092fa1f = $(`<div id="html_06482ed290957fc3bc53eeb10092fa1f" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1946</div>`)[0];
+                popup_2596624b6bfb23f607425c96ce795f27.setContent(html_06482ed290957fc3bc53eeb10092fa1f);
+            
+        
+
+        circle_marker_b09a3185d5776ebbac462cf37a26710d.bindPopup(popup_2596624b6bfb23f607425c96ce795f27)
+        ;
+
+        
+    
+    
+            circle_marker_b09a3185d5776ebbac462cf37a26710d.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2f1fa9b95131670315bae46810902501 = L.circleMarker(
+                [29.72106, -95.37868399999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_11b90ccc2f406d4ac79676350159fc35 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7dbf4c82d2400c09eff05122732aa52f = $(`<div id="html_7dbf4c82d2400c09eff05122732aa52f" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1947</div>`)[0];
+                popup_11b90ccc2f406d4ac79676350159fc35.setContent(html_7dbf4c82d2400c09eff05122732aa52f);
+            
+        
+
+        circle_marker_2f1fa9b95131670315bae46810902501.bindPopup(popup_11b90ccc2f406d4ac79676350159fc35)
+        ;
+
+        
+    
+    
+            circle_marker_2f1fa9b95131670315bae46810902501.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f276a5ffecaf640edee31bab801bef30 = L.circleMarker(
+                [29.645861999999994, -95.46265700000001],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_fe638e585272b45141b8111202cf1127 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_905bb3a8e0b9591fda9eeab7bd22b15b = $(`<div id="html_905bb3a8e0b9591fda9eeab7bd22b15b" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1948</div>`)[0];
+                popup_fe638e585272b45141b8111202cf1127.setContent(html_905bb3a8e0b9591fda9eeab7bd22b15b);
+            
+        
+
+        circle_marker_f276a5ffecaf640edee31bab801bef30.bindPopup(popup_fe638e585272b45141b8111202cf1127)
+        ;
+
+        
+    
+    
+            circle_marker_f276a5ffecaf640edee31bab801bef30.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b08a7458acad1f0632a8cfbd517a6d65 = L.circleMarker(
+                [29.760414999999988, -95.364102],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_4b5e793455525bd4d732829e9f7edd65 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0c03480f5cb3f6d104c0180533710a12 = $(`<div id="html_0c03480f5cb3f6d104c0180533710a12" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1949</div>`)[0];
+                popup_4b5e793455525bd4d732829e9f7edd65.setContent(html_0c03480f5cb3f6d104c0180533710a12);
+            
+        
+
+        circle_marker_b08a7458acad1f0632a8cfbd517a6d65.bindPopup(popup_4b5e793455525bd4d732829e9f7edd65)
+        ;
+
+        
+    
+    
+            circle_marker_b08a7458acad1f0632a8cfbd517a6d65.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_aeca0039decfc58c9b85c15b2b713dcd = L.circleMarker(
+                [31.768306000000003, -106.297543],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_e9ce6d21c761bd32d404e6ceab508e91 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a31fb1aa9376517c644468b46c73ad38 = $(`<div id="html_a31fb1aa9376517c644468b46c73ad38" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1950</div>`)[0];
+                popup_e9ce6d21c761bd32d404e6ceab508e91.setContent(html_a31fb1aa9376517c644468b46c73ad38);
+            
+        
+
+        circle_marker_aeca0039decfc58c9b85c15b2b713dcd.bindPopup(popup_e9ce6d21c761bd32d404e6ceab508e91)
+        ;
+
+        
+    
+    
+            circle_marker_aeca0039decfc58c9b85c15b2b713dcd.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f2b5f7959b5d187f4f4687b72d44e950 = L.circleMarker(
+                [32.694301, -96.79371],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_38a210c5300f1a4bba4dab041cdab070 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f2f4e3f34c007dd20a18b621ed6df944 = $(`<div id="html_f2f4e3f34c007dd20a18b621ed6df944" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1951</div>`)[0];
+                popup_38a210c5300f1a4bba4dab041cdab070.setContent(html_f2f4e3f34c007dd20a18b621ed6df944);
+            
+        
+
+        circle_marker_f2b5f7959b5d187f4f4687b72d44e950.bindPopup(popup_38a210c5300f1a4bba4dab041cdab070)
+        ;
+
+        
+    
+    
+            circle_marker_f2b5f7959b5d187f4f4687b72d44e950.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_746f36f9b92e7940f6a37c77bbc8fca4 = L.circleMarker(
+                [30.337473999999993, -97.69504299999998],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_bc91514082211a3d5c550bd0bd66b7e9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_845fccd646e04f9566f13a65a4285e47 = $(`<div id="html_845fccd646e04f9566f13a65a4285e47" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1952</div>`)[0];
+                popup_bc91514082211a3d5c550bd0bd66b7e9.setContent(html_845fccd646e04f9566f13a65a4285e47);
+            
+        
+
+        circle_marker_746f36f9b92e7940f6a37c77bbc8fca4.bindPopup(popup_bc91514082211a3d5c550bd0bd66b7e9)
+        ;
+
+        
+    
+    
+            circle_marker_746f36f9b92e7940f6a37c77bbc8fca4.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_359850148f53678fa08d10a36b94921b = L.circleMarker(
+                [30.044589999999996, -95.181918],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_6f3f189011f5407655b04f50ffb5f2c4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f41e07d53cd9a62013b22dac4a70174d = $(`<div id="html_f41e07d53cd9a62013b22dac4a70174d" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1953</div>`)[0];
+                popup_6f3f189011f5407655b04f50ffb5f2c4.setContent(html_f41e07d53cd9a62013b22dac4a70174d);
+            
+        
+
+        circle_marker_359850148f53678fa08d10a36b94921b.bindPopup(popup_6f3f189011f5407655b04f50ffb5f2c4)
+        ;
+
+        
+    
+    
+            circle_marker_359850148f53678fa08d10a36b94921b.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dadcaea5e338ea80bff78c3539beedac = L.circleMarker(
+                [30.222881, -97.83629199999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_ca8035d6bde9bc83a18d6de1a386ac92 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bea27f2c38f067842d2769654dbb81d3 = $(`<div id="html_bea27f2c38f067842d2769654dbb81d3" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1954</div>`)[0];
+                popup_ca8035d6bde9bc83a18d6de1a386ac92.setContent(html_bea27f2c38f067842d2769654dbb81d3);
+            
+        
+
+        circle_marker_dadcaea5e338ea80bff78c3539beedac.bindPopup(popup_ca8035d6bde9bc83a18d6de1a386ac92)
+        ;
+
+        
+    
+    
+            circle_marker_dadcaea5e338ea80bff78c3539beedac.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_851ee524d5ee9afb8ab02f1b8d7aecdc = L.circleMarker(
+                [33.044755, -96.828732],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_75d4a22c4b569840c11693249473f47e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9f1c8ba68a093056ff09361c271dbf7e = $(`<div id="html_9f1c8ba68a093056ff09361c271dbf7e" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1955</div>`)[0];
+                popup_75d4a22c4b569840c11693249473f47e.setContent(html_9f1c8ba68a093056ff09361c271dbf7e);
+            
+        
+
+        circle_marker_851ee524d5ee9afb8ab02f1b8d7aecdc.bindPopup(popup_75d4a22c4b569840c11693249473f47e)
+        ;
+
+        
+    
+    
+            circle_marker_851ee524d5ee9afb8ab02f1b8d7aecdc.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d24ce15b9c706ff7f8dc1896a2eb5fc4 = L.circleMarker(
+                [30.515429, -97.689394],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_708509298e8b285b94f51d3e0a77603d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6a2ad39618c4eaaed0fae8dd4d6a5b20 = $(`<div id="html_6a2ad39618c4eaaed0fae8dd4d6a5b20" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1956</div>`)[0];
+                popup_708509298e8b285b94f51d3e0a77603d.setContent(html_6a2ad39618c4eaaed0fae8dd4d6a5b20);
+            
+        
+
+        circle_marker_d24ce15b9c706ff7f8dc1896a2eb5fc4.bindPopup(popup_708509298e8b285b94f51d3e0a77603d)
+        ;
+
+        
+    
+    
+            circle_marker_d24ce15b9c706ff7f8dc1896a2eb5fc4.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_67782d9526c6ad451bbb81e125c4123a = L.circleMarker(
+                [33.07131999999999, -96.77318],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_31ecea57f1ac332317650d9044b3d8a0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7dd12ad2d1ca4017bf0508d23c9edd0f = $(`<div id="html_7dd12ad2d1ca4017bf0508d23c9edd0f" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1957</div>`)[0];
+                popup_31ecea57f1ac332317650d9044b3d8a0.setContent(html_7dd12ad2d1ca4017bf0508d23c9edd0f);
+            
+        
+
+        circle_marker_67782d9526c6ad451bbb81e125c4123a.bindPopup(popup_31ecea57f1ac332317650d9044b3d8a0)
+        ;
+
+        
+    
+    
+            circle_marker_67782d9526c6ad451bbb81e125c4123a.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_05641deccc94e35fba64b3731521ac68 = L.circleMarker(
+                [33.01317999999999, -97.06745599999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_3d32dd316a9ef78ee1eea00143559719 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_431ca02225aff7de2515dda7d464b2a8 = $(`<div id="html_431ca02225aff7de2515dda7d464b2a8" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1958</div>`)[0];
+                popup_3d32dd316a9ef78ee1eea00143559719.setContent(html_431ca02225aff7de2515dda7d464b2a8);
+            
+        
+
+        circle_marker_05641deccc94e35fba64b3731521ac68.bindPopup(popup_3d32dd316a9ef78ee1eea00143559719)
+        ;
+
+        
+    
+    
+            circle_marker_05641deccc94e35fba64b3731521ac68.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1c1f5d34b789b01e8bb7cbf1298a36b5 = L.circleMarker(
+                [29.739109000000003, -95.46359999999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_1201224dd5db2234238bd65f001db87b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7492c9f2d2787e7f5aad1fd2e53ac502 = $(`<div id="html_7492c9f2d2787e7f5aad1fd2e53ac502" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1960</div>`)[0];
+                popup_1201224dd5db2234238bd65f001db87b.setContent(html_7492c9f2d2787e7f5aad1fd2e53ac502);
+            
+        
+
+        circle_marker_1c1f5d34b789b01e8bb7cbf1298a36b5.bindPopup(popup_1201224dd5db2234238bd65f001db87b)
+        ;
+
+        
+    
+    
+            circle_marker_1c1f5d34b789b01e8bb7cbf1298a36b5.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8fa1f7715049edf2ef30114980cbebe8 = L.circleMarker(
+                [29.704275, -95.55188199999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_78f3d2d715650334a5c693a434ab9fa7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3d6a5c5a36f90098a450aea9e3b5017a = $(`<div id="html_3d6a5c5a36f90098a450aea9e3b5017a" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1961</div>`)[0];
+                popup_78f3d2d715650334a5c693a434ab9fa7.setContent(html_3d6a5c5a36f90098a450aea9e3b5017a);
+            
+        
+
+        circle_marker_8fa1f7715049edf2ef30114980cbebe8.bindPopup(popup_78f3d2d715650334a5c693a434ab9fa7)
+        ;
+
+        
+    
+    
+            circle_marker_8fa1f7715049edf2ef30114980cbebe8.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f2c5eddbb829147ba715e668bbb5402f = L.circleMarker(
+                [32.941435, -97.12351799999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_2e088d0d1c8566bb69a66a329b6cea43 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5511c54351fc7634828faac962a10637 = $(`<div id="html_5511c54351fc7634828faac962a10637" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1962</div>`)[0];
+                popup_2e088d0d1c8566bb69a66a329b6cea43.setContent(html_5511c54351fc7634828faac962a10637);
+            
+        
+
+        circle_marker_f2c5eddbb829147ba715e668bbb5402f.bindPopup(popup_2e088d0d1c8566bb69a66a329b6cea43)
+        ;
+
+        
+    
+    
+            circle_marker_f2c5eddbb829147ba715e668bbb5402f.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_84b6ae531f969dd6fa1dade74690aaae = L.circleMarker(
+                [30.520979, -97.82928199999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_6ccbdea2d7f80467a6a80b7a754b4ba4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2ad1ef26c1c7474f90677c4c88f30a62 = $(`<div id="html_2ad1ef26c1c7474f90677c4c88f30a62" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1963</div>`)[0];
+                popup_6ccbdea2d7f80467a6a80b7a754b4ba4.setContent(html_2ad1ef26c1c7474f90677c4c88f30a62);
+            
+        
+
+        circle_marker_84b6ae531f969dd6fa1dade74690aaae.bindPopup(popup_6ccbdea2d7f80467a6a80b7a754b4ba4)
+        ;
+
+        
+    
+    
+            circle_marker_84b6ae531f969dd6fa1dade74690aaae.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ea5d2a26a50d80633d448838fc393e55 = L.circleMarker(
+                [29.729014000000003, -95.42849999999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_ba50ad62da4f5bd69bab947d40fb7d8f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2e9819d2a07802fba8d3992cc320f985 = $(`<div id="html_2e9819d2a07802fba8d3992cc320f985" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1964</div>`)[0];
+                popup_ba50ad62da4f5bd69bab947d40fb7d8f.setContent(html_2e9819d2a07802fba8d3992cc320f985);
+            
+        
+
+        circle_marker_ea5d2a26a50d80633d448838fc393e55.bindPopup(popup_ba50ad62da4f5bd69bab947d40fb7d8f)
+        ;
+
+        
+    
+    
+            circle_marker_ea5d2a26a50d80633d448838fc393e55.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b3774be9dd55f0b1b4371638761edfe1 = L.circleMarker(
+                [30.208879, -95.52592899999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_a4859b651d9557b4bee5de8503c0fc76 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_69a350769c237dd8024daafdbe2875f1 = $(`<div id="html_69a350769c237dd8024daafdbe2875f1" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1965</div>`)[0];
+                popup_a4859b651d9557b4bee5de8503c0fc76.setContent(html_69a350769c237dd8024daafdbe2875f1);
+            
+        
+
+        circle_marker_b3774be9dd55f0b1b4371638761edfe1.bindPopup(popup_a4859b651d9557b4bee5de8503c0fc76)
+        ;
+
+        
+    
+    
+            circle_marker_b3774be9dd55f0b1b4371638761edfe1.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8a59c73e54973f7b39bdb075a7d15d41 = L.circleMarker(
+                [33.119825, -96.80491799999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_2fcb1c835b881d652510740fd0258654 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a7035f19b984ae04772b895550261320 = $(`<div id="html_a7035f19b984ae04772b895550261320" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1966</div>`)[0];
+                popup_2fcb1c835b881d652510740fd0258654.setContent(html_a7035f19b984ae04772b895550261320);
+            
+        
+
+        circle_marker_8a59c73e54973f7b39bdb075a7d15d41.bindPopup(popup_2fcb1c835b881d652510740fd0258654)
+        ;
+
+        
+    
+    
+            circle_marker_8a59c73e54973f7b39bdb075a7d15d41.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3ab10af3bef7652e04e5077b241af78a = L.circleMarker(
+                [29.783514, -95.521612],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_ded739ed320e747c82f7488e1b17d100 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_33ab87d354340540acf299b1cc3dd40e = $(`<div id="html_33ab87d354340540acf299b1cc3dd40e" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1967</div>`)[0];
+                popup_ded739ed320e747c82f7488e1b17d100.setContent(html_33ab87d354340540acf299b1cc3dd40e);
+            
+        
+
+        circle_marker_3ab10af3bef7652e04e5077b241af78a.bindPopup(popup_ded739ed320e747c82f7488e1b17d100)
+        ;
+
+        
+    
+    
+            circle_marker_3ab10af3bef7652e04e5077b241af78a.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c70fd84c744898e84ac1211bcf8d3e67 = L.circleMarker(
+                [33.197292999999995, -96.61504899999998],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_f866bd33f31662006bd52e0d3ad48872 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_743cd1dcbd5331d768f8500c2f8c5b2d = $(`<div id="html_743cd1dcbd5331d768f8500c2f8c5b2d" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1968</div>`)[0];
+                popup_f866bd33f31662006bd52e0d3ad48872.setContent(html_743cd1dcbd5331d768f8500c2f8c5b2d);
+            
+        
+
+        circle_marker_c70fd84c744898e84ac1211bcf8d3e67.bindPopup(popup_f866bd33f31662006bd52e0d3ad48872)
+        ;
+
+        
+    
+    
+            circle_marker_c70fd84c744898e84ac1211bcf8d3e67.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cd54efc7406dfdaf4a1a7f19fde42bde = L.circleMarker(
+                [30.405022999999993, -97.85148],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_09842be12126f5e5b81ac2bb275740af = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e3240ccae452f632df11316efcf2a6cc = $(`<div id="html_e3240ccae452f632df11316efcf2a6cc" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1969</div>`)[0];
+                popup_09842be12126f5e5b81ac2bb275740af.setContent(html_e3240ccae452f632df11316efcf2a6cc);
+            
+        
+
+        circle_marker_cd54efc7406dfdaf4a1a7f19fde42bde.bindPopup(popup_09842be12126f5e5b81ac2bb275740af)
+        ;
+
+        
+    
+    
+            circle_marker_cd54efc7406dfdaf4a1a7f19fde42bde.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9c1f084923ae500c6d4fcb7e0f2e3dfc = L.circleMarker(
+                [33.101305, -96.684133],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_9e003e8922aeeb37415d6adda7c695a7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6042098b19c5a9aece3f7fe2b4c3384d = $(`<div id="html_6042098b19c5a9aece3f7fe2b4c3384d" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1970</div>`)[0];
+                popup_9e003e8922aeeb37415d6adda7c695a7.setContent(html_6042098b19c5a9aece3f7fe2b4c3384d);
+            
+        
+
+        circle_marker_9c1f084923ae500c6d4fcb7e0f2e3dfc.bindPopup(popup_9e003e8922aeeb37415d6adda7c695a7)
+        ;
+
+        
+    
+    
+            circle_marker_9c1f084923ae500c6d4fcb7e0f2e3dfc.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5f43d0aa53873a60448b76657330783f = L.circleMarker(
+                [32.91356499999999, -96.95943999999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_812e71866aafcdc9ac9d6977f2faeb2d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_535086f2f29785919a1e0c0d4c85cea3 = $(`<div id="html_535086f2f29785919a1e0c0d4c85cea3" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1971</div>`)[0];
+                popup_812e71866aafcdc9ac9d6977f2faeb2d.setContent(html_535086f2f29785919a1e0c0d4c85cea3);
+            
+        
+
+        circle_marker_5f43d0aa53873a60448b76657330783f.bindPopup(popup_812e71866aafcdc9ac9d6977f2faeb2d)
+        ;
+
+        
+    
+    
+            circle_marker_5f43d0aa53873a60448b76657330783f.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_32068d1bbd6cd3f9f75560065b830d2a = L.circleMarker(
+                [30.508594000000006, -97.678812],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_4bd6d9a3cc0446c10804feef28b64fa3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_68d3ebdf83c37f399ef42f97c6752f20 = $(`<div id="html_68d3ebdf83c37f399ef42f97c6752f20" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1972</div>`)[0];
+                popup_4bd6d9a3cc0446c10804feef28b64fa3.setContent(html_68d3ebdf83c37f399ef42f97c6752f20);
+            
+        
+
+        circle_marker_32068d1bbd6cd3f9f75560065b830d2a.bindPopup(popup_4bd6d9a3cc0446c10804feef28b64fa3)
+        ;
+
+        
+    
+    
+            circle_marker_32068d1bbd6cd3f9f75560065b830d2a.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_36b216740280ff3876f8cc006d306e6b = L.circleMarker(
+                [30.300587000000004, -97.720139],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_78752b8f1d7cf82d3a5c62693380d618 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8372447e5a31977e6838c67b1b12d8b1 = $(`<div id="html_8372447e5a31977e6838c67b1b12d8b1" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1973</div>`)[0];
+                popup_78752b8f1d7cf82d3a5c62693380d618.setContent(html_8372447e5a31977e6838c67b1b12d8b1);
+            
+        
+
+        circle_marker_36b216740280ff3876f8cc006d306e6b.bindPopup(popup_78752b8f1d7cf82d3a5c62693380d618)
+        ;
+
+        
+    
+    
+            circle_marker_36b216740280ff3876f8cc006d306e6b.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0f9da7b07700a7c6eca024af45a3a82d = L.circleMarker(
+                [30.462282000000005, -97.79710999999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_b6ba97e47bb0a2a0aa421065280b6c16 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_76c7e4ea81942f30f9cc38c614eacaf3 = $(`<div id="html_76c7e4ea81942f30f9cc38c614eacaf3" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1974</div>`)[0];
+                popup_b6ba97e47bb0a2a0aa421065280b6c16.setContent(html_76c7e4ea81942f30f9cc38c614eacaf3);
+            
+        
+
+        circle_marker_0f9da7b07700a7c6eca024af45a3a82d.bindPopup(popup_b6ba97e47bb0a2a0aa421065280b6c16)
+        ;
+
+        
+    
+    
+            circle_marker_0f9da7b07700a7c6eca024af45a3a82d.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a1b888f2d0c38c158586c16da328cdee = L.circleMarker(
+                [30.30439699999999, -97.93222899999999],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_2c915878697b0535029e2e507ef26cda = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b13c25b891828ad322406cb25054c312 = $(`<div id="html_b13c25b891828ad322406cb25054c312" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1975</div>`)[0];
+                popup_2c915878697b0535029e2e507ef26cda.setContent(html_b13c25b891828ad322406cb25054c312);
+            
+        
+
+        circle_marker_a1b888f2d0c38c158586c16da328cdee.bindPopup(popup_2c915878697b0535029e2e507ef26cda)
+        ;
+
+        
+    
+    
+            circle_marker_a1b888f2d0c38c158586c16da328cdee.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_407aca69636815e9ee4a900b912a3027 = L.circleMarker(
+                [30.216107000000004, -97.830795],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_8797ca629126d9900717f4dbc3af5bd7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3fbf0f1f4c1aa666a2c0580743e5703d = $(`<div id="html_3fbf0f1f4c1aa666a2c0580743e5703d" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1976</div>`)[0];
+                popup_8797ca629126d9900717f4dbc3af5bd7.setContent(html_3fbf0f1f4c1aa666a2c0580743e5703d);
+            
+        
+
+        circle_marker_407aca69636815e9ee4a900b912a3027.bindPopup(popup_8797ca629126d9900717f4dbc3af5bd7)
+        ;
+
+        
+    
+    
+            circle_marker_407aca69636815e9ee4a900b912a3027.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a96d5780f0fff5d94baa748d1266e658 = L.circleMarker(
+                [30.238515000000003, -97.754722],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_b74382445a46bbd7ebe9acdbc3bd4c03 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ef5d762923602de8691c0433dfe10759 = $(`<div id="html_ef5d762923602de8691c0433dfe10759" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1977</div>`)[0];
+                popup_b74382445a46bbd7ebe9acdbc3bd4c03.setContent(html_ef5d762923602de8691c0433dfe10759);
+            
+        
+
+        circle_marker_a96d5780f0fff5d94baa748d1266e658.bindPopup(popup_b74382445a46bbd7ebe9acdbc3bd4c03)
+        ;
+
+        
+    
+    
+            circle_marker_a96d5780f0fff5d94baa748d1266e658.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3d1ed693e269dc7d7185a5485e1cbadc = L.circleMarker(
+                [30.495838, -97.58206099999998],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_cc43ed613ee6d6a3e4db4543eea8c065 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1ba86c29f4915f9768edd6e408cc72c6 = $(`<div id="html_1ba86c29f4915f9768edd6e408cc72c6" style="width: 100.0%; height: 100.0%;">Cluster 1<br>Bank ID: 1978</div>`)[0];
+                popup_cc43ed613ee6d6a3e4db4543eea8c065.setContent(html_1ba86c29f4915f9768edd6e408cc72c6);
+            
+        
+
+        circle_marker_3d1ed693e269dc7d7185a5485e1cbadc.bindPopup(popup_cc43ed613ee6d6a3e4db4543eea8c065)
+        ;
+
+        
+    
+    
+            circle_marker_3d1ed693e269dc7d7185a5485e1cbadc.bindTooltip(
+                `<div>
+                     Cluster 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_755f967f472c0f30bbdc1c4aa5bbd985 = L.circleMarker(
+                [30.050485999999996, -95.240895],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_b2b09797cfa6e58bb4d0d42f7432ac79 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9dbeeb2ff0ef59aa87cbe713f1b7985d = $(`<div id="html_9dbeeb2ff0ef59aa87cbe713f1b7985d" style="width: 100.0%; height: 100.0%;">Cluster 0<br>Bank ID: 1866</div>`)[0];
+                popup_b2b09797cfa6e58bb4d0d42f7432ac79.setContent(html_9dbeeb2ff0ef59aa87cbe713f1b7985d);
+            
+        
+
+        circle_marker_755f967f472c0f30bbdc1c4aa5bbd985.bindPopup(popup_b2b09797cfa6e58bb4d0d42f7432ac79)
+        ;
+
+        
+    
+    
+            circle_marker_755f967f472c0f30bbdc1c4aa5bbd985.bindTooltip(
+                `<div>
+                     Cluster 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8027c73352d1f05b0095bd9972945466 = L.circleMarker(
+                [30.003204999999998, -95.27011699999998],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_97037a9c5a47ab656626dd23bfc3553e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_69b266ac1e02ffbed1f1838fe025c6da = $(`<div id="html_69b266ac1e02ffbed1f1838fe025c6da" style="width: 100.0%; height: 100.0%;">Cluster 0<br>Bank ID: 1885</div>`)[0];
+                popup_97037a9c5a47ab656626dd23bfc3553e.setContent(html_69b266ac1e02ffbed1f1838fe025c6da);
+            
+        
+
+        circle_marker_8027c73352d1f05b0095bd9972945466.bindPopup(popup_97037a9c5a47ab656626dd23bfc3553e)
+        ;
+
+        
+    
+    
+            circle_marker_8027c73352d1f05b0095bd9972945466.bindTooltip(
+                `<div>
+                     Cluster 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1fc103709c73aee74f330a629ecf0c8e = L.circleMarker(
+                [30.0011, -95.267654],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_4ed0ef33342c9dff8a25cd6f48f9c470 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a7289a840ece4a58b2cb976f4885586e = $(`<div id="html_a7289a840ece4a58b2cb976f4885586e" style="width: 100.0%; height: 100.0%;">Cluster 0<br>Bank ID: 1886</div>`)[0];
+                popup_4ed0ef33342c9dff8a25cd6f48f9c470.setContent(html_a7289a840ece4a58b2cb976f4885586e);
+            
+        
+
+        circle_marker_1fc103709c73aee74f330a629ecf0c8e.bindPopup(popup_4ed0ef33342c9dff8a25cd6f48f9c470)
+        ;
+
+        
+    
+    
+            circle_marker_1fc103709c73aee74f330a629ecf0c8e.bindTooltip(
+                `<div>
+                     Cluster 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c69678a0c43f65995ecfe3aa3daf0d3a = L.circleMarker(
+                [32.732681, -97.10191699999999],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_23b30fd4ff94f0eb399b545119c4bc02 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_92134562a88f4f56bd039ceb1a49c885 = $(`<div id="html_92134562a88f4f56bd039ceb1a49c885" style="width: 100.0%; height: 100.0%;">Cluster 0<br>Bank ID: 1911</div>`)[0];
+                popup_23b30fd4ff94f0eb399b545119c4bc02.setContent(html_92134562a88f4f56bd039ceb1a49c885);
+            
+        
+
+        circle_marker_c69678a0c43f65995ecfe3aa3daf0d3a.bindPopup(popup_23b30fd4ff94f0eb399b545119c4bc02)
+        ;
+
+        
+    
+    
+            circle_marker_c69678a0c43f65995ecfe3aa3daf0d3a.bindTooltip(
+                `<div>
+                     Cluster 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_55c1ef836604b4ee81fb481635283c32 = L.circleMarker(
+                [32.73153, -97.10188],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_b913392ed08a58efe808236621542885 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_29d9a0d59e910c211564d6d055576901 = $(`<div id="html_29d9a0d59e910c211564d6d055576901" style="width: 100.0%; height: 100.0%;">Cluster 0<br>Bank ID: 1912</div>`)[0];
+                popup_b913392ed08a58efe808236621542885.setContent(html_29d9a0d59e910c211564d6d055576901);
+            
+        
+
+        circle_marker_55c1ef836604b4ee81fb481635283c32.bindPopup(popup_b913392ed08a58efe808236621542885)
+        ;
+
+        
+    
+    
+            circle_marker_55c1ef836604b4ee81fb481635283c32.bindTooltip(
+                `<div>
+                     Cluster 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c44a8859aa71ffa27c8bc012face75d6 = L.circleMarker(
+                [32.83725799999999, -97.099373],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_20ffb697738145f6e72149dda5facb63 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_333082ad05c310579157ef9df443e6c8 = $(`<div id="html_333082ad05c310579157ef9df443e6c8" style="width: 100.0%; height: 100.0%;">Cluster 0<br>Bank ID: 1913</div>`)[0];
+                popup_20ffb697738145f6e72149dda5facb63.setContent(html_333082ad05c310579157ef9df443e6c8);
+            
+        
+
+        circle_marker_c44a8859aa71ffa27c8bc012face75d6.bindPopup(popup_20ffb697738145f6e72149dda5facb63)
+        ;
+
+        
+    
+    
+            circle_marker_c44a8859aa71ffa27c8bc012face75d6.bindTooltip(
+                `<div>
+                     Cluster 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3a3a0e162ff216225cdac1d94e47df50 = L.circleMarker(
+                [31.76663999999999, -106.41881999999998],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_6059d5022500b716033323107619c665 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fd579578632dd159ef5a64b3b2d386a8 = $(`<div id="html_fd579578632dd159ef5a64b3b2d386a8" style="width: 100.0%; height: 100.0%;">Cluster 0<br>Bank ID: 1938</div>`)[0];
+                popup_6059d5022500b716033323107619c665.setContent(html_fd579578632dd159ef5a64b3b2d386a8);
+            
+        
+
+        circle_marker_3a3a0e162ff216225cdac1d94e47df50.bindPopup(popup_6059d5022500b716033323107619c665)
+        ;
+
+        
+    
+    
+            circle_marker_3a3a0e162ff216225cdac1d94e47df50.bindTooltip(
+                `<div>
+                     Cluster 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7d962b603f64d3ef54b4bd370483cc6e = L.circleMarker(
+                [33.02519499999999, -96.886375],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_29fab7c158736578191fbc6f636668e8);
+        
+    
+        var popup_b0f060487d343bf902347f7674647b57 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_21ed682137e0cf4611dfeb4577842aef = $(`<div id="html_21ed682137e0cf4611dfeb4577842aef" style="width: 100.0%; height: 100.0%;">Cluster 0<br>Bank ID: 1959</div>`)[0];
+                popup_b0f060487d343bf902347f7674647b57.setContent(html_21ed682137e0cf4611dfeb4577842aef);
+            
+        
+
+        circle_marker_7d962b603f64d3ef54b4bd370483cc6e.bindPopup(popup_b0f060487d343bf902347f7674647b57)
+        ;
+
+        
+    
+    
+            circle_marker_7d962b603f64d3ef54b4bd370483cc6e.bindTooltip(
+                `<div>
+                     Cluster 0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>

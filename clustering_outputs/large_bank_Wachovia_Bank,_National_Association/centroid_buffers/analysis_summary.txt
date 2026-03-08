@@ -1,0 +1,27 @@
+Bank Branch Clustering Analysis Summary
+=====================================
+
+Analysis: large_bank_Wachovia_Bank,_National_Association
+Catchment Method: centroid_buffers
+Generated: 2025-06-09 13:49:24
+
+K-Selection Results:
+------------------
+Optimal k (Silhouette): 2
+Optimal k (Elbow): 7
+Best Silhouette Score: 0.3778
+Recommended k: 2
+
+Cluster Summary:
+---------------
+Number of Clusters: 2
+Total Branches: 181
+
+Cluster 0:
+  - Branches: 39 (21.5%)
+Cluster 1:
+  - Branches: 142 (78.5%)
+
+Detailed cluster characteristics saved in cluster_summary.csv
+Interactive map available in cluster_map.html
+K-selection plots available in k_selection_plots.png

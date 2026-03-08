@@ -1,0 +1,27 @@
+Bank Branch Clustering Analysis Summary
+=====================================
+
+Analysis: large_bank_Nationsbank_of_Texas,_National_Association
+Catchment Method: travel_time_buffers
+Generated: 2025-06-09 13:43:36
+
+K-Selection Results:
+------------------
+Optimal k (Silhouette): 2
+Optimal k (Elbow): 6
+Best Silhouette Score: 0.2412
+Recommended k: 2
+
+Cluster Summary:
+---------------
+Number of Clusters: 2
+Total Branches: 245
+
+Cluster 0:
+  - Branches: 171 (69.8%)
+Cluster 1:
+  - Branches: 74 (30.2%)
+
+Detailed cluster characteristics saved in cluster_summary.csv
+Interactive map available in cluster_map.html
+K-selection plots available in k_selection_plots.png
