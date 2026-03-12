@@ -16,13 +16,13 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 from pathlib import Path
+import argparse
 from shapely.geometry import Point
 from scipy.spatial.distance import cdist
 import warnings
 from typing import List, Dict, Tuple, Optional
 import logging
 from tqdm import tqdm
-import networkx as nx
 
 # Configure logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -737,8 +737,26 @@ def main():
     """
     Main function to execute Phase 2 spatial accessibility analysis
     """
+    parser = argparse.ArgumentParser(description="Run Phase 2 spatial accessibility analysis.")
+    parser.add_argument(
+        "--base-path",
+        default=str(Path(__file__).resolve().parents[1]),
+        help="Project root directory containing inputs/ and outputs.",
+    )
+    parser.add_argument(
+        "--config",
+        default=str(Path(__file__).resolve().parents[1] / "config" / "project_config.yml"),
+        help="Path to project config file.",
+    )
+    parser.add_argument(
+        "--prefer-cleaned-banks",
+        action="store_true",
+        help="Prefer banks_cleaned_file from config when available.",
+    )
+    args = parser.parse_args()
+
     # Base path
-    base_path = r"C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad"
+    base_path = args.base_path
     
     # Load data from Phase 1 (you'll need to run Phase 1 first or load saved data)
     logger.info("Loading data from Phase 1...")
@@ -747,7 +765,11 @@ def main():
         # Load data using the Phase 1 loader
         from phase1_dataloading_cleaning_060325 import TexasFinancialDataLoader
         
-        loader = TexasFinancialDataLoader(base_path)
+        loader = TexasFinancialDataLoader(
+            base_path=base_path,
+            config_path=args.config,
+            prefer_cleaned_banks=args.prefer_cleaned_banks,
+        )
         data = loader.load_all_data()
         
         if not data:

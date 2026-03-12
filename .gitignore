@@ -1,0 +1,10 @@
+﻿# Python cache
+__pycache__/
+*.pyc
+
+# Local large input files (kept local, not pushed)
+inputs/tx_acs_blockgroups_2022.geojson
+inputs/tx_acs_tracts_2022.geojson
+
+# Local checkpoint bundles
+outputs/checkpoints/*/checkpoint_bundle.zip

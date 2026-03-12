@@ -17,9 +17,12 @@ This script:
 import geopandas as gpd
 import pandas as pd
 import numpy as np
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import seaborn as sns
 from pathlib import Path
+import argparse
 import warnings
 from typing import List, Dict, Tuple, Optional
 import logging
@@ -576,6 +579,8 @@ class CashEconomyAnalyzer:
             output_file = self.cash_economy_path / f"{msa_name}_cash_economy_analysis.csv"
             save_cols = [col for col in gdf_with_index.columns 
                         if any(term in col for term in ['cash_', 'pct_', 'median_', 'deposits'])]
+            if 'GEOID' in gdf_with_index.columns and 'GEOID' not in save_cols:
+                save_cols = ['GEOID'] + save_cols
             if save_cols:
                 gdf_with_index[save_cols].to_csv(output_file, index=False)
         
@@ -656,7 +661,7 @@ class CashEconomyAnalyzer:
                     significance = "SIGNIFICANT" if cash_effect['significant'] else "NOT SIGNIFICANT"
                     direction = cash_effect['interpretation'].upper()
                     
-                    report_lines.append(f"Regression: Cash Economy → Deposits")
+                    report_lines.append("Regression: Cash Economy -> Deposits")
                     report_lines.append(f"  Effect: {direction}, p = {cash_effect['p_value']:.3f} ({significance})")
         
         # Overall conclusions
@@ -730,11 +735,11 @@ class CashEconomyAnalyzer:
         
         if hispanic_correlations:
             avg_hispanic = np.mean(hispanic_correlations)
-            print(f"Cash Economy ↔ Hispanic Population: r = {avg_hispanic:.3f}")
+            print(f"Cash Economy <-> Hispanic Population: r = {avg_hispanic:.3f}")
         
         if deposits_correlations:
             avg_deposits = np.mean(deposits_correlations)
-            print(f"Cash Economy ↔ Bank Deposits: r = {avg_deposits:.3f}")
+            print(f"Cash Economy <-> Bank Deposits: r = {avg_deposits:.3f}")
         
         print(f"\nFull report: {report_path}")
 
@@ -743,7 +748,14 @@ def main():
     """
     Main function to execute Phase 6 cash economy analysis
     """
-    base_path = r"C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad"
+    parser = argparse.ArgumentParser(description="Run Phase 6 cash economy analysis.")
+    parser.add_argument(
+        "--base-path",
+        default=str(Path(__file__).resolve().parents[1]),
+        help="Project root directory containing phase2/phase5 outputs.",
+    )
+    args = parser.parse_args()
+    base_path = args.base_path
     
     # Initialize analyzer
     analyzer = CashEconomyAnalyzer(base_path)

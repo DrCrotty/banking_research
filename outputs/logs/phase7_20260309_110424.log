@@ -1,0 +1,77 @@
+phase=phase7
+command=python C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\banking_research\scripts\phase7_money_transfer_remittances_analysis_060325.py --base-path .
+return_code=1
+duration_sec=14.89
+
+=== STDOUT ===
+
+
+=== STDERR ===
+2026-03-09 11:04:29,114 - INFO - Loading data for money transfer analysis...
+2026-03-09 11:04:29,280 - INFO - Loaded money transfer services: 1516 locations
+2026-03-09 11:04:29,283 - INFO - Converted money transfer data to EPSG:3857
+2026-03-09 11:04:30,587 - INFO - Loaded austin_msa: 520 tracts
+2026-03-09 11:04:34,381 - INFO - Loaded dfw_msa: 1736 tracts
+2026-03-09 11:04:37,117 - INFO - Loaded houston_msa: 1647 tracts
+2026-03-09 11:04:38,341 - INFO - Loaded san_antonio_msa: 527 tracts
+2026-03-09 11:04:38,348 - INFO - Loaded deposits data for austin_msa: 520 rows
+2026-03-09 11:04:38,357 - INFO - Loaded deposits data for dfw_msa: 1736 rows
+2026-03-09 11:04:38,365 - INFO - Loaded deposits data for houston_msa: 1647 rows
+2026-03-09 11:04:38,370 - INFO - Loaded deposits data for san_antonio_msa: 527 rows
+2026-03-09 11:04:38,375 - INFO - Loaded cash economy data for austin_msa: 520 rows
+2026-03-09 11:04:38,383 - INFO - Loaded cash economy data for dfw_msa: 1736 rows
+2026-03-09 11:04:38,390 - INFO - Loaded cash economy data for houston_msa: 1647 rows
+2026-03-09 11:04:38,395 - INFO - Loaded cash economy data for san_antonio_msa: 527 rows
+2026-03-09 11:04:38,395 - INFO - Starting complete money transfer analysis...
+2026-03-09 11:04:38,395 - INFO - Processing austin_msa...
+2026-03-09 11:04:38,395 - INFO - Processing money transfer accessibility for austin_msa...
+2026-03-09 11:04:38,491 - INFO - austin_msa: 107 money transfer services
+2026-03-09 11:04:38,491 - INFO - Method 1: Counting money transfer services within tract polygons...
+2026-03-09 11:04:38,497 - INFO - Method 1 complete: 99 total money transfer services
+2026-03-09 11:04:38,497 - INFO - Method 2: Counting money transfer services within 402.34m buffered tracts...
+2026-03-09 11:04:39,097 - INFO - Method 2 complete: 251 total services
+2026-03-09 11:04:39,097 - INFO - Method 3: Counting money transfer services within 8046.72m of tract centroids...
+2026-03-09 11:04:39,115 - INFO - Method 3 complete: 2624 total services
+2026-03-09 11:04:39,116 - INFO - Method 4: Counting money transfer services within 30-minute travel time (~28163m)...
+2026-03-09 11:04:39,155 - INFO - Method 4 complete: 18335 total services
+2026-03-09 11:04:39,157 - INFO - Method 5: Computing 2SFCA accessibility for money transfer services...
+2026-03-09 11:04:39,162 - INFO - Step 1: Computing service-to-population ratios...
+2026-03-09 11:04:39,165 - INFO - Step 2: Computing tract accessibility scores...
+2026-03-09 11:04:39,172 - INFO - Method 5 complete: Mean accessibility = 0.46
+Traceback (most recent call last):
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\banking_research\scripts\phase7_money_transfer_remittances_analysis_060325.py", line 990, in <module>
+    analyzer, results = main()
+                        ~~~~^^
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\banking_research\scripts\phase7_money_transfer_remittances_analysis_060325.py", line 975, in main
+    results = analyzer.run_complete_money_transfer_analysis()
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\banking_research\scripts\phase7_money_transfer_remittances_analysis_060325.py", line 676, in run_complete_money_transfer_analysis
+    mt_gdf = self.process_msa_money_transfer(msa_name)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\banking_research\scripts\phase7_money_transfer_remittances_analysis_060325.py", line 506, in process_msa_money_transfer
+    result_gdf = self.merge_external_covariates(msa_name, result_gdf)
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\banking_research\scripts\phase7_money_transfer_remittances_analysis_060325.py", line 165, in merge_external_covariates
+    _merge_or_align(dep_df, dep_cols, "deposits")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\banking_research\scripts\phase7_money_transfer_remittances_analysis_060325.py", line 137, in _merge_or_align
+    result = result.merge(
+        source_df[merge_cols].drop_duplicates(subset=['GEOID']),
+        on='GEOID',
+        how='left'
+    )
+  File "C:\Users\seancrotty\AppData\Roaming\Python\Python313\site-packages\pandas\core\frame.py", line 10832, in merge
+    return merge(
+        self,
+    ...<11 lines>...
+        validate=validate,
+    )
+  File "C:\Users\seancrotty\AppData\Roaming\Python\Python313\site-packages\pandas\core\reshape\merge.py", line 170, in merge
+    op = _MergeOperation(
+        left_df,
+    ...<10 lines>...
+        validate=validate,
+    )
+  File "C:\Users\seancrotty\AppData\Roaming\Python\Python313\site-packages\pandas\core\reshape\merge.py", line 807, in __init__
+    self._maybe_coerce_merge_keys()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\seancrotty\AppData\Roaming\Python\Python313\site-packages\pandas\core\reshape\merge.py", line 1508, in _maybe_coerce_merge_keys
+    raise ValueError(msg)
+ValueError: You are trying to merge on object and int64 columns for key 'GEOID'. If you wish to proceed you should use pd.concat

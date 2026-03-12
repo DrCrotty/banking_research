@@ -12,11 +12,14 @@ This script creates:
 import geopandas as gpd
 import pandas as pd
 import numpy as np
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.colors import ListedColormap, BoundaryNorm
 import seaborn as sns
 from pathlib import Path
+import argparse
 import warnings
 from typing import List, Dict, Tuple, Optional
 import logging
@@ -604,7 +607,15 @@ def main():
     """
     Main function to execute Phase 3 visualizations
     """
-    base_path = r"C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad"
+    parser = argparse.ArgumentParser(description="Run Phase 3 visualization generation.")
+    parser.add_argument(
+        "--base-path",
+        default=str(Path(__file__).resolve().parents[1]),
+        help="Project root directory containing phase2_outputs.",
+    )
+    args = parser.parse_args()
+
+    base_path = args.base_path
     
     # Initialize visualizer
     visualizer = TexasFinancialVisualizer(base_path)

@@ -1,65 +1,65 @@
 MSA,Service_Type,Variable,Correlation
-Austin,Banks,pct_hispanic_any_race,-0.14237661003469548
-Austin,Banks,pct_black_alone,0.10977883062983615
-Austin,Banks,pct_white_alone,-0.06201645422481754
-Austin,Banks,pct_commute_public_transit,0.2880939117071076
-Austin,Banks,pct_renter_occupied,0.17943978090559343
-Austin,Banks,median_household_income,0.015431998867567432
-Austin,Banks,pct_low_income,0.14383516099155363
-Austin,Banks,pop_density_per_sq_mile,-0.0823454957983913
-Austin,Afs,pct_hispanic_any_race,0.09073713128133136
-Austin,Afs,pct_black_alone,0.07980954854804709
-Austin,Afs,pct_white_alone,-0.044151990132645584
-Austin,Afs,pct_commute_public_transit,0.022437300059611833
-Austin,Afs,pct_renter_occupied,0.06325120548864199
-Austin,Afs,median_household_income,-0.19559666887954874
-Austin,Afs,pct_low_income,0.12746806515625328
-Austin,Afs,pop_density_per_sq_mile,-0.04301095212598029
-Dallas-Fort Worth,Banks,pct_hispanic_any_race,0.12431657836063024
-Dallas-Fort Worth,Banks,pct_black_alone,0.016127414989163
-Dallas-Fort Worth,Banks,pct_white_alone,-0.2045055904902
-Dallas-Fort Worth,Banks,pct_commute_public_transit,0.28544258175112397
-Dallas-Fort Worth,Banks,pct_renter_occupied,0.2264302265467967
-Dallas-Fort Worth,Banks,median_household_income,-0.04142105808398834
-Dallas-Fort Worth,Banks,pct_low_income,0.09946267059104529
-Dallas-Fort Worth,Banks,pop_density_per_sq_mile,-0.05412044800172351
-Dallas-Fort Worth,Afs,pct_hispanic_any_race,0.23668685768185038
-Dallas-Fort Worth,Afs,pct_black_alone,0.08822896509574261
-Dallas-Fort Worth,Afs,pct_white_alone,-0.12467181760061083
-Dallas-Fort Worth,Afs,pct_commute_public_transit,0.09196664479842134
-Dallas-Fort Worth,Afs,pct_renter_occupied,0.05609076352682689
-Dallas-Fort Worth,Afs,median_household_income,-0.3020207224950436
-Dallas-Fort Worth,Afs,pct_low_income,0.26260384517502583
-Dallas-Fort Worth,Afs,pop_density_per_sq_mile,-0.028326620395870826
-Houston,Banks,pct_hispanic_any_race,0.15765728208436544
-Houston,Banks,pct_black_alone,0.10001827116000608
-Houston,Banks,pct_white_alone,-0.28208033443241093
-Houston,Banks,pct_commute_public_transit,0.33629571350719933
-Houston,Banks,pct_renter_occupied,0.22707826980322726
-Houston,Banks,median_household_income,-0.04391397842877305
-Houston,Banks,pct_low_income,0.16812969001685982
-Houston,Banks,pop_density_per_sq_mile,-0.060688401093767434
-Houston,Afs,pct_hispanic_any_race,0.21344840303238266
-Houston,Afs,pct_black_alone,0.023906478123694036
-Houston,Afs,pct_white_alone,-0.06594027773970301
-Houston,Afs,pct_commute_public_transit,0.08356875465414812
-Houston,Afs,pct_renter_occupied,0.0548117386748468
-Houston,Afs,median_household_income,-0.2041530404542617
-Houston,Afs,pct_low_income,0.2102434814592571
-Houston,Afs,pop_density_per_sq_mile,-0.04648269633737768
-San Antonio,Banks,pct_hispanic_any_race,0.17275242141568461
-San Antonio,Banks,pct_black_alone,0.033056805695925104
-San Antonio,Banks,pct_white_alone,-0.20820599173124887
-San Antonio,Banks,pct_commute_public_transit,0.2785032181906552
-San Antonio,Banks,pct_renter_occupied,0.00972439368041694
-San Antonio,Banks,median_household_income,-0.18839620597416465
-San Antonio,Banks,pct_low_income,0.19673976233196258
-San Antonio,Banks,pop_density_per_sq_mile,-0.09306500485234691
-San Antonio,Afs,pct_hispanic_any_race,0.34266603557187614
-San Antonio,Afs,pct_black_alone,0.024080641067600234
-San Antonio,Afs,pct_white_alone,-0.23850085108752153
-San Antonio,Afs,pct_commute_public_transit,0.2851179952710251
-San Antonio,Afs,pct_renter_occupied,0.01821913911472138
-San Antonio,Afs,median_household_income,-0.3209693068016486
-San Antonio,Afs,pct_low_income,0.2755027527234357
-San Antonio,Afs,pop_density_per_sq_mile,-0.05755748047289739
+Austin,Banks,pct_hispanic_any_race,-0.14412401115190912
+Austin,Banks,pct_black_alone,0.09082041184720875
+Austin,Banks,pct_white_alone,-0.04459848097850035
+Austin,Banks,pct_commute_public_transit,0.27221423903398856
+Austin,Banks,pct_renter_occupied,0.16987694796682748
+Austin,Banks,median_household_income,0.010322913364148064
+Austin,Banks,pct_low_income,0.14466404318592374
+Austin,Banks,pop_density_per_sq_mile,-0.015775216668426045
+Austin,Afs,pct_hispanic_any_race,0.10173699990016545
+Austin,Afs,pct_black_alone,0.05174059447167562
+Austin,Afs,pct_white_alone,-0.03671430801441321
+Austin,Afs,pct_commute_public_transit,0.013714977773666747
+Austin,Afs,pct_renter_occupied,0.052045362983099884
+Austin,Afs,median_household_income,-0.19072080115031717
+Austin,Afs,pct_low_income,0.127165555577794
+Austin,Afs,pop_density_per_sq_mile,0.15579647265412083
+Dallas-Fort Worth,Banks,pct_hispanic_any_race,0.12219069486128852
+Dallas-Fort Worth,Banks,pct_black_alone,0.01029567574738142
+Dallas-Fort Worth,Banks,pct_white_alone,-0.19787275327703435
+Dallas-Fort Worth,Banks,pct_commute_public_transit,0.28111301052755305
+Dallas-Fort Worth,Banks,pct_renter_occupied,0.2253668196184435
+Dallas-Fort Worth,Banks,median_household_income,-0.047392263331233246
+Dallas-Fort Worth,Banks,pct_low_income,0.10330171678473592
+Dallas-Fort Worth,Banks,pop_density_per_sq_mile,-0.07158427398484357
+Dallas-Fort Worth,Afs,pct_hispanic_any_race,0.23825784270814201
+Dallas-Fort Worth,Afs,pct_black_alone,0.08764491409624021
+Dallas-Fort Worth,Afs,pct_white_alone,-0.1266895150689596
+Dallas-Fort Worth,Afs,pct_commute_public_transit,0.0899329075995829
+Dallas-Fort Worth,Afs,pct_renter_occupied,0.05619490152493153
+Dallas-Fort Worth,Afs,median_household_income,-0.2911542614106367
+Dallas-Fort Worth,Afs,pct_low_income,0.2503956263674162
+Dallas-Fort Worth,Afs,pop_density_per_sq_mile,0.2728605332787669
+Houston,Banks,pct_hispanic_any_race,0.1541434453492907
+Houston,Banks,pct_black_alone,0.09799458361176604
+Houston,Banks,pct_white_alone,-0.284936628457139
+Houston,Banks,pct_commute_public_transit,0.33701319432043836
+Houston,Banks,pct_renter_occupied,0.2282160754173516
+Houston,Banks,median_household_income,-0.04891195953385011
+Houston,Banks,pct_low_income,0.16805540500011235
+Houston,Banks,pop_density_per_sq_mile,-0.07476324977728215
+Houston,Afs,pct_hispanic_any_race,0.20374104110138352
+Houston,Afs,pct_black_alone,0.02304470343496197
+Houston,Afs,pct_white_alone,-0.05969161238278009
+Houston,Afs,pct_commute_public_transit,0.08043389520447616
+Houston,Afs,pct_renter_occupied,0.05301257327531065
+Houston,Afs,median_household_income,-0.2067068759111912
+Houston,Afs,pct_low_income,0.2110622557885873
+Houston,Afs,pop_density_per_sq_mile,-0.05616667416620614
+San Antonio,Banks,pct_hispanic_any_race,0.18027213883209794
+San Antonio,Banks,pct_black_alone,0.01922470916382486
+San Antonio,Banks,pct_white_alone,-0.18836369368800382
+San Antonio,Banks,pct_commute_public_transit,0.26920367440325904
+San Antonio,Banks,pct_renter_occupied,0.0065486952215982625
+San Antonio,Banks,median_household_income,-0.2124574638569402
+San Antonio,Banks,pct_low_income,0.21475126592694732
+San Antonio,Banks,pop_density_per_sq_mile,-0.0820111863183077
+San Antonio,Afs,pct_hispanic_any_race,0.3726504246575094
+San Antonio,Afs,pct_black_alone,0.020184030463609712
+San Antonio,Afs,pct_white_alone,-0.25371645884073213
+San Antonio,Afs,pct_commute_public_transit,0.2883823616156606
+San Antonio,Afs,pct_renter_occupied,0.017063795475569746
+San Antonio,Afs,median_household_income,-0.3414300873514251
+San Antonio,Afs,pct_low_income,0.29564099471575805
+San Antonio,Afs,pop_density_per_sq_mile,-0.08800050836999421

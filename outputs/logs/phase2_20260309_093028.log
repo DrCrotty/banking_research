@@ -1,0 +1,369 @@
+phase=phase2
+command=python C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\banking_research\scripts\phase2_spatial_accessibility_measures_060325.py --base-path . --config C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\banking_research\config\project_config.yml --prefer-cleaned-banks
+return_code=0
+duration_sec=154.98
+
+=== STDOUT ===
+
+
+=== STDERR ===
+2026-03-09 09:30:32,251 - INFO - Loading data from Phase 1...
+2026-03-09 09:30:32,255 - INFO - Using cleaned banks file from config: data/processed/inputs_clean/traditional_banks_2022_clean_dedup.geojson
+2026-03-09 09:30:32,255 - INFO - Starting to load all datasets...
+2026-03-09 09:30:32,255 - INFO - Loading traditional_banks from data\processed\inputs_clean\traditional_banks_2022_clean_dedup.geojson
+2026-03-09 09:30:32,711 - INFO - Successfully loaded traditional_banks: 4363 features, CRS: EPSG:4326
+2026-03-09 09:30:32,711 - INFO - Loading afs_locations from inputs\TX_predatory_lenders_locations.geojson
+2026-03-09 09:30:32,835 - INFO - Successfully loaded afs_locations: 1476 features, CRS: EPSG:4326
+2026-03-09 09:30:32,836 - INFO - Loading census_tracts from inputs\tx_acs_tracts_2022.geojson
+2026-03-09 09:30:56,470 - INFO - Successfully loaded census_tracts: 6896 features, CRS: EPSG:4326
+2026-03-09 09:30:56,470 - INFO - Cleaning placeholder values from dataset with 6896 rows
+2026-03-09 09:30:56,490 - WARNING - Found 47 negative values in column 'median_age' - replacing with NaN
+2026-03-09 09:30:56,538 - WARNING - Found 100 negative values in column 'median_household_income' - replacing with NaN
+2026-03-09 09:30:56,541 - WARNING - Found 64 negative values in column 'mean_household_income' - replacing with NaN
+2026-03-09 09:30:56,543 - WARNING - Found 44 negative values in column 'per_capita_income' - replacing with NaN
+2026-03-09 09:30:56,601 - WARNING - Found 388 negative values in column 'median_home_value' - replacing with NaN
+2026-03-09 09:30:56,603 - WARNING - Found 503 negative values in column 'median_rent' - replacing with NaN
+2026-03-09 09:30:56,605 - WARNING - Found 200 negative values in column 'units_no_mortgage' - replacing with NaN
+2026-03-09 09:30:56,635 - INFO - Replaced 1346 placeholder/negative values with NaN
+2026-03-09 09:30:56,635 - INFO - Loading census_blockgroups from inputs\tx_acs_blockgroups_2022.geojson
+2026-03-09 09:31:33,843 - INFO - Successfully loaded census_blockgroups: 18638 features, CRS: EPSG:4326
+2026-03-09 09:31:33,844 - INFO - Cleaning placeholder values from dataset with 18638 rows
+2026-03-09 09:31:33,867 - WARNING - Found 142 negative values in column 'median_age' - replacing with NaN
+2026-03-09 09:31:33,893 - WARNING - Found 1616 negative values in column 'median_household_income' - replacing with NaN
+2026-03-09 09:31:33,895 - WARNING - Found 183 negative values in column 'mean_household_income' - replacing with NaN
+2026-03-09 09:31:33,897 - WARNING - Found 131 negative values in column 'per_capita_income' - replacing with NaN
+2026-03-09 09:31:33,935 - WARNING - Found 2528 negative values in column 'median_home_value' - replacing with NaN
+2026-03-09 09:31:33,937 - WARNING - Found 5751 negative values in column 'median_rent' - replacing with NaN
+2026-03-09 09:31:33,939 - WARNING - Found 1326 negative values in column 'units_no_mortgage' - replacing with NaN
+2026-03-09 09:31:33,985 - INFO - Replaced 11677 placeholder/negative values with NaN
+2026-03-09 09:31:33,985 - INFO - Loading austin_msa from inputs\msa_boundaries\austin_msa_boundary.geojson
+2026-03-09 09:31:34,024 - INFO - Successfully loaded austin_msa: 1 features, CRS: EPSG:4269
+2026-03-09 09:31:34,024 - INFO - Loading dfw_msa from inputs\msa_boundaries\dfw_msa_boundary.geojson
+2026-03-09 09:31:34,051 - INFO - Successfully loaded dfw_msa: 1 features, CRS: EPSG:4269
+2026-03-09 09:31:34,051 - INFO - Loading houston_msa from inputs\msa_boundaries\houston_msa_boundary.geojson
+2026-03-09 09:31:34,114 - INFO - Successfully loaded houston_msa: 1 features, CRS: EPSG:4269
+2026-03-09 09:31:34,114 - INFO - Loading san_antonio_msa from inputs\msa_boundaries\san_antonio_msa_boundary.geojson
+2026-03-09 09:31:34,144 - INFO - Successfully loaded san_antonio_msa: 1 features, CRS: EPSG:4269
+2026-03-09 09:31:34,144 - INFO - Loading tx_boundary from inputs\TX_boundary
+2026-03-09 09:31:34,171 - INFO - Successfully loaded tx_boundary: 1 features, CRS: EPSG:3857
+2026-03-09 09:31:34,171 - INFO - Successfully loaded 9 datasets
+2026-03-09 09:31:34,172 - INFO - Standardizing all datasets to EPSG:3857
+2026-03-09 09:31:34,172 - INFO - Reprojecting traditional_banks from EPSG:4326 to EPSG:3857
+2026-03-09 09:31:34,181 - INFO - Reprojecting afs_locations from EPSG:4326 to EPSG:3857
+2026-03-09 09:31:34,184 - INFO - Reprojecting census_tracts from EPSG:4326 to EPSG:3857
+2026-03-09 09:31:34,715 - INFO - Reprojecting census_blockgroups from EPSG:4326 to EPSG:3857
+2026-03-09 09:31:35,578 - INFO - Reprojecting austin_msa from EPSG:4269 to EPSG:3857
+2026-03-09 09:31:35,615 - INFO - Reprojecting dfw_msa from EPSG:4269 to EPSG:3857
+2026-03-09 09:31:35,617 - INFO - Reprojecting houston_msa from EPSG:4269 to EPSG:3857
+2026-03-09 09:31:35,620 - INFO - Reprojecting san_antonio_msa from EPSG:4269 to EPSG:3857
+2026-03-09 09:31:35,623 - INFO - Starting spatial accessibility analysis for all MSAs...
+2026-03-09 09:31:35,623 - INFO - Starting analysis for austin_msa
+2026-03-09 09:31:35,623 - INFO - Processing AUSTIN_MSA...
+2026-03-09 09:31:36,715 - INFO - austin_msa: 520 tracts, 406 banks, 71 AFS
+2026-03-09 09:31:36,716 - INFO - Calculating population-weighted centroids...
+
+Computing weighted centroids:   0%|          | 0/520 [00:00<?, ?it/s]
+Computing weighted centroids:  11%|#         | 56/520 [00:00<00:00, 552.37it/s]
+Computing weighted centroids:  22%|##1       | 112/520 [00:00<00:00, 536.84it/s]
+Computing weighted centroids:  33%|###2      | 170/520 [00:00<00:00, 552.73it/s]
+Computing weighted centroids:  44%|####4     | 229/520 [00:00<00:00, 564.70it/s]
+Computing weighted centroids:  55%|#####5    | 287/520 [00:00<00:00, 568.90it/s]
+Computing weighted centroids:  67%|######6   | 347/520 [00:00<00:00, 578.74it/s]
+Computing weighted centroids:  78%|#######7  | 405/520 [00:00<00:00, 567.61it/s]
+Computing weighted centroids:  89%|########8 | 462/520 [00:00<00:00, 550.10it/s]
+Computing weighted centroids: 100%|#########9| 518/520 [00:00<00:00, 544.11it/s]
+Computing weighted centroids: 100%|##########| 520/520 [00:00<00:00, 554.58it/s]
+2026-03-09 09:31:37,680 - INFO - Calculated population-weighted centroids for 520 tracts
+2026-03-09 09:31:37,682 - INFO - Processing banks for austin_msa...
+2026-03-09 09:31:37,683 - INFO - Method 1: Counting banks within tract polygons...
+2026-03-09 09:31:37,694 - INFO - Method 1 complete: 391 total banks
+2026-03-09 09:31:37,694 - INFO - Method 2: Counting banks within 402.34m buffered tracts...
+2026-03-09 09:31:38,546 - INFO - Method 2 complete: 1073 total banks
+2026-03-09 09:31:38,546 - INFO - Method 3: Counting banks within 8046.72m of tract centroids...
+2026-03-09 09:31:38,591 - INFO - Method 3 complete: 17060 total banks
+2026-03-09 09:31:38,593 - INFO - Method 4: Counting banks within 30-minute travel time...
+2026-03-09 09:31:38,593 - INFO - Using 28163m buffer as proxy for 30-minute travel time
+2026-03-09 09:31:38,755 - INFO - Method 4 complete: 100064 total banks
+2026-03-09 09:31:38,764 - INFO - Method 5: Computing 2SFCA accessibility for banks...
+2026-03-09 09:31:38,770 - INFO - Step 1: Computing service-to-population ratios...
+
+Computing service ratios:   0%|          | 0/406 [00:00<?, ?it/s]
+Computing service ratios: 100%|##########| 406/406 [00:00<00:00, 43929.61it/s]
+2026-03-09 09:31:38,780 - INFO - Step 2: Computing tract accessibility scores...
+
+Computing accessibility:   0%|          | 0/520 [00:00<?, ?it/s]
+Computing accessibility: 100%|##########| 520/520 [00:00<00:00, 61397.91it/s]
+2026-03-09 09:31:38,789 - INFO - Method 5 complete: Mean accessibility = 1.76
+2026-03-09 09:31:38,790 - INFO - Processing afs for austin_msa...
+2026-03-09 09:31:38,790 - INFO - Method 1: Counting afs within tract polygons...
+2026-03-09 09:31:38,795 - INFO - Method 1 complete: 62 total afs
+2026-03-09 09:31:38,796 - INFO - Method 2: Counting afs within 402.34m buffered tracts...
+2026-03-09 09:31:39,633 - INFO - Method 2 complete: 166 total afs
+2026-03-09 09:31:39,633 - INFO - Method 3: Counting afs within 8046.72m of tract centroids...
+2026-03-09 09:31:39,650 - INFO - Method 3 complete: 2320 total afs
+2026-03-09 09:31:39,650 - INFO - Method 4: Counting afs within 30-minute travel time...
+2026-03-09 09:31:39,650 - INFO - Using 28163m buffer as proxy for 30-minute travel time
+2026-03-09 09:31:39,678 - INFO - Method 4 complete: 12539 total afs
+2026-03-09 09:31:39,680 - INFO - Method 5: Computing 2SFCA accessibility for afs...
+2026-03-09 09:31:39,684 - INFO - Step 1: Computing service-to-population ratios...
+
+Computing service ratios:   0%|          | 0/71 [00:00<?, ?it/s]
+Computing service ratios: 100%|##########| 71/71 [00:00<00:00, 54372.03it/s]
+2026-03-09 09:31:39,685 - INFO - Step 2: Computing tract accessibility scores...
+
+Computing accessibility:   0%|          | 0/520 [00:00<?, ?it/s]
+Computing accessibility: 100%|##########| 520/520 [00:00<00:00, 62026.51it/s]
+2026-03-09 09:31:39,694 - INFO - Method 5 complete: Mean accessibility = 0.30
+2026-03-09 09:31:42,823 - INFO - Created 520 records
+2026-03-09 09:31:45,929 - INFO - Created 520 records
+2026-03-09 09:31:45,948 - INFO - Results saved for austin_msa
+2026-03-09 09:31:45,948 - INFO - Starting analysis for dfw_msa
+2026-03-09 09:31:45,948 - INFO - Processing DFW_MSA...
+2026-03-09 09:31:50,713 - INFO - dfw_msa: 1736 tracts, 1578 banks, 321 AFS
+2026-03-09 09:31:50,713 - INFO - Calculating population-weighted centroids...
+
+Computing weighted centroids:   0%|          | 0/1736 [00:00<?, ?it/s]
+Computing weighted centroids:   2%|1         | 31/1736 [00:00<00:05, 309.43it/s]
+Computing weighted centroids:   4%|3         | 67/1736 [00:00<00:04, 335.87it/s]
+Computing weighted centroids:   6%|6         | 107/1736 [00:00<00:04, 363.11it/s]
+Computing weighted centroids:   8%|8         | 146/1736 [00:00<00:04, 370.49it/s]
+Computing weighted centroids:  11%|#         | 184/1736 [00:00<00:04, 336.01it/s]
+Computing weighted centroids:  13%|#2        | 219/1736 [00:00<00:04, 318.81it/s]
+Computing weighted centroids:  15%|#4        | 254/1736 [00:00<00:04, 325.59it/s]
+Computing weighted centroids:  17%|#6        | 288/1736 [00:00<00:04, 326.88it/s]
+Computing weighted centroids:  18%|#8        | 321/1736 [00:00<00:04, 322.82it/s]
+Computing weighted centroids:  20%|##        | 355/1736 [00:01<00:04, 327.30it/s]
+Computing weighted centroids:  23%|##2       | 393/1736 [00:01<00:03, 341.26it/s]
+Computing weighted centroids:  25%|##4       | 432/1736 [00:01<00:03, 355.10it/s]
+Computing weighted centroids:  27%|##7       | 470/1736 [00:01<00:03, 361.77it/s]
+Computing weighted centroids:  29%|##9       | 509/1736 [00:01<00:03, 368.55it/s]
+Computing weighted centroids:  32%|###1      | 548/1736 [00:01<00:03, 373.52it/s]
+Computing weighted centroids:  34%|###3      | 588/1736 [00:01<00:03, 380.26it/s]
+Computing weighted centroids:  36%|###6      | 631/1736 [00:01<00:02, 394.12it/s]
+Computing weighted centroids:  39%|###8      | 671/1736 [00:01<00:02, 394.91it/s]
+Computing weighted centroids:  41%|####      | 711/1736 [00:01<00:02, 388.85it/s]
+Computing weighted centroids:  43%|####3     | 750/1736 [00:02<00:02, 378.19it/s]
+Computing weighted centroids:  45%|####5     | 788/1736 [00:02<00:02, 373.77it/s]
+Computing weighted centroids:  48%|####7     | 830/1736 [00:02<00:02, 385.26it/s]
+Computing weighted centroids:  50%|#####     | 872/1736 [00:02<00:02, 393.02it/s]
+Computing weighted centroids:  53%|#####2    | 914/1736 [00:02<00:02, 398.78it/s]
+Computing weighted centroids:  55%|#####4    | 954/1736 [00:02<00:01, 397.48it/s]
+Computing weighted centroids:  57%|#####7    | 997/1736 [00:02<00:01, 405.47it/s]
+Computing weighted centroids:  60%|#####9    | 1038/1736 [00:02<00:01, 377.31it/s]
+Computing weighted centroids:  62%|######2   | 1077/1736 [00:02<00:01, 359.38it/s]
+Computing weighted centroids:  64%|######4   | 1114/1736 [00:03<00:01, 354.87it/s]
+Computing weighted centroids:  66%|######6   | 1152/1736 [00:03<00:01, 361.56it/s]
+Computing weighted centroids:  69%|######8   | 1191/1736 [00:03<00:01, 369.59it/s]
+Computing weighted centroids:  71%|#######   | 1229/1736 [00:03<00:01, 365.96it/s]
+Computing weighted centroids:  73%|#######3  | 1270/1736 [00:03<00:01, 377.08it/s]
+Computing weighted centroids:  75%|#######5  | 1308/1736 [00:03<00:01, 362.94it/s]
+Computing weighted centroids:  78%|#######7  | 1349/1736 [00:03<00:01, 375.08it/s]
+Computing weighted centroids:  80%|########  | 1391/1736 [00:03<00:00, 385.63it/s]
+Computing weighted centroids:  82%|########2 | 1430/1736 [00:03<00:00, 380.71it/s]
+Computing weighted centroids:  85%|########4 | 1469/1736 [00:03<00:00, 377.97it/s]
+Computing weighted centroids:  87%|########6 | 1507/1736 [00:04<00:00, 365.26it/s]
+Computing weighted centroids:  89%|########8 | 1544/1736 [00:04<00:00, 363.46it/s]
+Computing weighted centroids:  91%|#########1| 1581/1736 [00:04<00:00, 362.40it/s]
+Computing weighted centroids:  93%|#########3| 1619/1736 [00:04<00:00, 365.58it/s]
+Computing weighted centroids:  96%|#########5| 1658/1736 [00:04<00:00, 372.46it/s]
+Computing weighted centroids:  98%|#########7| 1697/1736 [00:04<00:00, 376.89it/s]
+Computing weighted centroids: 100%|##########| 1736/1736 [00:04<00:00, 368.08it/s]
+2026-03-09 09:31:55,441 - INFO - Calculated population-weighted centroids for 1736 tracts
+2026-03-09 09:31:55,444 - INFO - Processing banks for dfw_msa...
+2026-03-09 09:31:55,446 - INFO - Method 1: Counting banks within tract polygons...
+2026-03-09 09:31:55,468 - INFO - Method 1 complete: 1572 total banks
+2026-03-09 09:31:55,468 - INFO - Method 2: Counting banks within 402.34m buffered tracts...
+2026-03-09 09:31:57,661 - INFO - Method 2 complete: 4462 total banks
+2026-03-09 09:31:57,663 - INFO - Method 3: Counting banks within 8046.72m of tract centroids...
+2026-03-09 09:31:57,868 - INFO - Method 3 complete: 75707 total banks
+2026-03-09 09:31:57,879 - INFO - Method 4: Counting banks within 30-minute travel time...
+2026-03-09 09:31:57,879 - INFO - Using 28163m buffer as proxy for 30-minute travel time
+2026-03-09 09:31:59,310 - INFO - Method 4 complete: 683026 total banks
+2026-03-09 09:31:59,404 - INFO - Method 5: Computing 2SFCA accessibility for banks...
+2026-03-09 09:31:59,431 - INFO - Step 1: Computing service-to-population ratios...
+
+Computing service ratios:   0%|          | 0/1578 [00:00<?, ?it/s]
+Computing service ratios: 100%|##########| 1578/1578 [00:00<00:00, 32176.67it/s]
+2026-03-09 09:31:59,480 - INFO - Step 2: Computing tract accessibility scores...
+
+Computing accessibility:   0%|          | 0/1736 [00:00<?, ?it/s]
+Computing accessibility: 100%|##########| 1736/1736 [00:00<00:00, 33063.36it/s]
+2026-03-09 09:31:59,534 - INFO - Method 5 complete: Mean accessibility = 2.15
+2026-03-09 09:31:59,534 - INFO - Processing afs for dfw_msa...
+2026-03-09 09:31:59,536 - INFO - Method 1: Counting afs within tract polygons...
+2026-03-09 09:31:59,548 - INFO - Method 1 complete: 311 total afs
+2026-03-09 09:31:59,548 - INFO - Method 2: Counting afs within 402.34m buffered tracts...
+2026-03-09 09:32:02,116 - INFO - Method 2 complete: 884 total afs
+2026-03-09 09:32:02,118 - INFO - Method 3: Counting afs within 8046.72m of tract centroids...
+2026-03-09 09:32:02,171 - INFO - Method 3 complete: 12766 total afs
+2026-03-09 09:32:02,174 - INFO - Method 4: Counting afs within 30-minute travel time...
+2026-03-09 09:32:02,174 - INFO - Using 28163m buffer as proxy for 30-minute travel time
+2026-03-09 09:32:02,345 - INFO - Method 4 complete: 118726 total afs
+2026-03-09 09:32:02,357 - INFO - Method 5: Computing 2SFCA accessibility for afs...
+2026-03-09 09:32:02,370 - INFO - Step 1: Computing service-to-population ratios...
+
+Computing service ratios:   0%|          | 0/321 [00:00<?, ?it/s]
+Computing service ratios: 100%|##########| 321/321 [00:00<00:00, 41580.35it/s]
+2026-03-09 09:32:02,378 - INFO - Step 2: Computing tract accessibility scores...
+
+Computing accessibility:   0%|          | 0/1736 [00:00<?, ?it/s]
+Computing accessibility: 100%|##########| 1736/1736 [00:00<00:00, 70202.29it/s]
+2026-03-09 09:32:02,404 - INFO - Method 5 complete: Mean accessibility = 0.42
+2026-03-09 09:32:10,797 - INFO - Created 1,736 records
+2026-03-09 09:32:19,515 - INFO - Created 1,736 records
+2026-03-09 09:32:19,570 - INFO - Results saved for dfw_msa
+2026-03-09 09:32:19,571 - INFO - Starting analysis for houston_msa
+2026-03-09 09:32:19,571 - INFO - Processing HOUSTON_MSA...
+2026-03-09 09:32:28,909 - INFO - houston_msa: 1647 tracts, 1297 banks, 302 AFS
+2026-03-09 09:32:28,909 - INFO - Calculating population-weighted centroids...
+
+Computing weighted centroids:   0%|          | 0/1647 [00:00<?, ?it/s]
+Computing weighted centroids:   2%|2         | 40/1647 [00:00<00:04, 398.04it/s]
+Computing weighted centroids:   5%|4         | 82/1647 [00:00<00:03, 409.88it/s]
+Computing weighted centroids:   7%|7         | 123/1647 [00:00<00:03, 399.00it/s]
+Computing weighted centroids:  10%|#         | 165/1647 [00:00<00:03, 405.67it/s]
+Computing weighted centroids:  13%|#2        | 207/1647 [00:00<00:03, 407.92it/s]
+Computing weighted centroids:  15%|#5        | 251/1647 [00:00<00:03, 417.41it/s]
+Computing weighted centroids:  18%|#7        | 293/1647 [00:00<00:03, 411.68it/s]
+Computing weighted centroids:  20%|##        | 335/1647 [00:00<00:03, 413.30it/s]
+Computing weighted centroids:  23%|##2       | 377/1647 [00:00<00:03, 402.17it/s]
+Computing weighted centroids:  26%|##5       | 422/1647 [00:01<00:02, 414.85it/s]
+Computing weighted centroids:  28%|##8       | 468/1647 [00:01<00:02, 427.20it/s]
+Computing weighted centroids:  31%|###1      | 514/1647 [00:01<00:02, 436.27it/s]
+Computing weighted centroids:  34%|###3      | 558/1647 [00:01<00:02, 418.63it/s]
+Computing weighted centroids:  36%|###6      | 601/1647 [00:01<00:02, 397.32it/s]
+Computing weighted centroids:  39%|###9      | 646/1647 [00:01<00:02, 410.40it/s]
+Computing weighted centroids:  42%|####1     | 688/1647 [00:01<00:02, 409.82it/s]
+Computing weighted centroids:  44%|####4     | 730/1647 [00:01<00:02, 411.71it/s]
+Computing weighted centroids:  47%|####6     | 773/1647 [00:01<00:02, 414.96it/s]
+Computing weighted centroids:  49%|####9     | 815/1647 [00:01<00:02, 404.26it/s]
+Computing weighted centroids:  52%|#####2    | 858/1647 [00:02<00:01, 410.28it/s]
+Computing weighted centroids:  55%|#####4    | 901/1647 [00:02<00:01, 413.00it/s]
+Computing weighted centroids:  57%|#####7    | 943/1647 [00:02<00:01, 408.80it/s]
+Computing weighted centroids:  60%|#####9    | 984/1647 [00:02<00:01, 398.98it/s]
+Computing weighted centroids:  62%|######2   | 1024/1647 [00:02<00:01, 396.11it/s]
+Computing weighted centroids:  65%|######4   | 1069/1647 [00:02<00:01, 410.14it/s]
+Computing weighted centroids:  67%|######7   | 1111/1647 [00:02<00:01, 404.04it/s]
+Computing weighted centroids:  70%|######9   | 1152/1647 [00:02<00:01, 398.75it/s]
+Computing weighted centroids:  73%|#######2  | 1196/1647 [00:02<00:01, 408.26it/s]
+Computing weighted centroids:  75%|#######5  | 1241/1647 [00:03<00:00, 417.73it/s]
+Computing weighted centroids:  78%|#######8  | 1285/1647 [00:03<00:00, 423.94it/s]
+Computing weighted centroids:  81%|########  | 1330/1647 [00:03<00:00, 430.99it/s]
+Computing weighted centroids:  83%|########3 | 1374/1647 [00:03<00:00, 427.60it/s]
+Computing weighted centroids:  86%|########6 | 1418/1647 [00:03<00:00, 429.15it/s]
+Computing weighted centroids:  89%|########8 | 1462/1647 [00:03<00:00, 430.11it/s]
+Computing weighted centroids:  91%|#########1| 1506/1647 [00:03<00:00, 390.90it/s]
+Computing weighted centroids:  94%|#########3| 1546/1647 [00:03<00:00, 383.05it/s]
+Computing weighted centroids:  96%|#########6| 1586/1647 [00:03<00:00, 385.37it/s]
+Computing weighted centroids:  99%|#########8| 1625/1647 [00:03<00:00, 385.59it/s]
+Computing weighted centroids: 100%|##########| 1647/1647 [00:04<00:00, 407.67it/s]
+2026-03-09 09:32:32,956 - INFO - Calculated population-weighted centroids for 1647 tracts
+2026-03-09 09:32:32,958 - INFO - Processing banks for houston_msa...
+2026-03-09 09:32:32,960 - INFO - Method 1: Counting banks within tract polygons...
+2026-03-09 09:32:32,981 - INFO - Method 1 complete: 1288 total banks
+2026-03-09 09:32:32,981 - INFO - Method 2: Counting banks within 402.34m buffered tracts...
+2026-03-09 09:32:35,223 - INFO - Method 2 complete: 3909 total banks
+2026-03-09 09:32:35,224 - INFO - Method 3: Counting banks within 8046.72m of tract centroids...
+2026-03-09 09:32:35,406 - INFO - Method 3 complete: 78394 total banks
+2026-03-09 09:32:35,419 - INFO - Method 4: Counting banks within 30-minute travel time...
+2026-03-09 09:32:35,420 - INFO - Using 28163m buffer as proxy for 30-minute travel time
+2026-03-09 09:32:36,655 - INFO - Method 4 complete: 640824 total banks
+2026-03-09 09:32:36,737 - INFO - Method 5: Computing 2SFCA accessibility for banks...
+2026-03-09 09:32:36,757 - INFO - Step 1: Computing service-to-population ratios...
+
+Computing service ratios:   0%|          | 0/1297 [00:00<?, ?it/s]
+Computing service ratios: 100%|##########| 1297/1297 [00:00<00:00, 38380.49it/s]
+2026-03-09 09:32:36,791 - INFO - Step 2: Computing tract accessibility scores...
+
+Computing accessibility:   0%|          | 0/1647 [00:00<?, ?it/s]
+Computing accessibility: 100%|##########| 1647/1647 [00:00<00:00, 37194.08it/s]
+2026-03-09 09:32:36,836 - INFO - Method 5 complete: Mean accessibility = 1.91
+2026-03-09 09:32:36,836 - INFO - Processing afs for houston_msa...
+2026-03-09 09:32:36,838 - INFO - Method 1: Counting afs within tract polygons...
+2026-03-09 09:32:36,851 - INFO - Method 1 complete: 292 total afs
+2026-03-09 09:32:36,851 - INFO - Method 2: Counting afs within 402.34m buffered tracts...
+2026-03-09 09:32:39,060 - INFO - Method 2 complete: 870 total afs
+2026-03-09 09:32:39,062 - INFO - Method 3: Counting afs within 8046.72m of tract centroids...
+2026-03-09 09:32:39,114 - INFO - Method 3 complete: 14504 total afs
+2026-03-09 09:32:39,117 - INFO - Method 4: Counting afs within 30-minute travel time...
+2026-03-09 09:32:39,117 - INFO - Using 28163m buffer as proxy for 30-minute travel time
+2026-03-09 09:32:39,292 - INFO - Method 4 complete: 128525 total afs
+2026-03-09 09:32:39,305 - INFO - Method 5: Computing 2SFCA accessibility for afs...
+2026-03-09 09:32:39,321 - INFO - Step 1: Computing service-to-population ratios...
+
+Computing service ratios:   0%|          | 0/302 [00:00<?, ?it/s]
+Computing service ratios: 100%|##########| 302/302 [00:00<00:00, 36403.03it/s]
+2026-03-09 09:32:39,330 - INFO - Step 2: Computing tract accessibility scores...
+
+Computing accessibility:   0%|          | 0/1647 [00:00<?, ?it/s]
+Computing accessibility: 100%|##########| 1647/1647 [00:00<00:00, 69210.30it/s]
+2026-03-09 09:32:39,354 - INFO - Method 5 complete: Mean accessibility = 0.44
+2026-03-09 09:32:46,646 - INFO - Created 1,647 records
+2026-03-09 09:32:53,044 - INFO - Created 1,647 records
+2026-03-09 09:32:53,114 - INFO - Results saved for houston_msa
+2026-03-09 09:32:53,115 - INFO - Starting analysis for san_antonio_msa
+2026-03-09 09:32:53,115 - INFO - Processing SAN_ANTONIO_MSA...
+2026-03-09 09:32:54,751 - INFO - san_antonio_msa: 527 tracts, 326 banks, 141 AFS
+2026-03-09 09:32:54,752 - INFO - Calculating population-weighted centroids...
+
+Computing weighted centroids:   0%|          | 0/527 [00:00<?, ?it/s]
+Computing weighted centroids:  12%|#1        | 61/527 [00:00<00:00, 602.01it/s]
+Computing weighted centroids:  23%|##3       | 122/527 [00:00<00:00, 601.33it/s]
+Computing weighted centroids:  35%|###4      | 183/527 [00:00<00:00, 539.14it/s]
+Computing weighted centroids:  45%|####5     | 238/527 [00:00<00:00, 511.88it/s]
+Computing weighted centroids:  55%|#####5    | 290/527 [00:00<00:00, 407.54it/s]
+Computing weighted centroids:  63%|######3   | 334/527 [00:00<00:00, 345.98it/s]
+Computing weighted centroids:  71%|#######   | 372/527 [00:00<00:00, 352.47it/s]
+Computing weighted centroids:  78%|#######7  | 410/527 [00:01<00:00, 358.48it/s]
+Computing weighted centroids:  87%|########6 | 458/527 [00:01<00:00, 390.40it/s]
+Computing weighted centroids:  96%|#########6| 507/527 [00:01<00:00, 417.16it/s]
+Computing weighted centroids: 100%|##########| 527/527 [00:01<00:00, 422.95it/s]
+2026-03-09 09:32:56,001 - INFO - Calculated population-weighted centroids for 527 tracts
+2026-03-09 09:32:56,003 - INFO - Processing banks for san_antonio_msa...
+2026-03-09 09:32:56,003 - INFO - Method 1: Counting banks within tract polygons...
+2026-03-09 09:32:56,014 - INFO - Method 1 complete: 303 total banks
+2026-03-09 09:32:56,014 - INFO - Method 2: Counting banks within 402.34m buffered tracts...
+2026-03-09 09:32:56,907 - INFO - Method 2 complete: 761 total banks
+2026-03-09 09:32:56,907 - INFO - Method 3: Counting banks within 8046.72m of tract centroids...
+2026-03-09 09:32:56,942 - INFO - Method 3 complete: 13125 total banks
+2026-03-09 09:32:56,944 - INFO - Method 4: Counting banks within 30-minute travel time...
+2026-03-09 09:32:56,944 - INFO - Using 28163m buffer as proxy for 30-minute travel time
+2026-03-09 09:32:57,102 - INFO - Method 4 complete: 86357 total banks
+2026-03-09 09:32:57,109 - INFO - Method 5: Computing 2SFCA accessibility for banks...
+2026-03-09 09:32:57,116 - INFO - Step 1: Computing service-to-population ratios...
+
+Computing service ratios:   0%|          | 0/326 [00:00<?, ?it/s]
+Computing service ratios: 100%|##########| 326/326 [00:00<00:00, 51601.75it/s]
+2026-03-09 09:32:57,123 - INFO - Step 2: Computing tract accessibility scores...
+
+Computing accessibility:   0%|          | 0/527 [00:00<?, ?it/s]
+Computing accessibility: 100%|##########| 527/527 [00:00<00:00, 57748.93it/s]
+2026-03-09 09:32:57,133 - INFO - Method 5 complete: Mean accessibility = 1.26
+2026-03-09 09:32:57,133 - INFO - Processing afs for san_antonio_msa...
+2026-03-09 09:32:57,134 - INFO - Method 1: Counting afs within tract polygons...
+2026-03-09 09:32:57,139 - INFO - Method 1 complete: 132 total afs
+2026-03-09 09:32:57,139 - INFO - Method 2: Counting afs within 402.34m buffered tracts...
+2026-03-09 09:32:57,939 - INFO - Method 2 complete: 331 total afs
+2026-03-09 09:32:57,939 - INFO - Method 3: Counting afs within 8046.72m of tract centroids...
+2026-03-09 09:32:57,963 - INFO - Method 3 complete: 5436 total afs
+2026-03-09 09:32:57,964 - INFO - Method 4: Counting afs within 30-minute travel time...
+2026-03-09 09:32:57,964 - INFO - Using 28163m buffer as proxy for 30-minute travel time
+2026-03-09 09:32:58,016 - INFO - Method 4 complete: 35236 total afs
+2026-03-09 09:32:58,019 - INFO - Method 5: Computing 2SFCA accessibility for afs...
+2026-03-09 09:32:58,023 - INFO - Step 1: Computing service-to-population ratios...
+
+Computing service ratios:   0%|          | 0/141 [00:00<?, ?it/s]
+Computing service ratios: 100%|##########| 141/141 [00:00<00:00, 51704.57it/s]
+2026-03-09 09:32:58,027 - INFO - Step 2: Computing tract accessibility scores...
+
+Computing accessibility:   0%|          | 0/527 [00:00<?, ?it/s]
+Computing accessibility: 100%|##########| 527/527 [00:00<00:00, 73286.64it/s]
+2026-03-09 09:32:58,035 - INFO - Method 5 complete: Mean accessibility = 0.55
+2026-03-09 09:33:00,780 - INFO - Created 527 records
+2026-03-09 09:33:03,643 - INFO - Created 527 records
+2026-03-09 09:33:03,663 - INFO - Results saved for san_antonio_msa
+2026-03-09 09:33:03,663 - INFO - Generating summary report...
+2026-03-09 09:33:03,668 - INFO - Summary report saved to phase2_outputs\phase2_summary_report.txt
+2026-03-09 09:33:03,668 - INFO - Phase 2 completed successfully!
+2026-03-09 09:33:03,668 - INFO - Results saved to: phase2_outputs
+2026-03-09 09:33:03,668 - INFO - Processed 4430 census tracts across 4 MSAs

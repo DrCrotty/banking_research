@@ -6,17 +6,17 @@ Total datasets loaded: 9
 
 TRADITIONAL BANKS
 ----------------------------------------
-Features: 4,394
+Features: 4,363
 CRS: EPSG:3857
 Null geometries: 0
 Invalid geometries: 0
 Duplicate rows: 0
 Numeric columns: 13
 Null values by column:
-  geocoded_lat: 32
-  geocoded_lon: 32
-  mapbox_relevance: 32
-  distance_meters: 32
+  geocoded_lat: 31
+  geocoded_lon: 31
+  mapbox_relevance: 31
+  distance_meters: 31
 Bounds: [-11863747.381795663, 2986840.986060235, -10435811.530456712, 4309269.992951054]
 
 AFS LOCATIONS
@@ -73,7 +73,7 @@ Null geometries: 0
 Invalid geometries: 0
 Duplicate rows: 0
 Numeric columns: 2
-Bounds: [-10942439.30073007, 3456169.488382337, -10800714.042830417, 3620341.3884479115]
+Bounds: [-10942438.778200889, 3456169.8568619187, -10800713.59301183, 3620341.6936196256]
 
 DFW MSA
 ----------------------------------------
@@ -83,7 +83,7 @@ Null geometries: 0
 Invalid geometries: 0
 Duplicate rows: 0
 Numeric columns: 2
-Bounds: [-10916750.740384424, 3770149.5074502495, -10670935.891814075, 3953060.3349534734]
+Bounds: [-10916750.24722747, 3770149.798960078, -10670935.549533179, 3953060.513680174]
 
 HOUSTON MSA
 ----------------------------------------
@@ -93,7 +93,7 @@ Null geometries: 0
 Invalid geometries: 0
 Duplicate rows: 0
 Numeric columns: 2
-Bounds: [-10755910.067904463, 3345748.6867928216, -10503371.183936337, 3620640.3488372783]
+Bounds: [-10755909.613037864, 3345748.9668700234, -10503370.550182715, 3620640.745994646]
 
 SAN ANTONIO MSA
 ----------------------------------------
@@ -103,7 +103,7 @@ Null geometries: 0
 Invalid geometries: 0
 Duplicate rows: 0
 Numeric columns: 2
-Bounds: [-11087791.623757223, 3326437.679376292, -10868231.916913, 3521423.284746215]
+Bounds: [-11087791.197677955, 3326437.845763506, -10868231.53584573, 3521423.6184041016]
 
 TX BOUNDARY
 ----------------------------------------

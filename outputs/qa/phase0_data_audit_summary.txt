@@ -1,0 +1,66 @@
+Phase 0 Data Audit Summary
+================================================================================
+Run timestamp (UTC): 2026-03-08T13:43:40.911091+00:00
+
+BANKS
+----------------------------------------
+Rows: 4394
+Columns: 25
+CRS: EPSG:4326
+Null geometries: 0
+Invalid geometries: 0
+Duplicate rows (non-geometry): 0
+
+AFS
+----------------------------------------
+Rows: 1476
+Columns: 27
+CRS: EPSG:4326
+Null geometries: 0
+Invalid geometries: 0
+Duplicate rows (non-geometry): 0
+
+MONEY_TRANSFER
+----------------------------------------
+Rows: 1516
+Columns: 26
+CRS: EPSG:4326
+Null geometries: 0
+Invalid geometries: 0
+Duplicate rows (non-geometry): 0
+
+CENSUS_TRACTS
+----------------------------------------
+Rows: 6896
+Columns: 104
+CRS: EPSG:4326
+Null geometries: 0
+Invalid geometries: 0
+Duplicate rows (non-geometry): 0
+
+CENSUS_BLOCKGROUPS
+----------------------------------------
+Rows: 18638
+Columns: 90
+CRS: EPSG:4326
+Null geometries: 0
+Invalid geometries: 0
+Duplicate rows (non-geometry): 0
+
+CENSUS SCHEMA CHECKS (PANEL READINESS)
+----------------------------------------
+Total checks: 12
+Passed: 12
+Failed: 0
+Detailed checks CSV: C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\banking_research\outputs\qa\census_schema_checks.csv
+
+BANK DEDUPLICATION
+----------------------------------------
+Rows before: 4394
+Rows in duplicate groups: 60
+Rows removed (duplicate group + deposits<=0): 31
+Rows after: 4363
+
+Diff CSV: C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\banking_research\outputs\qa\banks_baseline_vs_cleaned_diff.csv
+Removed rows CSV: C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\banking_research\outputs\qa\banks_removed_zero_deposit_duplicates.csv
+JSON report: C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\banking_research\outputs\qa\phase0_data_audit_report.json

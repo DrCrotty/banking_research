@@ -1,0 +1,13 @@
+check,status,passed,severity,details
+census_tracts:required_columns,PASS,True,error,All required columns present.
+census_blockgroups:required_columns,PASS,True,error,All required columns present.
+census_tracts:geoid_format,PASS,True,error,Invalid tract GEOID rows: 0
+census_blockgroups:geoid_format,PASS,True,error,Invalid blockgroup GEOID rows: 0
+census_tracts:unique_geoid_year,PASS,True,error,"Duplicate (GEOID, year) rows: 0"
+census_blockgroups:unique_geoid_year,PASS,True,error,"Duplicate (GEOID, year) rows: 0"
+census_tracts:year_numeric,PASS,True,error,Non-numeric year rows: 0
+census_tracts:year_reasonable_range,PASS,True,error,Year min/max: 2022/2022
+census_blockgroups:year_numeric,PASS,True,error,Non-numeric year rows: 0
+census_blockgroups:year_reasonable_range,PASS,True,error,Year min/max: 2022/2022
+census:year_set_consistency,PASS,True,error,Tract years=[2022]; Blockgroup years=[2022]
+census:blockgroup_parent_tract_exists,PASS,True,error,Blockgroups with missing parent tract GEOID: 0

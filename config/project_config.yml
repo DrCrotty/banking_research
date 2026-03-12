@@ -1,0 +1,21 @@
+﻿{
+  "project_root": ".",
+  "data": {
+    "inputs_dir": "inputs",
+    "banks_file": "inputs/traditional_banks_2022_clean.geojson",
+    "banks_cleaned_file": "data/processed/inputs_clean/traditional_banks_2022_clean_dedup.geojson",
+    "afs_file": "inputs/TX_predatory_lenders_locations.geojson",
+    "money_transfer_file": "inputs/TX_money_transfer_services.geojson",
+    "census_tracts_file": "inputs/tx_acs_tracts_2022.geojson",
+    "census_blockgroups_file": "inputs/tx_acs_blockgroups_2022.geojson"
+  },
+  "outputs": {
+    "qa_dir": "outputs/qa",
+    "logs_dir": "outputs/logs"
+  },
+  "pipeline": {
+    "default_phases": ["phase0", "phase1"],
+    "analysis_default_phases": ["phase2", "phase3", "phase4", "phase5", "phase6", "phase7"],
+    "stop_on_error": true
+  }
+}

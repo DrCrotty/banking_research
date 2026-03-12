@@ -13,9 +13,12 @@ This script:
 import geopandas as gpd
 import pandas as pd
 import numpy as np
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import seaborn as sns
 from pathlib import Path
+import argparse
 import warnings
 from typing import List, Dict, Tuple, Optional
 import logging
@@ -62,6 +65,8 @@ class MoneyTransferAnalyzer:
         # Load data
         self.tract_data = {}
         self.money_transfer_data = None
+        self.deposits_data = {}
+        self.cash_economy_data = {}
         self.results = {}
         
         self.load_data()
@@ -99,6 +104,80 @@ class MoneyTransferAnalyzer:
                 # Ensure CRS consistency
                 if self.tract_data[msa_name].crs != 'EPSG:3857':
                     self.tract_data[msa_name] = self.tract_data[msa_name].to_crs('EPSG:3857')
+
+        # Load deposits outputs from Phase 5 (if present)
+        for msa_name in self.msa_info.keys():
+            deposits_file = self.deposits_path / f"{msa_name}_deposits_analysis.csv"
+            if deposits_file.exists():
+                self.deposits_data[msa_name] = pd.read_csv(deposits_file)
+                logger.info(f"Loaded deposits data for {msa_name}: {len(self.deposits_data[msa_name])} rows")
+
+        # Load cash economy outputs from Phase 6 (if present)
+        for msa_name in self.msa_info.keys():
+            cash_file = self.cash_economy_path / f"{msa_name}_cash_economy_analysis.csv"
+            if cash_file.exists():
+                self.cash_economy_data[msa_name] = pd.read_csv(cash_file)
+                logger.info(f"Loaded cash economy data for {msa_name}: {len(self.cash_economy_data[msa_name])} rows")
+
+    def merge_external_covariates(self, msa_name: str, gdf: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
+        """
+        Merge Phase 5 deposits and Phase 6 cash-economy covariates into Phase 7 tract data.
+        Prefer GEOID merge; fall back to index alignment only when row counts match.
+        """
+        result = gdf.copy()
+
+        def _merge_or_align(source_df: pd.DataFrame, cols: List[str], source_label: str) -> None:
+            nonlocal result
+            if not cols:
+                return
+
+            if 'GEOID' in result.columns and 'GEOID' in source_df.columns:
+                merge_value_cols = [c for c in cols if c not in result.columns]
+                if merge_value_cols:
+                    left = result.copy()
+                    right = source_df[['GEOID'] + merge_value_cols].copy()
+
+                    # Normalize tract IDs so string/int GEOID encodings merge consistently.
+                    left['_GEOID_KEY'] = left['GEOID'].astype(str).str.replace(r'\\.0$', '', regex=True).str.zfill(11)
+                    right['_GEOID_KEY'] = right['GEOID'].astype(str).str.replace(r'\\.0$', '', regex=True).str.zfill(11)
+                    right = right.drop(columns=['GEOID']).drop_duplicates(subset=['_GEOID_KEY'])
+
+                    result = left.merge(right, on='_GEOID_KEY', how='left').drop(columns=['_GEOID_KEY'])
+                    logger.info(f"{msa_name}: merged {len(merge_value_cols)} {source_label} columns by GEOID")
+            elif len(source_df) == len(result):
+                added = 0
+                src = source_df.reset_index(drop=True)
+                for c in cols:
+                    if c not in result.columns and c in src.columns:
+                        result[c] = src[c].values
+                        added += 1
+                if added > 0:
+                    logger.warning(
+                        f"{msa_name}: aligned {added} {source_label} columns by row order "
+                        f"(GEOID unavailable in source)"
+                    )
+            else:
+                logger.warning(
+                    f"{msa_name}: could not merge {source_label} data "
+                    f"(row mismatch {len(source_df)} vs {len(result)} and no GEOID key)"
+                )
+
+        # Deposits from Phase 5
+        if msa_name in self.deposits_data:
+            dep_df = self.deposits_data[msa_name]
+            dep_cols = [c for c in dep_df.columns if 'deposits' in c]
+            _merge_or_align(dep_df, dep_cols, "deposits")
+
+        # Cash economy from Phase 6
+        if msa_name in self.cash_economy_data:
+            cash_df = self.cash_economy_data[msa_name]
+            cash_cols = [
+                c for c in cash_df.columns
+                if c in ['cash_economy_index', 'cash_employment_count', 'pct_cash_employment']
+            ]
+            _merge_or_align(cash_df, cash_cols, "cash-economy")
+
+        return result
     
     def identify_demographic_variables(self, gdf: gpd.GeoDataFrame) -> Dict[str, List[str]]:
         """
@@ -426,6 +505,9 @@ class MoneyTransferAnalyzer:
         
         # Method 5: 2SFCA
         result_gdf = self.aggregate_money_transfer_method5_2sfca(result_gdf)
+
+        # Merge downstream covariates needed for remittances/deposits tests
+        result_gdf = self.merge_external_covariates(msa_name, result_gdf)
         
         # Restore original money transfer data
         self.money_transfer_data = original_mt_data
@@ -615,6 +697,8 @@ class MoneyTransferAnalyzer:
                 output_file = self.money_transfer_path / f"{msa_name}_money_transfer_analysis.csv"
                 save_cols = [col for col in mt_gdf.columns 
                             if any(term in col for term in ['money_transfer', 'pct_', 'median_', 'deposits', 'cash_economy'])]
+                if 'GEOID' in mt_gdf.columns and 'GEOID' not in save_cols:
+                    save_cols = ['GEOID'] + save_cols
                 if save_cols:
                     mt_gdf[save_cols].to_csv(output_file, index=False)
         
@@ -638,7 +722,7 @@ class MoneyTransferAnalyzer:
         
         report_lines.append("HYPOTHESIS: Money transfer services explain lower bank deposits")
         report_lines.append("THEORY: Residents send money abroad (remittances) rather than depositing locally")
-        report_lines.append("PREDICTION: High money transfer accessibility → Lower bank deposits")
+        report_lines.append("PREDICTION: High money transfer accessibility -> Lower bank deposits")
         report_lines.append("")
         
         # Results by MSA
@@ -676,7 +760,7 @@ class MoneyTransferAnalyzer:
                     significance = "SIGNIFICANT" if mt_effect['significant'] else "NOT SIGNIFICANT"
                     direction = "NEGATIVE" if mt_effect['interpretation'] == 'negative_on_deposits' else "POSITIVE"
                     
-                    report_lines.append(f"\nRemittances → Deposits Relationship:")
+                    report_lines.append("\nRemittances -> Deposits Relationship:")
                     report_lines.append(f"  Effect: {direction}, p = {mt_effect['p_value']:.3f} ({significance})")
                     
                     if 'ols' in results[msa_name]['remittances_analysis']:
@@ -777,9 +861,9 @@ class MoneyTransferAnalyzer:
         print("="*80)
         
         if mt_effects:
-            print("Money Transfer → Deposits Effects:")
+            print("Money Transfer -> Deposits Effects:")
             for effect in mt_effects:
-                direction = "↓" if effect['negative'] else "↑"
+                direction = "down" if effect['negative'] else "up"
                 significance = "*" if effect['significant'] else ""
                 print(f"  {effect['msa']}: {direction} {significance}")
             
@@ -879,7 +963,14 @@ def main():
     """
     Main function to execute Phase 7 money transfer analysis
     """
-    base_path = r"C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad"
+    parser = argparse.ArgumentParser(description="Run Phase 7 money transfer/remittances analysis.")
+    parser.add_argument(
+        "--base-path",
+        default=str(Path(__file__).resolve().parents[1]),
+        help="Project root directory containing phase2/phase5/phase6 outputs.",
+    )
+    args = parser.parse_args()
+    base_path = args.base_path
     
     # Initialize analyzer
     analyzer = MoneyTransferAnalyzer(base_path)

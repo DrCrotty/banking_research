@@ -13,9 +13,12 @@ This script:
 import geopandas as gpd
 import pandas as pd
 import numpy as np
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import seaborn as sns
 from pathlib import Path
+import argparse
 import warnings
 from typing import List, Dict, Tuple, Optional
 import logging
@@ -38,7 +41,7 @@ class BankDepositsAnalyzer:
     Class to analyze bank deposits using the same spatial methods as accessibility analysis
     """
     
-    def __init__(self, base_path: str):
+    def __init__(self, base_path: str, banks_file: Optional[str] = None):
         """
         Initialize deposits analyzer
         
@@ -51,6 +54,7 @@ class BankDepositsAnalyzer:
         self.output_path = self.base_path / "phase2_outputs"
         self.deposits_path = self.base_path / "phase5_deposits_analysis"
         self.deposits_path.mkdir(exist_ok=True)
+        self.banks_file = Path(banks_file) if banks_file else None
         
         # MSA names and display names
         self.msa_info = {
@@ -83,7 +87,16 @@ class BankDepositsAnalyzer:
                 logger.info(f"Loaded tract data for {msa_name}: {len(self.tract_data[msa_name])} tracts")
         
         # Load original bank point data with deposits
-        banks_file = self.base_path / "inputs" / "traditional_banks_2022_clean.geojson"
+        # Prefer explicitly passed banks file; otherwise prefer deduped file if present.
+        if self.banks_file:
+            banks_file = self.banks_file
+            if not banks_file.is_absolute():
+                banks_file = self.base_path / banks_file
+        else:
+            deduped = self.base_path / "data" / "processed" / "inputs_clean" / "traditional_banks_2022_clean_dedup.geojson"
+            raw = self.base_path / "inputs" / "traditional_banks_2022_clean.geojson"
+            banks_file = deduped if deduped.exists() else raw
+
         if banks_file.exists():
             self.original_banks = gpd.read_file(banks_file)
             logger.info(f"Loaded original bank data: {len(self.original_banks)} bank locations")
@@ -333,6 +346,10 @@ class BankDepositsAnalyzer:
         logger.info("Method 5: Deposit aggregation with distance weighting...")
         
         result_gdf = tracts_gdf.copy()
+
+        # Distance calculations must happen in a shared projected CRS.
+        if banks_gdf.crs != result_gdf.crs:
+            banks_gdf = banks_gdf.to_crs(result_gdf.crs)
         
         # Use method 4 results but add distance weighting
         # For simplicity, use inverse distance weighting within 30-minute catchment
@@ -392,9 +409,11 @@ class BankDepositsAnalyzer:
             if msa_boundary.crs != self.original_banks.crs:
                 msa_boundary = msa_boundary.to_crs(self.original_banks.crs)
             
-            # Buffer MSA for edge effects
-            msa_buffered = msa_boundary.copy()
+            # Buffer in projected CRS so 20,000 means 20 km, then return to banks CRS for clip.
+            buffer_crs = "EPSG:3857"
+            msa_buffered = msa_boundary.to_crs(buffer_crs)
             msa_buffered.geometry = msa_buffered.geometry.buffer(20000)  # 20km buffer
+            msa_buffered = msa_buffered.to_crs(self.original_banks.crs)
             
             # Clip banks
             banks_clipped = gpd.clip(self.original_banks, msa_buffered)
@@ -604,6 +623,8 @@ class BankDepositsAnalyzer:
                 # Save key columns
                 save_cols = [col for col in deposits_gdf.columns 
                            if any(term in col for term in ['deposits', 'pct_', 'median_', 'pop_density', 'employment'])]
+                if 'GEOID' in deposits_gdf.columns and 'GEOID' not in save_cols:
+                    save_cols = ['GEOID'] + save_cols
                 if save_cols:
                     deposits_gdf[save_cols].to_csv(output_file, index=False)
         
@@ -801,10 +822,22 @@ def main():
     """
     Main function to execute Phase 5 deposits analysis
     """
-    base_path = r"C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad"
+    parser = argparse.ArgumentParser(description="Run Phase 5 bank deposits analysis.")
+    parser.add_argument(
+        "--base-path",
+        default=str(Path(__file__).resolve().parents[1]),
+        help="Project root directory containing phase2_outputs.",
+    )
+    parser.add_argument(
+        "--banks-file",
+        default=None,
+        help="Optional path to bank point file. Defaults to deduped file when available.",
+    )
+    args = parser.parse_args()
+    base_path = args.base_path
     
     # Initialize analyzer
-    analyzer = BankDepositsAnalyzer(base_path)
+    analyzer = BankDepositsAnalyzer(base_path=base_path, banks_file=args.banks_file)
     
     # Run complete analysis
     analyzer.run_complete_deposits_analysis()

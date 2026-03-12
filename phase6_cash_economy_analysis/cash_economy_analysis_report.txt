@@ -1,7 +1,7 @@
 ====================================================================================================
 CASH ECONOMY INDEX ANALYSIS - BANK TARGETING HYPOTHESIS
 ====================================================================================================
-Analysis Date: 2025-06-04 11:43:42
+Analysis Date: 2026-03-09 11:07:46
 
 HYPOTHESIS: Banks target areas with high cash-based employment
 PREDICTION: Cash Economy Index should correlate with:
@@ -24,35 +24,35 @@ RESULTS BY MSA
 
 AUSTIN
 ------------------------------
-Cash Economy Index - Mean: 12.42%, Std: 5.43%
-Correlation with % Hispanic: r = 0.458
-Regression: Cash Economy → Deposits
+Cash Economy Index - Mean: 12.31%, Std: 5.40%
+Correlation with % Hispanic: r = 0.482
+Regression: Cash Economy -> Deposits
   Effect: NEGATIVE, p = 0.000 (SIGNIFICANT)
 
 DALLAS-FORT WORTH
 ------------------------------
-Cash Economy Index - Mean: 14.47%, Std: 5.47%
-Correlation with % Hispanic: r = 0.626
-Regression: Cash Economy → Deposits
-  Effect: NEGATIVE, p = 0.101 (NOT SIGNIFICANT)
+Cash Economy Index - Mean: 14.45%, Std: 5.47%
+Correlation with % Hispanic: r = 0.634
+Regression: Cash Economy -> Deposits
+  Effect: NEGATIVE, p = 0.118 (NOT SIGNIFICANT)
 
 HOUSTON
 ------------------------------
-Cash Economy Index - Mean: 15.45%, Std: 6.58%
+Cash Economy Index - Mean: 15.46%, Std: 6.58%
 Correlation with % Hispanic: r = 0.570
-Regression: Cash Economy → Deposits
+Regression: Cash Economy -> Deposits
   Effect: NEGATIVE, p = 0.000 (SIGNIFICANT)
 
 SAN ANTONIO
 ------------------------------
-Cash Economy Index - Mean: 14.68%, Std: 5.15%
-Correlation with % Hispanic: r = 0.269
-Regression: Cash Economy → Deposits
-  Effect: NEGATIVE, p = 0.035 (SIGNIFICANT)
+Cash Economy Index - Mean: 14.64%, Std: 5.15%
+Correlation with % Hispanic: r = 0.272
+Regression: Cash Economy -> Deposits
+  Effect: NEGATIVE, p = 0.037 (SIGNIFICANT)
 
 
 OVERALL CONCLUSIONS
 ==================================================
 Hispanic Covariance Test:
-  Average correlation across MSAs: 0.481
+  Average correlation across MSAs: 0.490
   Conclusion: MODERATE covariance confirmed

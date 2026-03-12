@@ -1,0 +1,38 @@
+{
+  "phase5": {
+    "script": "phase5_bank_deposit_neighboghood_analysis_060325.py",
+    "command": [
+      "python",
+      "C:\\Users\\seancrotty\\Dropbox\\Current_Projects\\banks_pred_trad\\banking_research\\scripts\\phase5_bank_deposit_neighboghood_analysis_060325.py",
+      "--base-path",
+      "."
+    ],
+    "return_code": 0,
+    "duration_sec": 33.57,
+    "log_file": "C:\\Users\\seancrotty\\Dropbox\\Current_Projects\\banks_pred_trad\\banking_research\\outputs\\logs\\phase5_20260309_110658.log"
+  },
+  "phase6": {
+    "script": "phase6_cash_economy_index_analysis_060325.py",
+    "command": [
+      "python",
+      "C:\\Users\\seancrotty\\Dropbox\\Current_Projects\\banks_pred_trad\\banking_research\\scripts\\phase6_cash_economy_index_analysis_060325.py",
+      "--base-path",
+      "."
+    ],
+    "return_code": 0,
+    "duration_sec": 14.55,
+    "log_file": "C:\\Users\\seancrotty\\Dropbox\\Current_Projects\\banks_pred_trad\\banking_research\\outputs\\logs\\phase6_20260309_110731.log"
+  },
+  "phase7": {
+    "script": "phase7_money_transfer_remittances_analysis_060325.py",
+    "command": [
+      "python",
+      "C:\\Users\\seancrotty\\Dropbox\\Current_Projects\\banks_pred_trad\\banking_research\\scripts\\phase7_money_transfer_remittances_analysis_060325.py",
+      "--base-path",
+      "."
+    ],
+    "return_code": 0,
+    "duration_sec": 45.19,
+    "log_file": "C:\\Users\\seancrotty\\Dropbox\\Current_Projects\\banks_pred_trad\\banking_research\\outputs\\logs\\phase7_20260309_110746.log"
+  }
+}

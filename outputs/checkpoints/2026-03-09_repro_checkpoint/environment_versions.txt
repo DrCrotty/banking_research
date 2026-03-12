@@ -1,0 +1,8 @@
+3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)]
+Windows-11-10.0.22631-SP0
+
+sklearn=1.8.0
+statsmodels=0.14.6
+geopandas=1.0.1
+pandas=2.2.2
+numpy=2.4.2

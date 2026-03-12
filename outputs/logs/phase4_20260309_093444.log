@@ -1,0 +1,91 @@
+phase=phase4
+command=python C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\banking_research\scripts\phase4_statistical_analysis_access_predictors_060325.py --base-path .
+return_code=0
+duration_sec=123.71
+
+=== STDOUT ===
+
+================================================================================
+PHASE 4 STATISTICAL ANALYSIS COMPLETED
+================================================================================
+Analyzed 4 MSAs with demographic predictors
+Results saved to: phase4_statistics
+
+Key outputs:
+- Correlation heatmaps for each MSA and service type
+- Comprehensive statistical summary report
+- Detailed correlation and regression results (CSV)
+- Comparative analysis across all Texas MSAs
+- Focus on Hispanic ethnicity, public transit, and rental housing
+
+
+=== STDERR ===
+2026-03-09 09:34:47,966 - INFO - Loading Phase 2 results for statistical analysis...
+2026-03-09 09:34:50,653 - INFO - Loaded austin_msa: 520 tracts
+2026-03-09 09:34:57,652 - INFO - Loaded dfw_msa: 1736 tracts
+2026-03-09 09:35:04,156 - INFO - Loaded houston_msa: 1647 tracts
+2026-03-09 09:35:06,794 - INFO - Loaded san_antonio_msa: 527 tracts
+2026-03-09 09:35:06,794 - INFO - Starting Phase 4 complete statistical analysis...
+2026-03-09 09:35:06,794 - INFO - Running statistical analysis for all MSAs...
+2026-03-09 09:35:06,794 - INFO - Preparing data for statistical analysis...
+2026-03-09 09:35:06,890 - INFO - Data preparation completed
+2026-03-09 09:35:06,890 - INFO - Calculating correlations...
+2026-03-09 09:35:06,890 - INFO - Processing correlations: austin_msa - banks
+2026-03-09 09:35:06,893 - INFO - Processing correlations: austin_msa - afs
+2026-03-09 09:35:06,896 - INFO - Processing correlations: dfw_msa - banks
+2026-03-09 09:35:06,902 - INFO - Processing correlations: dfw_msa - afs
+2026-03-09 09:35:06,907 - INFO - Processing correlations: houston_msa - banks
+2026-03-09 09:35:06,913 - INFO - Processing correlations: houston_msa - afs
+2026-03-09 09:35:06,919 - INFO - Processing correlations: san_antonio_msa - banks
+2026-03-09 09:35:06,923 - INFO - Processing correlations: san_antonio_msa - afs
+2026-03-09 09:35:06,925 - INFO - Running regression analyses...
+2026-03-09 09:35:06,926 - INFO - Regression: austin_msa - banks - banks_2sfca_method5
+2026-03-09 09:35:07,498 - INFO - Regression: austin_msa - banks - banks_count_method1
+2026-03-09 09:35:08,069 - INFO - Regression: austin_msa - banks - banks_count_method2
+2026-03-09 09:35:08,672 - INFO - Regression: austin_msa - banks - banks_count_method3
+2026-03-09 09:35:09,225 - INFO - Regression: austin_msa - banks - banks_count_method4
+2026-03-09 09:35:09,820 - INFO - Regression: austin_msa - afs - afs_2sfca_method5
+2026-03-09 09:35:10,554 - INFO - Regression: austin_msa - afs - afs_count_method1
+2026-03-09 09:35:10,982 - INFO - Regression: austin_msa - afs - afs_count_method2
+2026-03-09 09:35:11,464 - INFO - Regression: austin_msa - afs - afs_count_method3
+2026-03-09 09:35:11,985 - INFO - Regression: austin_msa - afs - afs_count_method4
+2026-03-09 09:35:12,524 - INFO - Regression: dfw_msa - banks - banks_2sfca_method5
+2026-03-09 09:35:14,507 - INFO - Regression: dfw_msa - banks - banks_count_method1
+2026-03-09 09:35:16,967 - INFO - Regression: dfw_msa - banks - banks_count_method2
+2026-03-09 09:35:19,155 - INFO - Regression: dfw_msa - banks - banks_count_method3
+2026-03-09 09:35:21,305 - INFO - Regression: dfw_msa - banks - banks_count_method4
+2026-03-09 09:35:23,493 - INFO - Regression: dfw_msa - afs - afs_2sfca_method5
+2026-03-09 09:35:25,936 - INFO - Regression: dfw_msa - afs - afs_count_method1
+2026-03-09 09:35:28,195 - INFO - Regression: dfw_msa - afs - afs_count_method2
+2026-03-09 09:35:30,510 - INFO - Regression: dfw_msa - afs - afs_count_method3
+2026-03-09 09:35:34,190 - INFO - Regression: dfw_msa - afs - afs_count_method4
+2026-03-09 09:35:39,237 - INFO - Regression: houston_msa - banks - banks_2sfca_method5
+2026-03-09 09:35:43,461 - INFO - Regression: houston_msa - banks - banks_count_method1
+2026-03-09 09:35:47,051 - INFO - Regression: houston_msa - banks - banks_count_method2
+2026-03-09 09:35:51,214 - INFO - Regression: houston_msa - banks - banks_count_method3
+2026-03-09 09:35:55,521 - INFO - Regression: houston_msa - banks - banks_count_method4
+2026-03-09 09:35:59,503 - INFO - Regression: houston_msa - afs - afs_2sfca_method5
+2026-03-09 09:36:03,786 - INFO - Regression: houston_msa - afs - afs_count_method1
+2026-03-09 09:36:07,554 - INFO - Regression: houston_msa - afs - afs_count_method2
+2026-03-09 09:36:10,692 - INFO - Regression: houston_msa - afs - afs_count_method3
+2026-03-09 09:36:14,339 - INFO - Regression: houston_msa - afs - afs_count_method4
+2026-03-09 09:36:18,059 - INFO - Regression: san_antonio_msa - banks - banks_2sfca_method5
+2026-03-09 09:36:19,334 - INFO - Regression: san_antonio_msa - banks - banks_count_method1
+2026-03-09 09:36:20,416 - INFO - Regression: san_antonio_msa - banks - banks_count_method2
+2026-03-09 09:36:21,402 - INFO - Regression: san_antonio_msa - banks - banks_count_method3
+2026-03-09 09:36:22,481 - INFO - Regression: san_antonio_msa - banks - banks_count_method4
+2026-03-09 09:36:23,742 - INFO - Regression: san_antonio_msa - afs - afs_2sfca_method5
+2026-03-09 09:36:24,818 - INFO - Regression: san_antonio_msa - afs - afs_count_method1
+2026-03-09 09:36:25,605 - INFO - Regression: san_antonio_msa - afs - afs_count_method2
+2026-03-09 09:36:26,481 - INFO - Regression: san_antonio_msa - afs - afs_count_method3
+2026-03-09 09:36:27,300 - INFO - Regression: san_antonio_msa - afs - afs_count_method4
+2026-03-09 09:36:28,048 - INFO - Creating correlation heatmaps...
+2026-03-09 09:36:45,362 - INFO - Correlation heatmaps saved
+2026-03-09 09:36:45,362 - INFO - Generating summary report...
+2026-03-09 09:36:45,382 - INFO - Summary report saved to phase4_statistics\phase4_statistical_summary.txt
+2026-03-09 09:36:45,382 - INFO - Exporting detailed results...
+2026-03-09 09:36:45,449 - INFO - Detailed results exported
+2026-03-09 09:36:45,449 - INFO - Creating comparative analysis...
+2026-03-09 09:36:47,109 - INFO - Comparative analysis completed
+2026-03-09 09:36:47,110 - INFO - Phase 4 statistical analysis completed!
+2026-03-09 09:36:47,110 - INFO - All results saved to: phase4_statistics

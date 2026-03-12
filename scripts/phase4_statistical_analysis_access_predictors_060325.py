@@ -13,20 +13,30 @@ This script:
 import geopandas as gpd
 import pandas as pd
 import numpy as np
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import seaborn as sns
 from pathlib import Path
+import argparse
 import warnings
 from typing import List, Dict, Tuple, Optional
 import logging
 from scipy import stats
-from sklearn.preprocessing import StandardScaler
-from sklearn.linear_model import LinearRegression, LassoCV
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.model_selection import cross_val_score
-from sklearn.metrics import r2_score, mean_squared_error
-import statsmodels.api as sm
-from statsmodels.stats.outliers_influence import variance_inflation_factor
+
+try:
+    from sklearn.preprocessing import StandardScaler
+    from sklearn.linear_model import LassoCV
+    from sklearn.ensemble import RandomForestRegressor
+    SKLEARN_AVAILABLE = True
+except ImportError:
+    SKLEARN_AVAILABLE = False
+
+try:
+    import statsmodels.api as sm
+    STATSMODELS_AVAILABLE = True
+except ImportError:
+    STATSMODELS_AVAILABLE = False
 
 # Configure logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -442,13 +452,27 @@ class TexasFinancialStatistics:
         
         if len(filtered_vars) == 0:
             return {'error': 'No variables remaining after correlation filtering'}
+
+        if not STATSMODELS_AVAILABLE:
+            return {
+                'error': (
+                    'statsmodels not installed in active environment; '
+                    'regression outputs skipped. Correlation outputs remain available.'
+                )
+            }
         
         X = X_data_filtered
         
         # Standardize variables
-        scaler = StandardScaler()
-        X_scaled = scaler.fit_transform(X)
-        X_scaled_df = pd.DataFrame(X_scaled, columns=filtered_vars, index=X.index)
+        if SKLEARN_AVAILABLE:
+            scaler = StandardScaler()
+            X_scaled = scaler.fit_transform(X)
+            X_scaled_df = pd.DataFrame(X_scaled, columns=filtered_vars, index=X.index)
+        else:
+            # Fallback z-score standardization when sklearn is unavailable
+            X_scaled_df = (X - X.mean()) / X.std(ddof=0).replace(0, 1)
+            X_scaled_df = X_scaled_df.fillna(0)
+            X_scaled = X_scaled_df.to_numpy()
         
         results = {}
         
@@ -467,27 +491,33 @@ class TexasFinancialStatistics:
                 'significant_vars': ols_model.pvalues[ols_model.pvalues < 0.05].index.tolist()
             }
             
-            # 2. Lasso Regression (for variable selection)
-            lasso = LassoCV(cv=5, random_state=42, max_iter=2000)
-            lasso.fit(X_scaled, y)
-            
-            results['lasso'] = {
-                'alpha': lasso.alpha_,
-                'r_squared': lasso.score(X_scaled, y),
-                'selected_vars': [var for var, coef in zip(filtered_vars, lasso.coef_) if abs(coef) > 1e-6],
-                'coefficients': dict(zip(filtered_vars, lasso.coef_))
-            }
-            
-            # 3. Random Forest (for feature importance)
-            rf = RandomForestRegressor(n_estimators=100, random_state=42)
-            rf.fit(X_scaled, y)
-            
-            results['random_forest'] = {
-                'r_squared': rf.score(X_scaled, y),
-                'feature_importance': dict(zip(filtered_vars, rf.feature_importances_)),
-                'top_features': sorted(zip(filtered_vars, rf.feature_importances_), 
-                                     key=lambda x: x[1], reverse=True)[:10]
-            }
+            if SKLEARN_AVAILABLE:
+                # 2. Lasso Regression (for variable selection)
+                lasso = LassoCV(cv=5, random_state=42, max_iter=2000)
+                lasso.fit(X_scaled, y)
+                
+                results['lasso'] = {
+                    'alpha': lasso.alpha_,
+                    'r_squared': lasso.score(X_scaled, y),
+                    'selected_vars': [var for var, coef in zip(filtered_vars, lasso.coef_) if abs(coef) > 1e-6],
+                    'coefficients': dict(zip(filtered_vars, lasso.coef_))
+                }
+                
+                # 3. Random Forest (for feature importance)
+                rf = RandomForestRegressor(n_estimators=100, random_state=42)
+                rf.fit(X_scaled, y)
+                
+                results['random_forest'] = {
+                    'r_squared': rf.score(X_scaled, y),
+                    'feature_importance': dict(zip(filtered_vars, rf.feature_importances_)),
+                    'top_features': sorted(zip(filtered_vars, rf.feature_importances_), 
+                                         key=lambda x: x[1], reverse=True)[:10]
+                }
+            else:
+                results['sklearn_unavailable'] = (
+                    "sklearn not installed in active environment; "
+                    "returned OLS-only regression output."
+                )
             
         except Exception as e:
             results['error'] = str(e)
@@ -838,7 +868,15 @@ def main():
     """
     Main function to execute Phase 4 statistical analysis
     """
-    base_path = r"C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad"
+    parser = argparse.ArgumentParser(description="Run Phase 4 statistical analysis.")
+    parser.add_argument(
+        "--base-path",
+        default=str(Path(__file__).resolve().parents[1]),
+        help="Project root directory containing phase2_outputs.",
+    )
+    args = parser.parse_args()
+
+    base_path = args.base_path
     
     # Initialize statistical analyzer
     analyzer = TexasFinancialStatistics(base_path)

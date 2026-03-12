@@ -1,0 +1,5 @@
+metric,value
+rows_before,4394
+duplicate_group_rows,60
+rows_removed_zero_deposit_duplicates,31
+rows_after,4363

@@ -1,0 +1,261 @@
+phase=phase7
+command=python C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\banking_research\scripts\phase7_money_transfer_remittances_analysis_060325.py --base-path .
+return_code=0
+duration_sec=45.19
+
+=== STDOUT ===
+
+================================================================================
+MONEY TRANSFER SERVICES & REMITTANCES ANALYSIS
+================================================================================
+Money Transfer -> Deposits Effects:
+  Austin: up *
+  Dallas-Fort Worth: up *
+  Houston: up *
+  San Antonio: up *
+
+Significant negative effects: 0/4
+Conclusion: DOES NOT SUPPORT the remittances hypothesis
+
+Full report: phase7_money_transfer_analysis\money_transfer_analysis_report.txt
+
+
+=== STDERR ===
+2026-03-09 11:07:50,390 - INFO - Loading data for money transfer analysis...
+2026-03-09 11:07:50,554 - INFO - Loaded money transfer services: 1516 locations
+2026-03-09 11:07:50,558 - INFO - Converted money transfer data to EPSG:3857
+2026-03-09 11:07:51,916 - INFO - Loaded austin_msa: 520 tracts
+2026-03-09 11:07:55,548 - INFO - Loaded dfw_msa: 1736 tracts
+2026-03-09 11:07:58,640 - INFO - Loaded houston_msa: 1647 tracts
+2026-03-09 11:08:00,046 - INFO - Loaded san_antonio_msa: 527 tracts
+2026-03-09 11:08:00,056 - INFO - Loaded deposits data for austin_msa: 520 rows
+2026-03-09 11:08:00,067 - INFO - Loaded deposits data for dfw_msa: 1736 rows
+2026-03-09 11:08:00,081 - INFO - Loaded deposits data for houston_msa: 1647 rows
+2026-03-09 11:08:00,088 - INFO - Loaded deposits data for san_antonio_msa: 527 rows
+2026-03-09 11:08:00,094 - INFO - Loaded cash economy data for austin_msa: 520 rows
+2026-03-09 11:08:00,105 - INFO - Loaded cash economy data for dfw_msa: 1736 rows
+2026-03-09 11:08:00,115 - INFO - Loaded cash economy data for houston_msa: 1647 rows
+2026-03-09 11:08:00,122 - INFO - Loaded cash economy data for san_antonio_msa: 527 rows
+2026-03-09 11:08:00,122 - INFO - Starting complete money transfer analysis...
+2026-03-09 11:08:00,122 - INFO - Processing austin_msa...
+2026-03-09 11:08:00,122 - INFO - Processing money transfer accessibility for austin_msa...
+2026-03-09 11:08:00,248 - INFO - austin_msa: 107 money transfer services
+2026-03-09 11:08:00,248 - INFO - Method 1: Counting money transfer services within tract polygons...
+2026-03-09 11:08:00,256 - INFO - Method 1 complete: 99 total money transfer services
+2026-03-09 11:08:00,257 - INFO - Method 2: Counting money transfer services within 402.34m buffered tracts...
+2026-03-09 11:08:01,003 - INFO - Method 2 complete: 251 total services
+2026-03-09 11:08:01,004 - INFO - Method 3: Counting money transfer services within 8046.72m of tract centroids...
+2026-03-09 11:08:01,025 - INFO - Method 3 complete: 2624 total services
+2026-03-09 11:08:01,025 - INFO - Method 4: Counting money transfer services within 30-minute travel time (~28163m)...
+2026-03-09 11:08:01,069 - INFO - Method 4 complete: 18335 total services
+2026-03-09 11:08:01,072 - INFO - Method 5: Computing 2SFCA accessibility for money transfer services...
+2026-03-09 11:08:01,078 - INFO - Step 1: Computing service-to-population ratios...
+2026-03-09 11:08:01,081 - INFO - Step 2: Computing tract accessibility scores...
+2026-03-09 11:08:01,091 - INFO - Method 5 complete: Mean accessibility = 0.46
+2026-03-09 11:08:01,096 - INFO - austin_msa: merged 5 deposits columns by GEOID
+2026-03-09 11:08:01,101 - INFO - austin_msa: merged 3 cash-economy columns by GEOID
+2026-03-09 11:08:01,101 - INFO - Analyzing money transfer correlations for austin_msa...
+2026-03-09 11:08:01,101 - INFO - Identifying demographic variables...
+2026-03-09 11:08:01,102 - INFO - race_ethnicity: 20 variables found
+2026-03-09 11:08:01,102 - INFO -   white_alone
+2026-03-09 11:08:01,102 - INFO -   black_alone
+2026-03-09 11:08:01,102 - INFO -   american_indian_alone
+2026-03-09 11:08:01,102 - INFO -   asian_alone
+2026-03-09 11:08:01,102 - INFO -   pacific_islander_alone
+2026-03-09 11:08:01,102 - INFO -   other_race_alone
+2026-03-09 11:08:01,102 - INFO -   two_or_more_races
+2026-03-09 11:08:01,102 - INFO -   hispanic_any_race
+2026-03-09 11:08:01,102 - INFO -   chinese
+2026-03-09 11:08:01,102 - INFO -   filipino
+2026-03-09 11:08:01,103 - INFO -   japanese
+2026-03-09 11:08:01,103 - INFO -   korean
+2026-03-09 11:08:01,103 - INFO -   vietnamese
+2026-03-09 11:08:01,103 - INFO -   other_asian
+2026-03-09 11:08:01,103 - INFO -   speaks_asian_pi
+2026-03-09 11:08:01,103 - INFO -   pct_white_alone
+2026-03-09 11:08:01,103 - INFO -   pct_black_alone
+2026-03-09 11:08:01,103 - INFO -   pct_other_race_alone
+2026-03-09 11:08:01,103 - INFO -   pct_two_or_more_races
+2026-03-09 11:08:01,103 - INFO -   pct_hispanic_any_race
+2026-03-09 11:08:01,103 - INFO - ancestry: 10 variables found
+2026-03-09 11:08:01,103 - INFO -   german
+2026-03-09 11:08:01,103 - INFO -   irish
+2026-03-09 11:08:01,103 - INFO -   english
+2026-03-09 11:08:01,103 - INFO -   italian
+2026-03-09 11:08:01,103 - INFO -   polish
+2026-03-09 11:08:01,103 - INFO -   mexican
+2026-03-09 11:08:01,103 - INFO -   arab
+2026-03-09 11:08:01,104 - INFO -   subsaharan_african
+2026-03-09 11:08:01,104 - INFO -   speaks_only_english
+2026-03-09 11:08:01,104 - INFO -   speaks_spanish
+2026-03-09 11:08:01,104 - INFO - language: 1 variables found
+2026-03-09 11:08:01,104 - INFO -   speaks_other
+2026-03-09 11:08:01,108 - INFO - Testing remittances-deposits relationship for austin_msa...
+2026-03-09 11:08:01,132 - INFO - Processing dfw_msa...
+2026-03-09 11:08:01,132 - INFO - Processing money transfer accessibility for dfw_msa...
+2026-03-09 11:08:01,176 - INFO - dfw_msa: 336 money transfer services
+2026-03-09 11:08:01,176 - INFO - Method 1: Counting money transfer services within tract polygons...
+2026-03-09 11:08:01,187 - INFO - Method 1 complete: 321 total money transfer services
+2026-03-09 11:08:01,188 - INFO - Method 2: Counting money transfer services within 402.34m buffered tracts...
+2026-03-09 11:08:03,396 - INFO - Method 2 complete: 848 total services
+2026-03-09 11:08:03,399 - INFO - Method 3: Counting money transfer services within 8046.72m of tract centroids...
+2026-03-09 11:08:03,463 - INFO - Method 3 complete: 11867 total services
+2026-03-09 11:08:03,465 - INFO - Method 4: Counting money transfer services within 30-minute travel time (~28163m)...
+2026-03-09 11:08:03,679 - INFO - Method 4 complete: 115250 total services
+2026-03-09 11:08:03,689 - INFO - Method 5: Computing 2SFCA accessibility for money transfer services...
+2026-03-09 11:08:03,706 - INFO - Step 1: Computing service-to-population ratios...
+2026-03-09 11:08:03,722 - INFO - Step 2: Computing tract accessibility scores...
+2026-03-09 11:08:03,755 - INFO - Method 5 complete: Mean accessibility = 0.44
+2026-03-09 11:08:03,765 - INFO - dfw_msa: merged 5 deposits columns by GEOID
+2026-03-09 11:08:03,774 - INFO - dfw_msa: merged 3 cash-economy columns by GEOID
+2026-03-09 11:08:03,774 - INFO - Analyzing money transfer correlations for dfw_msa...
+2026-03-09 11:08:03,774 - INFO - Identifying demographic variables...
+2026-03-09 11:08:03,775 - INFO - race_ethnicity: 20 variables found
+2026-03-09 11:08:03,775 - INFO -   white_alone
+2026-03-09 11:08:03,775 - INFO -   black_alone
+2026-03-09 11:08:03,775 - INFO -   american_indian_alone
+2026-03-09 11:08:03,775 - INFO -   asian_alone
+2026-03-09 11:08:03,775 - INFO -   pacific_islander_alone
+2026-03-09 11:08:03,775 - INFO -   other_race_alone
+2026-03-09 11:08:03,775 - INFO -   two_or_more_races
+2026-03-09 11:08:03,775 - INFO -   hispanic_any_race
+2026-03-09 11:08:03,775 - INFO -   chinese
+2026-03-09 11:08:03,775 - INFO -   filipino
+2026-03-09 11:08:03,775 - INFO -   japanese
+2026-03-09 11:08:03,775 - INFO -   korean
+2026-03-09 11:08:03,775 - INFO -   vietnamese
+2026-03-09 11:08:03,775 - INFO -   other_asian
+2026-03-09 11:08:03,775 - INFO -   speaks_asian_pi
+2026-03-09 11:08:03,775 - INFO -   pct_white_alone
+2026-03-09 11:08:03,776 - INFO -   pct_black_alone
+2026-03-09 11:08:03,776 - INFO -   pct_other_race_alone
+2026-03-09 11:08:03,776 - INFO -   pct_two_or_more_races
+2026-03-09 11:08:03,776 - INFO -   pct_hispanic_any_race
+2026-03-09 11:08:03,776 - INFO - ancestry: 10 variables found
+2026-03-09 11:08:03,776 - INFO -   german
+2026-03-09 11:08:03,776 - INFO -   irish
+2026-03-09 11:08:03,776 - INFO -   english
+2026-03-09 11:08:03,776 - INFO -   italian
+2026-03-09 11:08:03,776 - INFO -   polish
+2026-03-09 11:08:03,776 - INFO -   mexican
+2026-03-09 11:08:03,776 - INFO -   arab
+2026-03-09 11:08:03,776 - INFO -   subsaharan_african
+2026-03-09 11:08:03,776 - INFO -   speaks_only_english
+2026-03-09 11:08:03,776 - INFO -   speaks_spanish
+2026-03-09 11:08:03,776 - INFO - language: 1 variables found
+2026-03-09 11:08:03,776 - INFO -   speaks_other
+2026-03-09 11:08:03,785 - INFO - Testing remittances-deposits relationship for dfw_msa...
+2026-03-09 11:08:03,835 - INFO - Processing houston_msa...
+2026-03-09 11:08:03,835 - INFO - Processing money transfer accessibility for houston_msa...
+2026-03-09 11:08:04,018 - INFO - houston_msa: 378 money transfer services
+2026-03-09 11:08:04,019 - INFO - Method 1: Counting money transfer services within tract polygons...
+2026-03-09 11:08:04,033 - INFO - Method 1 complete: 362 total money transfer services
+2026-03-09 11:08:04,033 - INFO - Method 2: Counting money transfer services within 402.34m buffered tracts...
+2026-03-09 11:08:05,873 - INFO - Method 2 complete: 996 total services
+2026-03-09 11:08:05,877 - INFO - Method 3: Counting money transfer services within 8046.72m of tract centroids...
+2026-03-09 11:08:05,943 - INFO - Method 3 complete: 15553 total services
+2026-03-09 11:08:05,945 - INFO - Method 4: Counting money transfer services within 30-minute travel time (~28163m)...
+2026-03-09 11:08:06,183 - INFO - Method 4 complete: 139555 total services
+2026-03-09 11:08:06,195 - INFO - Method 5: Computing 2SFCA accessibility for money transfer services...
+2026-03-09 11:08:06,212 - INFO - Step 1: Computing service-to-population ratios...
+2026-03-09 11:08:06,230 - INFO - Step 2: Computing tract accessibility scores...
+2026-03-09 11:08:06,263 - INFO - Method 5 complete: Mean accessibility = 0.54
+2026-03-09 11:08:06,274 - INFO - houston_msa: merged 5 deposits columns by GEOID
+2026-03-09 11:08:06,283 - INFO - houston_msa: merged 3 cash-economy columns by GEOID
+2026-03-09 11:08:06,283 - INFO - Analyzing money transfer correlations for houston_msa...
+2026-03-09 11:08:06,283 - INFO - Identifying demographic variables...
+2026-03-09 11:08:06,284 - INFO - race_ethnicity: 20 variables found
+2026-03-09 11:08:06,284 - INFO -   white_alone
+2026-03-09 11:08:06,284 - INFO -   black_alone
+2026-03-09 11:08:06,284 - INFO -   american_indian_alone
+2026-03-09 11:08:06,284 - INFO -   asian_alone
+2026-03-09 11:08:06,284 - INFO -   pacific_islander_alone
+2026-03-09 11:08:06,284 - INFO -   other_race_alone
+2026-03-09 11:08:06,284 - INFO -   two_or_more_races
+2026-03-09 11:08:06,284 - INFO -   hispanic_any_race
+2026-03-09 11:08:06,284 - INFO -   chinese
+2026-03-09 11:08:06,284 - INFO -   filipino
+2026-03-09 11:08:06,284 - INFO -   japanese
+2026-03-09 11:08:06,284 - INFO -   korean
+2026-03-09 11:08:06,284 - INFO -   vietnamese
+2026-03-09 11:08:06,284 - INFO -   other_asian
+2026-03-09 11:08:06,284 - INFO -   speaks_asian_pi
+2026-03-09 11:08:06,284 - INFO -   pct_white_alone
+2026-03-09 11:08:06,284 - INFO -   pct_black_alone
+2026-03-09 11:08:06,284 - INFO -   pct_other_race_alone
+2026-03-09 11:08:06,284 - INFO -   pct_two_or_more_races
+2026-03-09 11:08:06,285 - INFO -   pct_hispanic_any_race
+2026-03-09 11:08:06,285 - INFO - ancestry: 10 variables found
+2026-03-09 11:08:06,285 - INFO -   german
+2026-03-09 11:08:06,285 - INFO -   irish
+2026-03-09 11:08:06,285 - INFO -   english
+2026-03-09 11:08:06,285 - INFO -   italian
+2026-03-09 11:08:06,285 - INFO -   polish
+2026-03-09 11:08:06,285 - INFO -   mexican
+2026-03-09 11:08:06,285 - INFO -   arab
+2026-03-09 11:08:06,285 - INFO -   subsaharan_african
+2026-03-09 11:08:06,285 - INFO -   speaks_only_english
+2026-03-09 11:08:06,285 - INFO -   speaks_spanish
+2026-03-09 11:08:06,285 - INFO - language: 1 variables found
+2026-03-09 11:08:06,285 - INFO -   speaks_other
+2026-03-09 11:08:06,293 - INFO - Testing remittances-deposits relationship for houston_msa...
+2026-03-09 11:08:06,343 - INFO - Processing san_antonio_msa...
+2026-03-09 11:08:06,343 - INFO - Processing money transfer accessibility for san_antonio_msa...
+2026-03-09 11:08:06,407 - INFO - san_antonio_msa: 119 money transfer services
+2026-03-09 11:08:06,408 - INFO - Method 1: Counting money transfer services within tract polygons...
+2026-03-09 11:08:06,413 - INFO - Method 1 complete: 105 total money transfer services
+2026-03-09 11:08:06,413 - INFO - Method 2: Counting money transfer services within 402.34m buffered tracts...
+2026-03-09 11:08:07,302 - INFO - Method 2 complete: 261 total services
+2026-03-09 11:08:07,304 - INFO - Method 3: Counting money transfer services within 8046.72m of tract centroids...
+2026-03-09 11:08:07,330 - INFO - Method 3 complete: 3054 total services
+2026-03-09 11:08:07,330 - INFO - Method 4: Counting money transfer services within 30-minute travel time (~28163m)...
+2026-03-09 11:08:07,386 - INFO - Method 4 complete: 22339 total services
+2026-03-09 11:08:07,388 - INFO - Method 5: Computing 2SFCA accessibility for money transfer services...
+2026-03-09 11:08:07,395 - INFO - Step 1: Computing service-to-population ratios...
+2026-03-09 11:08:07,399 - INFO - Step 2: Computing tract accessibility scores...
+2026-03-09 11:08:07,408 - INFO - Method 5 complete: Mean accessibility = 0.46
+2026-03-09 11:08:07,415 - INFO - san_antonio_msa: merged 5 deposits columns by GEOID
+2026-03-09 11:08:07,420 - INFO - san_antonio_msa: merged 3 cash-economy columns by GEOID
+2026-03-09 11:08:07,421 - INFO - Analyzing money transfer correlations for san_antonio_msa...
+2026-03-09 11:08:07,421 - INFO - Identifying demographic variables...
+2026-03-09 11:08:07,421 - INFO - race_ethnicity: 20 variables found
+2026-03-09 11:08:07,421 - INFO -   white_alone
+2026-03-09 11:08:07,421 - INFO -   black_alone
+2026-03-09 11:08:07,421 - INFO -   american_indian_alone
+2026-03-09 11:08:07,422 - INFO -   asian_alone
+2026-03-09 11:08:07,422 - INFO -   pacific_islander_alone
+2026-03-09 11:08:07,422 - INFO -   other_race_alone
+2026-03-09 11:08:07,422 - INFO -   two_or_more_races
+2026-03-09 11:08:07,422 - INFO -   hispanic_any_race
+2026-03-09 11:08:07,422 - INFO -   chinese
+2026-03-09 11:08:07,422 - INFO -   filipino
+2026-03-09 11:08:07,422 - INFO -   japanese
+2026-03-09 11:08:07,422 - INFO -   korean
+2026-03-09 11:08:07,422 - INFO -   vietnamese
+2026-03-09 11:08:07,422 - INFO -   other_asian
+2026-03-09 11:08:07,422 - INFO -   speaks_asian_pi
+2026-03-09 11:08:07,422 - INFO -   pct_white_alone
+2026-03-09 11:08:07,422 - INFO -   pct_black_alone
+2026-03-09 11:08:07,422 - INFO -   pct_other_race_alone
+2026-03-09 11:08:07,422 - INFO -   pct_two_or_more_races
+2026-03-09 11:08:07,422 - INFO -   pct_hispanic_any_race
+2026-03-09 11:08:07,422 - INFO - ancestry: 10 variables found
+2026-03-09 11:08:07,422 - INFO -   german
+2026-03-09 11:08:07,422 - INFO -   irish
+2026-03-09 11:08:07,422 - INFO -   english
+2026-03-09 11:08:07,422 - INFO -   italian
+2026-03-09 11:08:07,422 - INFO -   polish
+2026-03-09 11:08:07,422 - INFO -   mexican
+2026-03-09 11:08:07,422 - INFO -   arab
+2026-03-09 11:08:07,422 - INFO -   subsaharan_african
+2026-03-09 11:08:07,422 - INFO -   speaks_only_english
+2026-03-09 11:08:07,422 - INFO -   speaks_spanish
+2026-03-09 11:08:07,422 - INFO - language: 1 variables found
+2026-03-09 11:08:07,422 - INFO -   speaks_other
+2026-03-09 11:08:07,426 - INFO - Testing remittances-deposits relationship for san_antonio_msa...
+2026-03-09 11:08:07,453 - INFO - Generating money transfer analysis report...
+2026-03-09 11:08:07,456 - INFO - Money transfer analysis report saved to phase7_money_transfer_analysis\money_transfer_analysis_report.txt
+2026-03-09 11:08:11,725 - INFO - Interactive map saved: phase7_money_transfer_analysis\austin_msa_money_transfer_map.html
+2026-03-09 11:08:20,163 - INFO - Interactive map saved: phase7_money_transfer_analysis\dfw_msa_money_transfer_map.html
+2026-03-09 11:08:27,831 - INFO - Interactive map saved: phase7_money_transfer_analysis\houston_msa_money_transfer_map.html
+2026-03-09 11:08:31,177 - INFO - Interactive map saved: phase7_money_transfer_analysis\san_antonio_msa_money_transfer_map.html

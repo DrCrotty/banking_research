@@ -1,0 +1,241 @@
+phase=phase6
+command=python C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad\banking_research\scripts\phase6_cash_economy_index_analysis_060325.py --base-path .
+return_code=0
+duration_sec=16.59
+
+=== STDOUT ===
+
+AUSTIN_MSA - Employment/Industry Variables:
+============================================================
+  agriculture_mining: Sample=126.0, Total=8144.0
+  arts_entertainment: Sample=4.0, Total=30397.0
+  commute_public_transit: Sample=0.0, Total=16228.0
+  construction: Sample=110.0, Total=83427.0
+  education_healthcare: Sample=20.0, Total=46054.0
+  employed: Sample=695.0, Total=1282943.0
+  employed_fed_gov: Sample=6.0, Total=23981.0
+  employed_local_gov: Sample=3.0, Total=83111.0
+  employed_nonprofit: Sample=5.0, Total=78270.0
+  employed_private1: Sample=449.0, Total=905569.0
+  employed_private2: Sample=338.0, Total=854319.0
+  employed_private3: Sample=111.0, Total=51250.0
+  employed_self: Sample=154.0, Total=86404.0
+  employed_state_gov: Sample=11.0, Total=85717.0
+  finance_insurance: Sample=8.0, Total=8044.0
+  information: Sample=28.0, Total=34104.0
+  manufacturing: Sample=0.0, Total=73083.0
+  other_services: Sample=16.0, Total=15657.0
+  pct_commute_public_transit: Sample=0.0, Total=993.9302339144115
+  professional: Sample=18.0, Total=41996.0
+  professional_scientific: Sample=0.0, Total=22855.0
+  public_admin: Sample=48.0, Total=140003.0
+  retail: Sample=21.0, Total=73838.0
+  transportation: Sample=36.0, Total=42148.0
+  unemployed: Sample=4.0, Total=57467.0
+  wholesale: Sample=0.0, Total=18165.0
+
+DFW_MSA - Employment/Industry Variables:
+============================================================
+  agriculture_mining: Sample=55.0, Total=28876.0
+  arts_entertainment: Sample=4.0, Total=126137.0
+  commute_public_transit: Sample=0.0, Total=35855.0
+  construction: Sample=156.0, Total=295817.0
+  education_healthcare: Sample=8.0, Total=173642.0
+  employed: Sample=2078.0, Total=3986514.0
+  employed_fed_gov: Sample=28.0, Total=74368.0
+  employed_local_gov: Sample=285.0, Total=258105.0
+  employed_nonprofit: Sample=41.0, Total=222203.0
+  employed_private1: Sample=1478.0, Total=3011671.0
+  employed_private2: Sample=1452.0, Total=2871222.0
+  employed_private3: Sample=26.0, Total=140449.0
+  employed_self: Sample=168.0, Total=249581.0
+  employed_state_gov: Sample=44.0, Total=97444.0
+  finance_insurance: Sample=8.0, Total=20073.0
+  information: Sample=86.0, Total=185529.0
+  manufacturing: Sample=287.0, Total=256144.0
+  other_services: Sample=4.0, Total=47505.0
+  pct_commute_public_transit: Sample=0.0, Total=2031.4725627020732
+  professional: Sample=5.0, Total=100985.0
+  professional_scientific: Sample=0.0, Total=53527.0
+  public_admin: Sample=54.0, Total=315704.0
+  retail: Sample=150.0, Total=238952.0
+  transportation: Sample=94.0, Total=205602.0
+  unemployed: Sample=90.0, Total=192900.0
+  wholesale: Sample=20.0, Total=78028.0
+
+HOUSTON_MSA - Employment/Industry Variables:
+============================================================
+  agriculture_mining: Sample=34.0, Total=79608.0
+  arts_entertainment: Sample=0.0, Total=58631.0
+  commute_public_transit: Sample=0.0, Total=56786.0
+  construction: Sample=146.0, Total=310852.0
+  education_healthcare: Sample=0.0, Total=94887.0
+  employed: Sample=740.0, Total=3486307.0
+  employed_fed_gov: Sample=0.0, Total=59317.0
+  employed_local_gov: Sample=82.0, Total=238905.0
+  employed_nonprofit: Sample=22.0, Total=195803.0
+  employed_private1: Sample=563.0, Total=2572794.0
+  employed_private2: Sample=531.0, Total=2455517.0
+  employed_private3: Sample=32.0, Total=117277.0
+  employed_self: Sample=25.0, Total=224006.0
+  employed_state_gov: Sample=48.0, Total=122710.0
+  finance_insurance: Sample=18.0, Total=27760.0
+  information: Sample=22.0, Total=148380.0
+  manufacturing: Sample=110.0, Total=249229.0
+  other_services: Sample=0.0, Total=36256.0
+  pct_commute_public_transit: Sample=0.0, Total=3575.9600345983145
+  professional: Sample=0.0, Total=105477.0
+  professional_scientific: Sample=18.0, Total=26113.0
+  public_admin: Sample=9.0, Total=259644.0
+  retail: Sample=43.0, Total=193327.0
+  transportation: Sample=40.0, Total=176140.0
+  unemployed: Sample=30.0, Total=220759.0
+  wholesale: Sample=8.0, Total=72096.0
+
+SAN_ANTONIO_MSA - Employment/Industry Variables:
+============================================================
+  agriculture_mining: Sample=170.0, Total=17598.0
+  arts_entertainment: Sample=0.0, Total=34867.0
+  commute_public_transit: Sample=8.0, Total=16671.0
+  construction: Sample=197.0, Total=97556.0
+  education_healthcare: Sample=22.0, Total=47420.0
+  employed: Sample=1743.0, Total=1262475.0
+  employed_fed_gov: Sample=10.0, Total=75357.0
+  employed_local_gov: Sample=244.0, Total=89478.0
+  employed_nonprofit: Sample=196.0, Total=77306.0
+  employed_private1: Sample=1229.0, Total=892993.0
+  employed_private2: Sample=1229.0, Total=852196.0
+  employed_private3: Sample=0.0, Total=40797.0
+  employed_self: Sample=56.0, Total=82708.0
+  employed_state_gov: Sample=18.0, Total=42258.0
+  finance_insurance: Sample=77.0, Total=8182.0
+  information: Sample=93.0, Total=45338.0
+  manufacturing: Sample=143.0, Total=55335.0
+  other_services: Sample=22.0, Total=12553.0
+  pct_commute_public_transit: Sample=0.4778972520908005, Total=863.2810983608981
+  professional: Sample=10.0, Total=32741.0
+  professional_scientific: Sample=0.0, Total=12467.0
+  public_admin: Sample=0.0, Total=87044.0
+  retail: Sample=83.0, Total=77572.0
+  transportation: Sample=170.0, Total=53520.0
+  unemployed: Sample=115.0, Total=69580.0
+  wholesale: Sample=36.0, Total=20694.0
+
+================================================================================
+CASH ECONOMY INDEX ANALYSIS COMPLETED
+================================================================================
+Cash Economy <-> Hispanic Population: r = 0.490
+
+Full report: phase6_cash_economy_analysis\cash_economy_analysis_report.txt
+
+
+=== STDERR ===
+2026-03-09 09:37:49,612 - INFO - Loading data for cash economy analysis...
+2026-03-09 09:37:51,267 - INFO - Loaded austin_msa: 520 tracts
+2026-03-09 09:37:51,268 - INFO - austin_msa employment columns: 11 found
+2026-03-09 09:37:57,131 - INFO - Loaded dfw_msa: 1736 tracts
+2026-03-09 09:37:57,132 - INFO - dfw_msa employment columns: 11 found
+2026-03-09 09:38:00,759 - INFO - Loaded houston_msa: 1647 tracts
+2026-03-09 09:38:00,759 - INFO - houston_msa employment columns: 11 found
+2026-03-09 09:38:02,095 - INFO - Loaded san_antonio_msa: 527 tracts
+2026-03-09 09:38:02,096 - INFO - san_antonio_msa employment columns: 11 found
+2026-03-09 09:38:02,101 - INFO - Loaded deposits data for austin_msa
+2026-03-09 09:38:02,109 - INFO - Loaded deposits data for dfw_msa
+2026-03-09 09:38:02,117 - INFO - Loaded deposits data for houston_msa
+2026-03-09 09:38:02,122 - INFO - Loaded deposits data for san_antonio_msa
+2026-03-09 09:38:02,122 - INFO - Starting complete cash economy analysis...
+2026-03-09 09:38:02,122 - INFO - Examining employment data structure...
+2026-03-09 09:38:02,132 - INFO - Processing cash economy analysis for austin_msa...
+2026-03-09 09:38:02,132 - INFO - Calculating Cash Economy Index (FIXED VERSION)...
+2026-03-09 09:38:02,133 - INFO - Using 'employed' column as total employment denominator
+2026-03-09 09:38:02,134 - INFO - Cash Economy Index calculated using employed:
+2026-03-09 09:38:02,135 - INFO -   Mean: 12.31%
+2026-03-09 09:38:02,135 - INFO -   Std Dev: 5.40%
+2026-03-09 09:38:02,135 - INFO -   Min: 0.00%
+2026-03-09 09:38:02,135 - INFO -   Max: 38.14%
+2026-03-09 09:38:02,135 - INFO -   Median: 11.68%
+2026-03-09 09:38:02,135 - INFO - Employment totals across all tracts:
+2026-03-09 09:38:02,135 - INFO -   Construction: 83,427 jobs
+2026-03-09 09:38:02,135 - INFO -   Retail: 73,838 jobs
+2026-03-09 09:38:02,135 - INFO -   Transportation: 42,148 jobs
+2026-03-09 09:38:02,135 - INFO -   Total employment (denominator): 1,282,943 jobs
+2026-03-09 09:38:02,136 - INFO - Sample tract verification (Index 0):
+2026-03-09 09:38:02,137 - INFO -   Construction: 110 jobs
+2026-03-09 09:38:02,137 - INFO -   Retail: 21 jobs
+2026-03-09 09:38:02,137 - INFO -   Transportation: 36 jobs
+2026-03-09 09:38:02,137 - INFO -   Total employment: 695 jobs
+2026-03-09 09:38:02,137 - INFO -   Cash Economy Index: 29.19%
+2026-03-09 09:38:02,137 - INFO -   Manual verification: 16.50% (should match above)
+2026-03-09 09:38:02,137 - INFO - Analyzing cash economy correlations for austin_msa...
+2026-03-09 09:38:02,138 - INFO - Testing cash economy-deposits relationship for austin_msa...
+2026-03-09 09:38:02,160 - INFO - Processing cash economy analysis for dfw_msa...
+2026-03-09 09:38:02,160 - INFO - Calculating Cash Economy Index (FIXED VERSION)...
+2026-03-09 09:38:02,161 - INFO - Using 'employed' column as total employment denominator
+2026-03-09 09:38:02,163 - INFO - Cash Economy Index calculated using employed:
+2026-03-09 09:38:02,163 - INFO -   Mean: 14.45%
+2026-03-09 09:38:02,163 - INFO -   Std Dev: 5.47%
+2026-03-09 09:38:02,163 - INFO -   Min: 0.00%
+2026-03-09 09:38:02,163 - INFO -   Max: 41.46%
+2026-03-09 09:38:02,163 - INFO -   Median: 13.51%
+2026-03-09 09:38:02,164 - INFO - Employment totals across all tracts:
+2026-03-09 09:38:02,164 - INFO -   Construction: 295,817 jobs
+2026-03-09 09:38:02,164 - INFO -   Retail: 238,952 jobs
+2026-03-09 09:38:02,164 - INFO -   Transportation: 205,602 jobs
+2026-03-09 09:38:02,164 - INFO -   Total employment (denominator): 3,986,514 jobs
+2026-03-09 09:38:02,165 - INFO - Sample tract verification (Index 0):
+2026-03-09 09:38:02,165 - INFO -   Construction: 156 jobs
+2026-03-09 09:38:02,165 - INFO -   Retail: 150 jobs
+2026-03-09 09:38:02,165 - INFO -   Transportation: 94 jobs
+2026-03-09 09:38:02,165 - INFO -   Total employment: 2078 jobs
+2026-03-09 09:38:02,165 - INFO -   Cash Economy Index: 13.47%
+2026-03-09 09:38:02,166 - INFO -   Manual verification: 11.65% (should match above)
+2026-03-09 09:38:02,166 - INFO - Analyzing cash economy correlations for dfw_msa...
+2026-03-09 09:38:02,167 - INFO - Testing cash economy-deposits relationship for dfw_msa...
+2026-03-09 09:38:02,213 - INFO - Processing cash economy analysis for houston_msa...
+2026-03-09 09:38:02,213 - INFO - Calculating Cash Economy Index (FIXED VERSION)...
+2026-03-09 09:38:02,214 - INFO - Using 'employed' column as total employment denominator
+2026-03-09 09:38:02,216 - INFO - Cash Economy Index calculated using employed:
+2026-03-09 09:38:02,216 - INFO -   Mean: 15.46%
+2026-03-09 09:38:02,216 - INFO -   Std Dev: 6.58%
+2026-03-09 09:38:02,216 - INFO -   Min: 0.00%
+2026-03-09 09:38:02,216 - INFO -   Max: 55.40%
+2026-03-09 09:38:02,216 - INFO -   Median: 14.56%
+2026-03-09 09:38:02,216 - INFO - Employment totals across all tracts:
+2026-03-09 09:38:02,216 - INFO -   Construction: 310,852 jobs
+2026-03-09 09:38:02,216 - INFO -   Retail: 193,327 jobs
+2026-03-09 09:38:02,216 - INFO -   Transportation: 176,140 jobs
+2026-03-09 09:38:02,216 - INFO -   Total employment (denominator): 3,486,307 jobs
+2026-03-09 09:38:02,218 - INFO - Sample tract verification (Index 0):
+2026-03-09 09:38:02,218 - INFO -   Construction: 146 jobs
+2026-03-09 09:38:02,218 - INFO -   Retail: 43 jobs
+2026-03-09 09:38:02,218 - INFO -   Transportation: 40 jobs
+2026-03-09 09:38:02,218 - INFO -   Total employment: 740 jobs
+2026-03-09 09:38:02,218 - INFO -   Cash Economy Index: 23.88%
+2026-03-09 09:38:02,218 - INFO -   Manual verification: 21.12% (should match above)
+2026-03-09 09:38:02,219 - INFO - Analyzing cash economy correlations for houston_msa...
+2026-03-09 09:38:02,220 - INFO - Testing cash economy-deposits relationship for houston_msa...
+2026-03-09 09:38:02,264 - INFO - Processing cash economy analysis for san_antonio_msa...
+2026-03-09 09:38:02,264 - INFO - Calculating Cash Economy Index (FIXED VERSION)...
+2026-03-09 09:38:02,265 - INFO - Using 'employed' column as total employment denominator
+2026-03-09 09:38:02,266 - INFO - Cash Economy Index calculated using employed:
+2026-03-09 09:38:02,267 - INFO -   Mean: 14.64%
+2026-03-09 09:38:02,267 - INFO -   Std Dev: 5.15%
+2026-03-09 09:38:02,267 - INFO -   Min: 0.00%
+2026-03-09 09:38:02,267 - INFO -   Max: 45.05%
+2026-03-09 09:38:02,267 - INFO -   Median: 14.25%
+2026-03-09 09:38:02,267 - INFO - Employment totals across all tracts:
+2026-03-09 09:38:02,267 - INFO -   Construction: 97,556 jobs
+2026-03-09 09:38:02,267 - INFO -   Retail: 77,572 jobs
+2026-03-09 09:38:02,267 - INFO -   Transportation: 53,520 jobs
+2026-03-09 09:38:02,267 - INFO -   Total employment (denominator): 1,262,475 jobs
+2026-03-09 09:38:02,268 - INFO - Sample tract verification (Index 0):
+2026-03-09 09:38:02,268 - INFO -   Construction: 197 jobs
+2026-03-09 09:38:02,268 - INFO -   Retail: 83 jobs
+2026-03-09 09:38:02,268 - INFO -   Transportation: 170 jobs
+2026-03-09 09:38:02,268 - INFO -   Total employment: 1743 jobs
+2026-03-09 09:38:02,268 - INFO -   Cash Economy Index: 22.48%
+2026-03-09 09:38:02,269 - INFO -   Manual verification: 15.81% (should match above)
+2026-03-09 09:38:02,269 - INFO - Analyzing cash economy correlations for san_antonio_msa...
+2026-03-09 09:38:02,270 - INFO - Testing cash economy-deposits relationship for san_antonio_msa...
+2026-03-09 09:38:02,293 - INFO - Generating cash economy analysis report...
+2026-03-09 09:38:02,296 - INFO - Cash economy analysis report saved to phase6_cash_economy_analysis\cash_economy_analysis_report.txt

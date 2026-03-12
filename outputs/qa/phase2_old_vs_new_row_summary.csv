@@ -1,0 +1,9 @@
+msa,service,old_rows,new_rows,row_delta,old_unique_geoid,new_unique_geoid,methods_compared
+austin_msa,banks,529,520,-9,529,520,"banks_count_method1, banks_count_method2, banks_count_method3, banks_count_method4, banks_2sfca_method5"
+austin_msa,afs,529,520,-9,529,520,"afs_count_method1, afs_count_method2, afs_count_method3, afs_count_method4, afs_2sfca_method5"
+dfw_msa,banks,1748,1736,-12,1748,1736,"banks_count_method1, banks_count_method2, banks_count_method3, banks_count_method4, banks_2sfca_method5"
+dfw_msa,afs,1748,1736,-12,1748,1736,"afs_count_method1, afs_count_method2, afs_count_method3, afs_count_method4, afs_2sfca_method5"
+houston_msa,banks,1652,1647,-5,1652,1647,"banks_count_method1, banks_count_method2, banks_count_method3, banks_count_method4, banks_2sfca_method5"
+houston_msa,afs,1652,1647,-5,1652,1647,"afs_count_method1, afs_count_method2, afs_count_method3, afs_count_method4, afs_2sfca_method5"
+san_antonio_msa,banks,535,527,-8,535,527,"banks_count_method1, banks_count_method2, banks_count_method3, banks_count_method4, banks_2sfca_method5"
+san_antonio_msa,afs,535,527,-8,535,527,"afs_count_method1, afs_count_method2, afs_count_method3, afs_count_method4, afs_2sfca_method5"

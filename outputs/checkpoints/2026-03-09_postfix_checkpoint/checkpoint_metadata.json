@@ -1,0 +1,26 @@
+﻿{
+    "checkpoint_name":  "2026-03-09_postfix_checkpoint",
+    "checkpoint_date":  "2026-03-09",
+    "checkpoint_type":  "post_fix_rerun",
+    "notes":  [
+                  "Includes Phase 5 Method 5 CRS fix rerun outputs",
+                  "Includes GEOID-integrated Phase 5-7 outputs",
+                  "Includes refreshed Step 5 robustness outputs"
+              ],
+    "included_paths":  [
+                           "outputs/qa",
+                           "phase2_outputs",
+                           "phase3_visualizations",
+                           "phase4_statistics",
+                           "phase5_deposits_analysis",
+                           "phase6_cash_economy_analysis",
+                           "phase7_money_transfer_analysis",
+                           "scripts/phase5_bank_deposit_neighboghood_analysis_060325.py",
+                           "scripts/phase6_cash_economy_index_analysis_060325.py",
+                           "scripts/phase7_money_transfer_remittances_analysis_060325.py",
+                           "scripts/run_pipeline.py",
+                           "scripts/run_step5_robustness_checks.py",
+                           "config/project_config.yml"
+                       ],
+    "generated_at_local":  "2026-03-09 11:29:42 -05:00"
+}

@@ -1,0 +1,32 @@
+bank_name,address,city,county,zip,branch_id,service_type,deposits,asset_size,geocoded_lat,geocoded_lon
+Comerica Bank - Texas,753 West Illinois Avenue,Dallas,Dallas,75224,22,23,0,3072960,32.720866,-96.836076
+"Bank One, Texas, National Association",2800 Post Oak Boulevard,Houston,Harris,77056,244,23,0,18505524,29.737242,-95.461737
+"NationsBank, National Association",2200 Nasa Road One,Houston,Harris,77058,2527,23,0,232397000,29.552046,-95.08541
+"NationsBank, National Association",1431 Graham Drive,Tomball,Harris,77375,2531,23,0,232397000,30.087477,-95.630639
+"NationsBank, National Association",1807 Slaughter Lane #400,Austin,Travis,78748,2760,12,0,232397000,,
+"Bank of America, National Association",1431 Graham Drive,Tomball,Harris,77375,5297,23,0,604683000,30.087477,-95.630639
+"Bank of America, National Association",916 Main Street,Lubbock,Lubbock,79401,5435,23,0,604683000,33.585771,-101.845249
+"Bank One, National Association",3403 Richmond Avenue,Houston,Harris,77046,571,23,0,142293155,29.733224,-95.429641
+"Bank One, National Association",3800 East 42nd Street,Odessa,Ector,79760,595,23,0,142293155,31.873669,-102.346561
+"Bank One, National Association",2800 Post Oak Boulevard,Houston,Harris,77056,691,23,0,142293155,29.737242,-95.461737
+"Bank One, National Association",103 North Greenville,Allen,Collin,75002,698,23,0,142293155,33.101513,-96.661578
+The Chase Manhattan Bank,25025 Interstate 45 North Freeway,Spring,Harris,77380,1320,23,0,412248000,30.124842,-95.443836
+The Chase Manhattan Bank,5207 Airline Drive,Houston,Harris,77022,1326,23,0,412248000,29.842015,-95.384798
+The Chase Manhattan Bank,12875 Josey Lane,Farmers Branch,Dallas,75234,1407,23,0,412248000,32.921914,-96.88217
+"Bank of America, National Association",1400 North Town East Boulevard,Mesquite,Dallas,75150,6732,23,0,562116000,32.810435,-96.617465
+"Wells Fargo Bank, National Association",601 East Main Street,Alice,Jim Wells,78332,3793,23,0,364698000,27.750527,-98.070613
+"Wells Fargo Bank, National Association",3901 Montecito Drive,Denton,Denton,76210,4157,29,0,364698000,33.159032,-97.119449
+"Wells Fargo Bank, National Association",1000 Louisiana St,Houston,Harris,77002,4198,11,0,364698000,29.758396,-95.368247
+"Wells Fargo Bank, National Association",1160 Dairy Ashford St,Houston,Harris,77079,4202,11,0,364698000,29.781528,-95.605784
+"Bank One, National Association",103 North Greenville,Allen,Collin,75002,1847,23,0,245783000,33.101513,-96.661578
+"Bank One, National Association",3811 Bee Cave Road,Austin,Travis,78746,1849,23,0,245783000,30.280413,-97.808606
+"Wells Fargo Bank, National Association",2450 Becker Dr,Brenham,Washington,77833,6015,29,0,364120000,30.14622,-96.38929
+"Wells Fargo Bank, National Association",2628 Long Prairie Rd,Flower Mound,Denton,75022,6031,29,0,364120000,33.021957,-97.070121
+"JPMorgan Chase Bank, National Association",3800 East 42nd Street,Odessa,Ector,79760,2268,23,0,973113000,31.873669,-102.346561
+"JPMorgan Chase Bank, National Association",1000 West Hebron Parkway,Carrollton,Denton,75010,3429,11,0,973113000,33.021183,-96.916628
+"JPMorgan Chase Bank, National Association",3811 Bee Cave Road,Austin,Travis,78746,3435,23,0,973113000,30.280413,-97.808606
+"Citibank, National Association",1100 Andrews Highway,Midland,Midland,79701,1556,23,0,1132840000,32.001552,-102.114846
+"Citibank, National Association",406 South Polk,Amarillo,Potter,79101,1557,23,0,1132840000,35.209388,-101.837065
+"Citibank, National Association",2720 Beltline Road,Garland,Dallas,75044,1607,29,0,1132840000,32.83422,-96.590598
+"Bank of America, National Association",2909 Sherwood Way,San Angelo,Tom Green,76901,6719,23,0,1450829889,31.446962,-100.475549
+"Wells Fargo Bank, National Association",3901 Montecito Drive,Denton,Denton,76210,10249,29,0,1553871000,33.159032,-97.119449

@@ -15,6 +15,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 from pathlib import Path
+import argparse
+import json
 import warnings
 from typing import List, Dict, Tuple, Optional
 import logging
@@ -31,7 +33,7 @@ class TexasFinancialDataLoader:
     Class to handle loading and cleaning of all datasets for Texas financial accessibility analysis
     """
     
-    def __init__(self, base_path: str):
+    def __init__(self, base_path: str, config_path: Optional[str] = None, prefer_cleaned_banks: bool = True):
         """
         Initialize with base path to data directory
         
@@ -55,7 +57,7 @@ class TexasFinancialDataLoader:
             -np.inf,        # Negative infinity
         ]
         
-        # Define file paths
+        # Define default file paths
         self.file_paths = {
             'traditional_banks': 'inputs/traditional_banks_2022_clean.geojson',
             'afs_locations': 'inputs/TX_predatory_lenders_locations.geojson',
@@ -67,6 +69,61 @@ class TexasFinancialDataLoader:
             'san_antonio_msa': 'inputs/msa_boundaries/san_antonio_msa_boundary.geojson',
             'tx_boundary': 'inputs/TX_boundary'  # Shapefile folder
         }
+        
+        # Optionally override file paths from project config
+        if config_path:
+            self._load_paths_from_config(Path(config_path), prefer_cleaned_banks=prefer_cleaned_banks)
+
+    def _load_paths_from_config(self, config_path: Path, prefer_cleaned_banks: bool = True) -> None:
+        """
+        Load dataset paths from config/project_config.yml (JSON-formatted YAML).
+        """
+        if not config_path.exists():
+            logger.warning(f"Config file not found at {config_path}; using default file paths.")
+            return
+
+        try:
+            with config_path.open("r", encoding="utf-8-sig") as f:
+                cfg = json.load(f)
+        except Exception as e:
+            logger.warning(f"Could not parse config at {config_path}: {str(e)}. Using default file paths.")
+            return
+
+        data_cfg = cfg.get("data", {})
+
+        def rel_to_base(path_str: str) -> str:
+            p = Path(path_str)
+            if p.is_absolute():
+                return str(p)
+            # Keep paths relative to base_path for existing loader behavior.
+            return str(p).replace("\\", "/")
+
+        banks_cleaned = data_cfg.get("banks_cleaned_file")
+        banks_raw = data_cfg.get("banks_file")
+        selected_banks = None
+
+        if prefer_cleaned_banks and banks_cleaned:
+            cleaned_abs = self.base_path / Path(banks_cleaned)
+            if cleaned_abs.exists():
+                selected_banks = banks_cleaned
+                logger.info(f"Using cleaned banks file from config: {banks_cleaned}")
+            else:
+                logger.warning(f"Configured cleaned banks file not found: {cleaned_abs}. Falling back to raw banks file.")
+
+        if selected_banks is None and banks_raw:
+            selected_banks = banks_raw
+
+        if selected_banks:
+            self.file_paths["traditional_banks"] = rel_to_base(selected_banks)
+
+        cfg_to_loader = {
+            "afs_file": "afs_locations",
+            "census_tracts_file": "census_tracts",
+            "census_blockgroups_file": "census_blockgroups",
+        }
+        for cfg_key, loader_key in cfg_to_loader.items():
+            if cfg_key in data_cfg and data_cfg[cfg_key]:
+                self.file_paths[loader_key] = rel_to_base(data_cfg[cfg_key])
     
     def clean_census_placeholders(self, gdf: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
         """
@@ -335,9 +392,31 @@ def main():
     """
     Main function to execute Phase 1 data loading and cleaning
     """
+    parser = argparse.ArgumentParser(description="Run Phase 1 data loading and cleaning.")
+    parser.add_argument(
+        "--base-path",
+        default=str(Path(__file__).resolve().parents[1]),
+        help="Project root directory containing inputs/ and outputs.",
+    )
+    parser.add_argument(
+        "--config",
+        default=str(Path(__file__).resolve().parents[1] / "config" / "project_config.yml"),
+        help="Path to project config file.",
+    )
+    parser.add_argument(
+        "--prefer-cleaned-banks",
+        action="store_true",
+        help="Prefer banks_cleaned_file from config when available.",
+    )
+    args = parser.parse_args()
+
     # Initialize data loader
-    base_path = r"C:\Users\seancrotty\Dropbox\Current_Projects\banks_pred_trad"
-    loader = TexasFinancialDataLoader(base_path)
+    base_path = args.base_path
+    loader = TexasFinancialDataLoader(
+        base_path=base_path,
+        config_path=args.config,
+        prefer_cleaned_banks=args.prefer_cleaned_banks,
+    )
     
     # Load all data
     data = loader.load_all_data()

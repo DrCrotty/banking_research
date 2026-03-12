@@ -1,0 +1,160 @@
+{
+  "run_timestamp_utc": "2026-03-08T13:43:40.911091+00:00",
+  "project_root": "C:\\Users\\seancrotty\\Dropbox\\Current_Projects\\banks_pred_trad\\banking_research",
+  "config_path": "C:\\Users\\seancrotty\\Dropbox\\Current_Projects\\banks_pred_trad\\banking_research\\config\\project_config.yml",
+  "dataset_summaries": {
+    "banks": {
+      "dataset": "banks",
+      "rows": 4394,
+      "columns": 25,
+      "crs": "EPSG:4326",
+      "null_geometries": 0,
+      "invalid_geometries": 0,
+      "duplicate_rows": 0,
+      "numeric_columns": 13,
+      "placeholder_value_counts": {}
+    },
+    "afs": {
+      "dataset": "afs",
+      "rows": 1476,
+      "columns": 27,
+      "crs": "EPSG:4326",
+      "null_geometries": 0,
+      "invalid_geometries": 0,
+      "duplicate_rows": 0,
+      "numeric_columns": 5,
+      "placeholder_value_counts": {}
+    },
+    "money_transfer": {
+      "dataset": "money_transfer",
+      "rows": 1516,
+      "columns": 26,
+      "crs": "EPSG:4326",
+      "null_geometries": 0,
+      "invalid_geometries": 0,
+      "duplicate_rows": 0,
+      "numeric_columns": 5,
+      "placeholder_value_counts": {}
+    },
+    "census_tracts": {
+      "dataset": "census_tracts",
+      "rows": 6896,
+      "columns": 104,
+      "crs": "EPSG:4326",
+      "null_geometries": 0,
+      "invalid_geometries": 0,
+      "duplicate_rows": 0,
+      "numeric_columns": 98,
+      "placeholder_value_counts": {}
+    },
+    "census_blockgroups": {
+      "dataset": "census_blockgroups",
+      "rows": 18638,
+      "columns": 90,
+      "crs": "EPSG:4326",
+      "null_geometries": 0,
+      "invalid_geometries": 0,
+      "duplicate_rows": 0,
+      "numeric_columns": 73,
+      "placeholder_value_counts": {}
+    }
+  },
+  "bank_deduplication": {
+    "rows_before": 4394,
+    "duplicate_group_rows": 60,
+    "rows_removed_zero_deposit_duplicates": 31,
+    "rows_after": 4363
+  },
+  "census_schema_checks": {
+    "total_checks": 12,
+    "failed_checks": 0,
+    "passed_checks": 12,
+    "checks": [
+      {
+        "check": "census_tracts:required_columns",
+        "status": "PASS",
+        "passed": true,
+        "severity": "error",
+        "details": "All required columns present."
+      },
+      {
+        "check": "census_blockgroups:required_columns",
+        "status": "PASS",
+        "passed": true,
+        "severity": "error",
+        "details": "All required columns present."
+      },
+      {
+        "check": "census_tracts:geoid_format",
+        "status": "PASS",
+        "passed": true,
+        "severity": "error",
+        "details": "Invalid tract GEOID rows: 0"
+      },
+      {
+        "check": "census_blockgroups:geoid_format",
+        "status": "PASS",
+        "passed": true,
+        "severity": "error",
+        "details": "Invalid blockgroup GEOID rows: 0"
+      },
+      {
+        "check": "census_tracts:unique_geoid_year",
+        "status": "PASS",
+        "passed": true,
+        "severity": "error",
+        "details": "Duplicate (GEOID, year) rows: 0"
+      },
+      {
+        "check": "census_blockgroups:unique_geoid_year",
+        "status": "PASS",
+        "passed": true,
+        "severity": "error",
+        "details": "Duplicate (GEOID, year) rows: 0"
+      },
+      {
+        "check": "census_tracts:year_numeric",
+        "status": "PASS",
+        "passed": true,
+        "severity": "error",
+        "details": "Non-numeric year rows: 0"
+      },
+      {
+        "check": "census_tracts:year_reasonable_range",
+        "status": "PASS",
+        "passed": true,
+        "severity": "error",
+        "details": "Year min/max: 2022/2022"
+      },
+      {
+        "check": "census_blockgroups:year_numeric",
+        "status": "PASS",
+        "passed": true,
+        "severity": "error",
+        "details": "Non-numeric year rows: 0"
+      },
+      {
+        "check": "census_blockgroups:year_reasonable_range",
+        "status": "PASS",
+        "passed": true,
+        "severity": "error",
+        "details": "Year min/max: 2022/2022"
+      },
+      {
+        "check": "census:year_set_consistency",
+        "status": "PASS",
+        "passed": true,
+        "severity": "error",
+        "details": "Tract years=[2022]; Blockgroup years=[2022]"
+      },
+      {
+        "check": "census:blockgroup_parent_tract_exists",
+        "status": "PASS",
+        "passed": true,
+        "severity": "error",
+        "details": "Blockgroups with missing parent tract GEOID: 0"
+      }
+    ]
+  },
+  "cleaned_banks_output": "C:\\Users\\seancrotty\\Dropbox\\Current_Projects\\banks_pred_trad\\banking_research\\data\\processed\\inputs_clean\\traditional_banks_2022_clean_dedup.geojson"
+}

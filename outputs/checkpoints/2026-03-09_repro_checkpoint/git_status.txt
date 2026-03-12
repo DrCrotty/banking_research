@@ -1,0 +1,102 @@
+M phase1_data_summary.txt
+ M phase2_outputs/austin_msa/austin_msa_afs_accessibility.csv
+ M phase2_outputs/austin_msa/austin_msa_afs_accessibility.geojson
+ M phase2_outputs/austin_msa/austin_msa_banks_accessibility.csv
+ M phase2_outputs/austin_msa/austin_msa_banks_accessibility.geojson
+ M phase2_outputs/dfw_msa/dfw_msa_afs_accessibility.csv
+ M phase2_outputs/dfw_msa/dfw_msa_afs_accessibility.geojson
+ M phase2_outputs/dfw_msa/dfw_msa_banks_accessibility.csv
+ M phase2_outputs/dfw_msa/dfw_msa_banks_accessibility.geojson
+ M phase2_outputs/houston_msa/houston_msa_afs_accessibility.csv
+ M phase2_outputs/houston_msa/houston_msa_afs_accessibility.geojson
+ M phase2_outputs/houston_msa/houston_msa_banks_accessibility.csv
+ M phase2_outputs/houston_msa/houston_msa_banks_accessibility.geojson
+ M phase2_outputs/phase2_summary_report.txt
+ M phase2_outputs/san_antonio_msa/san_antonio_msa_afs_accessibility.csv
+ M phase2_outputs/san_antonio_msa/san_antonio_msa_afs_accessibility.geojson
+ M phase2_outputs/san_antonio_msa/san_antonio_msa_banks_accessibility.csv
+ M phase2_outputs/san_antonio_msa/san_antonio_msa_banks_accessibility.geojson
+ M phase3_visualizations/figure_afs_method1_choropleth.png
+ M phase3_visualizations/figure_afs_method2_choropleth.png
+ M phase3_visualizations/figure_afs_method3_choropleth.png
+ M phase3_visualizations/figure_afs_method4_choropleth.png
+ M phase3_visualizations/figure_afs_method5_choropleth.png
+ M phase3_visualizations/figure_banks_method1_choropleth.png
+ M phase3_visualizations/figure_banks_method2_choropleth.png
+ M phase3_visualizations/figure_banks_method3_choropleth.png
+ M phase3_visualizations/figure_banks_method4_choropleth.png
+ M phase3_visualizations/figure_banks_method5_choropleth.png
+ M phase3_visualizations/figure_bivariate_method1.png
+ M phase3_visualizations/figure_bivariate_method2.png
+ M phase3_visualizations/figure_bivariate_method3.png
+ M phase3_visualizations/figure_bivariate_method4.png
+ M phase3_visualizations/figure_bivariate_method5.png
+ M phase3_visualizations/figure_odds_ratio_method1.png
+ M phase3_visualizations/figure_odds_ratio_method2.png
+ M phase3_visualizations/figure_odds_ratio_method3.png
+ M phase3_visualizations/figure_odds_ratio_method4.png
+ M phase3_visualizations/figure_odds_ratio_method5.png
+ M phase4_statistics/comparative_analysis_2sfca.csv
+ M phase4_statistics/comparative_analysis_2sfca.png
+ M phase4_statistics/correlation_heatmap_austin_msa_afs.png
+ M phase4_statistics/correlation_heatmap_austin_msa_banks.png
+ M phase4_statistics/correlation_heatmap_dfw_msa_afs.png
+ M phase4_statistics/correlation_heatmap_dfw_msa_banks.png
+ M phase4_statistics/correlation_heatmap_houston_msa_afs.png
+ M phase4_statistics/correlation_heatmap_houston_msa_banks.png
+ M phase4_statistics/correlation_heatmap_san_antonio_msa_afs.png
+ M phase4_statistics/correlation_heatmap_san_antonio_msa_banks.png
+ M phase4_statistics/correlations_austin_msa_afs.csv
+ M phase4_statistics/correlations_austin_msa_banks.csv
+ M phase4_statistics/correlations_dfw_msa_afs.csv
+ M phase4_statistics/correlations_dfw_msa_banks.csv
+ M phase4_statistics/correlations_houston_msa_afs.csv
+ M phase4_statistics/correlations_houston_msa_banks.csv
+ M phase4_statistics/correlations_san_antonio_msa_afs.csv
+ M phase4_statistics/correlations_san_antonio_msa_banks.csv
+ M phase4_statistics/phase4_statistical_summary.txt
+ M phase4_statistics/regression_summary_all_msas.csv
+ M phase5_deposits_analysis/austin_msa_deposits_analysis.csv
+ M phase5_deposits_analysis/deposits_analysis_report.txt
+ M phase5_deposits_analysis/dfw_msa_deposits_analysis.csv
+ M phase5_deposits_analysis/houston_msa_deposits_analysis.csv
+ M phase5_deposits_analysis/san_antonio_msa_deposits_analysis.csv
+ M phase6_cash_economy_analysis/austin_msa_cash_economy_analysis.csv
+ M phase6_cash_economy_analysis/cash_economy_analysis_report.txt
+ M phase6_cash_economy_analysis/dfw_msa_cash_economy_analysis.csv
+ M phase6_cash_economy_analysis/houston_msa_cash_economy_analysis.csv
+ M phase6_cash_economy_analysis/san_antonio_msa_cash_economy_analysis.csv
+ M phase7_money_transfer_analysis/austin_msa_money_transfer_analysis.csv
+ M phase7_money_transfer_analysis/austin_msa_money_transfer_map.html
+ M phase7_money_transfer_analysis/dfw_msa_money_transfer_analysis.csv
+ M phase7_money_transfer_analysis/dfw_msa_money_transfer_map.html
+ M phase7_money_transfer_analysis/houston_msa_money_transfer_analysis.csv
+ M phase7_money_transfer_analysis/houston_msa_money_transfer_map.html
+ M phase7_money_transfer_analysis/money_transfer_analysis_report.txt
+ M phase7_money_transfer_analysis/san_antonio_msa_money_transfer_analysis.csv
+ M phase7_money_transfer_analysis/san_antonio_msa_money_transfer_map.html
+ M scripts/phase1_dataloading_cleaning_060325.py
+ M scripts/phase2_spatial_accessibility_measures_060325.py
+ M scripts/phase3_visualizations_accessibility_060325.py
+ M scripts/phase4_statistical_analysis_access_predictors_060325.py
+ M scripts/phase5_bank_deposit_neighboghood_analysis_060325.py
+ M scripts/phase6_cash_economy_index_analysis_060325.py
+ M scripts/phase7_money_transfer_remittances_analysis_060325.py
+?? config/
+?? data/processed/
+?? inputs/tx_acs_blockgroups_2022.geojson
+?? inputs/tx_acs_tracts_2022.geojson
+?? outputs/
+?? scripts/__pycache__/phase0_data_audit.cpython-313.pyc
+?? scripts/__pycache__/phase1_dataloading_cleaning_060325.cpython-313.pyc
+?? scripts/__pycache__/phase2_spatial_accessibility_measures_060325.cpython-313.pyc
+?? scripts/__pycache__/phase3_visualizations_accessibility_060325.cpython-313.pyc
+?? scripts/__pycache__/phase4_statistical_analysis_access_predictors_060325.cpython-313.pyc
+?? scripts/__pycache__/phase5_bank_deposit_neighboghood_analysis_060325.cpython-313.pyc
+?? scripts/__pycache__/phase6_cash_economy_index_analysis_060325.cpython-313.pyc
+?? scripts/__pycache__/phase7_money_transfer_remittances_analysis_060325.cpython-313.pyc
+?? scripts/__pycache__/run_pipeline.cpython-313.pyc
+?? scripts/phase0_data_audit.py
+?? scripts/run_pipeline.py
+warning: unable to access 'C:\Users\seancrotty/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\seancrotty/.config/git/ignore': Permission denied

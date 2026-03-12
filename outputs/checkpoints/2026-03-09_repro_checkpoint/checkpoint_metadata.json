@@ -1,0 +1,22 @@
+{
+  "checkpoint_id": "2026-03-09_repro_checkpoint",
+  "created_utc": "2026-03-09T14:23:33.049975+00:00",
+  "project_root": "C:\\Users\\seancrotty\\Dropbox\\Current_Projects\\banks_pred_trad\\banking_research",
+  "git_branch": "main",
+  "git_head": "7b168d374ceeeec2ed4023bda57727413bf591ba",
+  "git_short": "7b168d3",
+  "python_platform": "Windows-11-10.0.22631-SP0",
+  "included_paths": [
+    "config",
+    "environment.yml",
+    "scripts",
+    "outputs/qa",
+    "phase2_outputs",
+    "phase3_visualizations",
+    "phase4_statistics",
+    "phase5_deposits_analysis",
+    "phase6_cash_economy_analysis",
+    "phase7_money_transfer_analysis",
+    "data/processed/inputs_clean/traditional_banks_2022_clean_dedup.geojson"
+  ]
+}
